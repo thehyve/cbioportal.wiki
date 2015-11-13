@@ -18,12 +18,6 @@ Below you can find the complete list of all the available skin properties.
          <th>Default</th>
          <th>Type Allowed</th>
 		</tr>
-      <tr>
-         <td>skin.about</td>
-         <td>set the about page which can be accessed via ABOUT in the header. The html page should be placed in the content directory or in a subdirectory of the content directory. If placed in a subdirectory, the skin.about value has to contain the folder, e.g. skin.faq = myFolder/myAbout.html</td>
-         <td>about_us.html</td>
-         <td>text</td>
-      </tr>
 		<tr>
 			<td>skin.authorization_message</td>
 			<td>sets the authorization message that appears after an unsuccessful login</td>
@@ -54,6 +48,36 @@ Below you can find the complete list of all the available skin properties.
 			<td>Data sets of TCGA studies were downloaded from Broad Firehose (http://gdac.broadinstitute.org) and updated monthly. In some studies, data sets were from the TCGA working groups directly.</td>
 			<td>Any HTML text</td>
 		</tr>
+      <tr>
+         <td>skin.documentation.about</td>
+         <td>set the about page which can be accessed via ABOUT in the header. Please see the cBioportal Documentation section for details on how to properly configure the documentation pages.</td>
+         <td>About-Us.md</td>
+         <td>text</td>
+      </tr>
+      <tr>
+         <td>skin.documentation.baseurl</td>
+         <td>set the base url for the documentation. Please see the cBioPortal Documentation section for details on how to properly configure the documentation pages.</td>
+         <td>https://github.com/cBioPortal/cbioportal/wiki/</td>
+         <td>text</td>
+      </tr>
+      <tr>
+         <td>skin.documentation.faq</td>
+         <td>set the faq page which can be accessed via FAQ in the header. Please see the cBioPortal Documentation section for details on how to properly configure the documentation pages.</td>
+         <td>FAQ.md</td>
+         <td>text</td>
+      </tr>
+      <tr>
+         <td>skin.documentation.markdown</td>
+         <td>set whether the documentation files are in markdown. Please see the cBioPortal Documentation section for details on how to properly configure the documentation pages.</td>
+         <td>true</td>
+         <td>text</td>
+      </tr>
+      <tr>
+         <td>skin.documentation.news</td>
+         <td>set the news page which can be accessed via NEWS in the header. Please see the cBioPortal Documentation section for details on how to properly configure the documentation pages.</td>
+         <td>News.md</td>
+         <td>text</td>
+      </tr>
 		<tr>
 			<td>skin.email_contact</td>
 			<td>sets the contact email address for Questions and feedback, located in the footer.</td>
@@ -64,12 +88,6 @@ Below you can find the complete list of all the available skin properties.
          <td>skin.examples_right_column</td>
          <td>set the Examples Queries section in the right navigation bar. The html page should be placed in the content directory or in a subdirectory of the content directory. If placed in a subdirectory, the skin.examples_right_column value has to contain the folder, e.g. skin.examples_right_column = myFolder/myExamples.html</td>
          <td>examples.html</td>
-         <td>text</td>
-      </tr>
-      <tr>
-         <td>skin.faq</td>
-         <td>set the faq page which can be accessed via FAQ in the header. The html page should be placed in the content directory or in a subdirectory of the content directory. If placed in a subdirectory, the skin.faq value has to contain the folder, e.g. skin.faq = myFolder/myFAQ.html</td>
-         <td>faq.html</td>
          <td>text</td>
       </tr>
 		<tr>
@@ -90,12 +108,6 @@ Below you can find the complete list of all the available skin properties.
 			<td>Sign in with MSK</td>
 			<td>Any HTML text</td>
 		</tr>
-      <tr>
-         <td>skin.news</td>
-         <td>set the news page which can be accessed via NEWS in the header. The html page should be placed in the content directory or in a subdirectory of the content directory. If placed in a subdirectory, the skin.news value has to contain the folder, e.g. skin.news = myFolder/myNews.html</td>
-         <td>news.html</td>
-         <td>text</td>
-      </tr>
 		<tr>
 			<td>skin.patient_view.show_clinical_trials_tab</td>
 			<td>show the "Clinical Trials" tab in the patient view</td>
@@ -207,10 +219,41 @@ Below you can find the complete list of all the available skin properties.
    </tbody>
 </table>
 
-# Creating your own news/about/FAQ/or Examples page
+# Creating your own local news/about/FAQ/or Examples page
 
-Creating you own news/about/FAQ or Examples page involves three steps. For example, to create your own news page:
+Creating you own local news/about/FAQ or Examples page involves three steps. For example, to create your own news page:
 
 1. Copy `{PORTAL_HOME}/portal/src/main/webapp/content/news.html` to `news_XXXX.html`
 2. Modify `news_XXXX.html` as needed.
-3. Edit the `portal.properties` file and change the `skin.news` property, giving it the name of your news HTML component.
+3. Edit the `portal.properties` file and change the `skin.documentation.news` property, giving it the name of your news HTML component.
+
+You may need to modify additional settings depending on whether you're e.g. using markdown pages. Please refer to the [cBioPortal Documentation](#cbioportal-documentation-settings) for more information.
+
+# cBioPortal Documentation Settings
+cBioPortal supports internal as well as external pages and supports html and markdown pages. 
+
+## Using External Pages
+cBioPortal can retrieve external pages and use them as news/faq/about page. For example, if your news page is stored on github wiki and reachable via https://github.com/cBioPortal/cbioportal/wiki/News.md use
+
+```
+skin.documentation.baseurl=https://github.com/cBioPortal/cbioportal/wiki/
+skin.documentation.news=News.md
+```
+
+## Using Internal Pages
+cBioPortal can use pages stored in (a subdirectory of) your content directory as news/faq/about page. For example, if your news page is called myNews.md and stored in content/myFolder, use 
+
+```
+skin.documentation.baseurl=
+skin.documentation.news=myFolder/myNews.md
+```
+
+## Markdown
+By default, cBioPortal assumes all documentation is in markdown. If your documentation is not in markdown, please use
+
+```
+skin.documentation.markdown=false
+```
+
+If your documentation contains a relative link, cBioPortal will assume it uses the same format and, when clicked, will try to interpret the page as such. If your documentation contains an absolute link, cBioPortal will open it in a new window when clicked.
+Please be aware that the links may be case-sensitive! E.g. https://github.com/cBioPortal/cbioportal/wiki/News.md is not the same as https://github.com/cBioPortal/cbioportal/wiki/news.md
