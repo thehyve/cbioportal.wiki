@@ -19,8 +19,9 @@
 *   [What is GISTIC? What is RAE?](#what-is-gistic-what-is-rae)
 *   [What do "-2", "-1", "0", "1", and "2" mean in the copy-number data?](#what-do-2-1-0-1-and-2-mean-in-the-copy-number-data)
 *   [What are the sources of biological network data?](#what-are-the-sources-of-biological-network-data)
+*   [How does cBioPortal handle duplicate samples or sample IDs across different studies?](#how-does-cbioportal-handle-duplicate-samples-or-sample-ids-across-different-studies) 
 *   [How do I get updates on new portal developments and new data sets?](#how-do-i-get-updates-on-new-portal-developments-and-new-data-sets)
-*   [What if I have other questions / comments?](#what-if-i-have-other-questions-comments)
+*   [What if I have other questions or comments?](#what-if-i-have-other-questions-or-comments)
 
 </div>
 
@@ -119,10 +120,14 @@ These levels are derived from the copy-number analysis algorithms GISTIC or RAE,
 
 The sources of biological network data are listed [here](http://www.cbioportal.org/networks.jsp).
 
+# How does cBioPortal handle duplicate samples or sample IDs across different studies?
+
+The cBioPortal assumes that samples or patients that have the same ID are actually the same. This is important for cross-cancer queries, where each sample should only be counted once. If a sample is part of multiple cancer cohorts, its alterations are only counted once in cross-cancer summaries: while it is listed multiple times in cross-cancer mutation tables, it is only counted once in summary statistics (e.g., alteration frequencies) and in mutation diagrams. To avoid any confusion and miscounts, all sample IDs in cBioPortal of samples that are different should be unique, and identical samples in different cohorts should use the same ID.
+
 # How do I get updates on new portal developments and new data sets?
 
 Please subscribe to our low-traffic [news mailing list](http://groups.google.com/group/cbioportal-news) or follow us on [Twitter](https://twitter.com/cbioportal).
 
-# What if I have other questions / comments?
+# What if I have other questions or comments?
 
 Please contact us at [cbioportal@googlegroups.com](mailto:cbioportal@googlegroups.com). Previous discussions about cBioPortal are available on the [user discussion mailing list](http://groups.google.com/group/cbioportal).

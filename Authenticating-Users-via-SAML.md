@@ -117,7 +117,7 @@ Next, please read the Wiki page on [User Authorization](User-Authorization), and
 
 ## Modifying MSKCCPortalUserDetailsService.java
 
-This step requires that you make a modest amount of code changes.  You can either choose to modify:  [MSKCCPortalUserDetailsService.java](https://github.com/cBioPortal/cbioportal/blob/948b6833ea0d34f03e0f20c57382d0d52c2b4934/core/src/main/java/org/mskcc/cbio/portal/authentication/saml/MSKCCPortalUserDetailsService.java), or copy it and use as a reference.
+This step requires that you make a modest amount of code changes.  You can either choose to modify:  [MSKCCPortalUserDetailsService.java](https://github.com/cBioPortal/cbioportal/blob/master/core/src/main/java/org/mskcc/cbio/portal/authentication/saml/MSKCCPortalUserDetailsService.java), or copy it and use as a reference.
 
 To get MSKCCPortalUserDetailsService.java working with OneLogin, you only need to make two changes:
 
@@ -140,7 +140,7 @@ For example:
 
 ## Modify the Login.jsp Page
 
-The current [Login.jsp](https://github.com/cBioPortal/cbioportal/blob/fc22a1af3b72580d8fc6b4a2296ea55f760edbac/portal/src/main/webapp/login.jsp) page is hard-coded for Sloan Kettering Cancer Center.  We hope to fix this soon, and make the page configurable via `portal.properties`.  Until then, you will need to modify `Login.jsp` to match your specific set-up.  For example:
+The current [Login.jsp](https://github.com/cBioPortal/cbioportal/blob/master/portal/src/main/webapp/login.jsp) page is hard-coded for Sloan Kettering Cancer Center.  We hope to fix this soon, and make the page configurable via `portal.properties`.  Until then, you will need to modify `Login.jsp` to match your specific set-up.  For example:
 
 ```
 -            If you think you have received this message in error, please contact us at <a style="color:#FF0000" href="mailto:cbioportal-access@cbio.mskcc.
