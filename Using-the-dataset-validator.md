@@ -70,7 +70,7 @@ When using the `-html` option, you will get a report that looks like this in the
 ![](https://raw.githubusercontent.com/thehyve/cbioportal/validation_improvements/core/src/main/resources/validator/docs/report.png)
 
 ### Example 2
-Try out also the other test studies (`study_es_1` and `study_es_3` in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, using -v option:
+Try out also the other test studies (`study_es_1` and `study_es_3`) in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, using -v option:
 ```
 ./validateData.py -s ../../../test/scripts/test_data/study_es_1/ -u http://localhost:8080/cbioportal -v
 ```
