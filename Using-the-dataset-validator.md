@@ -4,10 +4,19 @@ To facilitate the loading of new studies into its database, cBioPortal provides 
 
 If you have a git clone of cBioPortal, the validation script `validateData.py` can be found in the folder: `<your_cbioportal_dir>/core/src/main/scripts/import_data_validator`
 
+To update your scripts run
+```
+git pull
+```
+
 ### Dependencies
 The script runs in `python 2`. If you want the script to generate html reports (recommended way for reading the validation errors, if any), then you will also need to install `jinja2` and `markdownsafe`. You can use these commands: 
 ```
-
+sudo pip2 install jinja2
+```
+and (does not always seem necessary):
+```
+sudo pip2 install markdownsafe
 ```
 
 ## Running the validation
@@ -28,7 +37,7 @@ validateData.py: error: argument -s/--study_directory is required
 -html : (optional) name of the html report file to be generated. Needs the dependencies mentioned above to be installed first 
 -v : (optional) verbose, print out all messages. As default, this option is not set.
 
-### Example
+### Example 1
 As an example, you can try it out with one of the test studies found in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, using -v option to also see the progress:
 ```
 ./validateData.py -s ../../../test/scripts/test_data/study_es_0/ -u http://localhost:8080/cbioportal -v
@@ -60,3 +69,10 @@ Validation of study succeeded.
 When using the `-html` option, you will get a report that looks like this in the case above:
 ![](https://raw.githubusercontent.com/thehyve/cbioportal/validation_improvements/core/src/main/resources/validator/docs/report.png)
 
+### Example 2
+Try out also the other test studies (`study_es_1` and `study_es_3` in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, using -v option:
+```
+./validateData.py -s ../../../test/scripts/test_data/study_es_1/ -u http://localhost:8080/cbioportal -v
+```
+Result:
+![](https://raw.githubusercontent.com/thehyve/cbioportal/validation_improvements/core/src/main/resources/validator/docs/report1.png)
