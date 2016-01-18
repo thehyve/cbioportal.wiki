@@ -57,3 +57,5 @@ INFO: -: Validation complete
 Validation of study succeeded.
 ```
 
+When using the `-html` option, you will get a report that [looks like this]() in the case above.
+
