@@ -57,5 +57,6 @@ INFO: -: Validation complete
 Validation of study succeeded.
 ```
 
-When using the `-html` option, you will get a report that [looks like this]() in the case above.
+When using the `-html` option, you will get a report that looks like this in the case above:
+![](https://raw.githubusercontent.com/thehyve/cbioportal/validation_improvements/core/src/main/resources/validator/docs/report.png)
 
