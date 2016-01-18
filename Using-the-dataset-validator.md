@@ -32,10 +32,10 @@ usage: validateData.py [-h] -s STUDY_DIRECTORY [-u URL_SERVER]
                        [-html HTML_TABLE] [-v]
 validateData.py: error: argument -s/--study_directory is required
 ```
--s : point this to the folder where your data files are found
--u : (optional) URL to your local cBioPortal server. When not provided, default is: http://localhost/cbioportal
--html : (optional) name of the html report file to be generated. Needs the dependencies mentioned above to be installed first 
--v : (optional) verbose, print out all messages. As default, this option is not set.
+- -s : point this to the folder where your data files are found
+- -u : (optional) URL to your local cBioPortal server. When not provided, default is: http://localhost/cbioportal
+- -html : (optional) name of the html report file to be generated. Needs the dependencies mentioned above to be installed first 
+- -v : (optional) verbose, print out all messages. As default, this option is not set.
 
 ### Example 1
 As an example, you can try it out with one of the test studies found in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, using -v option to also see the progress:
