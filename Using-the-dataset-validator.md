@@ -1,4 +1,4 @@
-To facilitate the loading of new studies into its database, cBioPortal provides a set of staging files formats for the various data types. To validate your files you can use the dataset validator script. This document describes how to install and use the validator script. 
+To facilitate the loading of new studies into its database, cBioPortal [provides a set of staging files formats](https://github.com/thehyve/cbioportal/wiki/File-Formats) for the various data types. To validate your files you can use the dataset validator script. This document describes how to install and use the validator script. 
 
 ## Installation
 
