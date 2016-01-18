@@ -74,5 +74,22 @@ Try out also the other test studies (`study_es_1` and `study_es_3`) in  `<your_c
 ```
 ./validateData.py -s ../../../test/scripts/test_data/study_es_1/ -u http://localhost:8080/cbioportal -v
 ```
-Result:
+Results in:
+```
+INFO: -: Requesting genes from portal at 'http://localhost:8080/cbioportal'
+INFO: -: Requesting cancertypes from portal at 'http://localhost:8080/cbioportal'
+INFO: -: Requesting clinicalattributes/patients from portal at 'http://localhost:8080/cbioportal'
+INFO: -: Requesting clinicalattributes/samples from portal at 'http://localhost:8080/cbioportal'
+INFO: data_clinical2.txt: Starting validation of file
+INFO: data_clinical2.txt: Validation of file complete
+INFO: data_expression_median.txt: Starting validation of file
+ERROR: data_expression_median.txt: line 1: column 3: Sample ID not defined in clinical file; found in file: 'TEST2-A1-A0SD-01'
+ERROR: data_expression_median.txt: Invalid column header, file cannot be parsed
+INFO: -: Validating case lists
+ERROR: cases_all.txt: Sample id not defined in clinical file; found in file: 'INVALID-A2-A0T2-01'
+INFO: -: Validation of case lists complete
+INFO: -: Validation complete
+Validation of study failed.
+```
+And respective HTML report:
 ![](https://raw.githubusercontent.com/thehyve/cbioportal/validation_improvements/core/src/main/resources/validator/docs/report1.png)
