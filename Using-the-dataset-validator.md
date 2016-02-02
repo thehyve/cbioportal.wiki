@@ -2,7 +2,7 @@ To facilitate the loading of new studies into its database, cBioPortal [provides
 
 ## Installation
 
-If you have a git clone of cBioPortal, the validation script `validateData.py` can be found in the folder: `<your_cbioportal_dir>/core/src/main/scripts/import_data_validator`
+If you have a git clone of cBioPortal, the validation script `validateData.py` can be found in the folder: `<your_cbioportal_dir>/core/src/main/scripts/importer`
 
 To update your scripts run
 ```
@@ -21,7 +21,7 @@ sudo pip2 install markdownsafe
 
 ## Running the validation
 
-To run the validator type the following when in the folder `<your_cbioportal_dir>/core/src/main/scripts/import_data_validator`: 
+To run the validator type the following when in the folder `<your_cbioportal_dir>/core/src/main/scripts/importer`: 
 ```
 ./validateData.py
 ```
