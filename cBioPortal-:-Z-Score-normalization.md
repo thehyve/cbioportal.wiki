@@ -3,7 +3,7 @@
 For some data types, when uploading to cBioPortal, it is currently necessary to also provide a z-score transformed version of your input file. This version of the data is used by cBioPortal in e.g. the oncoprint functionality. This is extra z-score input file is needed for the following types:
 - mRNA
 - RPPA
-- 
+
 
 ### How to proceed
 
@@ -753,13 +753,13 @@ Calculate the z-scores:
 
 NormalizeExpressionLevels is fairly memory intensive. You can normalize an expression file with the following commands:
 ```
-    export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
-    export CORESNAPSHOT=/app/core/target/core-0.2.0-SNAPSHOT.jar
-    export CONNECTORJAR=/vagrant/tomcat/mysql-connector*.jar
-    export CNA_FILE=/vagrant/zTest/RPS11_CNA_small.txt
-    export EXPR_FILE=/vagrant/zTest/RPS11_expression_small.txt
-    export OUT_FILE=/vagrant/zTest/out2.txt
-    export NORMALS=nvt
+export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
+export CORESNAPSHOT=/app/core/target/core-0.2.0-SNAPSHOT.jar
+export CONNECTORJAR=/vagrant/tomcat/mysql-connector*.jar
+export CNA_FILE=/vagrant/zTest/RPS11_CNA_small.txt
+export EXPR_FILE=/vagrant/zTest/RPS11_expression_small.txt
+export OUT_FILE=/vagrant/zTest/out2.txt
+export NORMALS=nvt
 
-`$JAVA_HOME/bin/java -Dspring.profiles.active=dbcp -Xmx4096m -cp :$CORESNAPSHOT org.mskcc.cbio.portal.scripts.NormalizeExpressionLevels $CNA_FILE $EXPR_FILE $OUT_FILE $NORMALS`
+$JAVA_HOME/bin/java -Dspring.profiles.active=dbcp -Xmx4096m -cp :$CORESNAPSHOT org.mskcc.cbio.portal.scripts.NormalizeExpressionLevels $CNA_FILE $EXPR_FILE $OUT_FILE $NORMALS
 ```
