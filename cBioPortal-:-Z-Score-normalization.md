@@ -7,7 +7,7 @@ For some data types, when uploading to cBioPortal, it is currently necessary to 
 
 ### How to proceed
 
-cBioPortal expects z-score normalization to take place per gene. You can produce this extra z-score file or let cBioPortal do it for your input files by using NormalizeExpressionLevels.java. Most information that now follows was taken from the comments in NormalizeExpressionLevels.java. We've also added an example of the calculation and example of running the program below.
+cBioPortal expects z-score normalization to take place per gene. You can produce this extra z-score file or let cBioPortal do it for your input files by using `NormalizeExpressionLevels.java`. Most information that now follows was taken from the comments in `NormalizeExpressionLevels.java`. We've also added an example of the calculation and example of running the program below.
 
 ## The cBioPortal NormalizeExpressionLevels method
 
