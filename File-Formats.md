@@ -17,8 +17,6 @@
 
 **This page describes the file formats that cancer study data should assume in order to be successfully imported into the database.  Unless otherwise noted, all data files are in tabular-TSV (tab separated value) format and have an associated metadata file which is in a multiline record format.  The metadata and data files should follow a [few rules documented in the Data Loading page](Data-Loading#rules).
 
-**Note, as of Dec. 9, 2014, the software makes a distinction between patients and their samples.  That is, the software can support multiple samples/patient.  In general, data files should contain sample ids and patient lists should contain patient ids.  The [clinical data][12] file is used to capture both clinical attributes and the mapping between patient and sample ids.**
-
 # Formats
 
 ## Cancer Study
@@ -376,6 +374,9 @@ profile_name: RPPA data
 ```
 
 ## Clinical Data
+
+**Note, as of Dec. 9, 2014, the software makes a distinction between patients and their samples.  That is, the software can support multiple samples/patient.  In general, data files should contain sample ids and patient lists should contain patient ids.  The clinical data file is used to capture both clinical attributes and the mapping between patient and sample ids.**
+
 
 A clinical data file is a two dimensional matrix with multiple clinical attributes which can be attached to either a patient or a sample.
 
