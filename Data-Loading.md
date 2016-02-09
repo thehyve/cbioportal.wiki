@@ -1,14 +1,27 @@
 # Data Loading
 ## General Overview
-Getting your data into cBioPortal involves two steps:
+Getting your study data into cBioPortal involves two steps:
 
-1. Validating your data
-2. Loading your data
+1. Validating your study data
+2. Loading your study data
 
 Before these steps can be performed, your data files need to comply to the format required for the data type and each file must have a meta file. This page describes what your meta and data files should look like, how you can load your data and how you can remove a study from cBioPortal. 
 Information on data validation can be found on a separate page, here.
 
 ## Meta and Data Files
+
+A study to be loaded in cBioPortal can basically consist of a directory where all the data files are located. Each *data* file needs a *meta* file that refers to it. Below is an overview of the supported files. The format and fields expected for each file is documented at the [File Formats page](File Formats). 
+
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
+
+Meta file   mandatory    Data file
+
+
+
 ### Mandatory file(s)
 #### Study
 For each cancer study to be importer by the [Importer Tool](https://github.com/cBioPortal/cbioportal/wiki/Importer%20Tool), the following file needs to exist in the cancer study directory:
