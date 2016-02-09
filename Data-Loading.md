@@ -19,7 +19,7 @@ dir
 |-meta_clinical.txt -> data_clinical.txt
 |-meta_[expression|mutations|CNA|etc] -> data_[expression|mutations|CNA|etc]
 ```
-###Rules
+#### Rules
 There are just a few rules to follow:
 - meta_study, meta_clinical and respective clinical data file are the only **mandatory** files.
 - cancer type files can be mandatory if the study is referring to a new cancer type that is not yet uploaded in the DB.
