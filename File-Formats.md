@@ -30,7 +30,7 @@ For each cancer study to be importer by the [Importer Tool](https://github.com/c
     2. ***name***: The name of the cancer type, e.g., "Breast Invasive Carcinoma".
     3. ***clinical_trial_keywords***: A comma separated list of keywords used to help associated clinical trial data with this cancer study, e.g., "breast,breast invasive".
     4. ***dedicated_color***: The color associated with this cancer study, e.g., "HotPink". We follow the [awareness ribbons](http://en.wikipedia.org/wiki/List_of_awareness_ribbons) color schema.  This color is associated with the cancer study on various web pages within the cBioPortal.
-    5. ***short_name***:  A short name used for display used on various web pages within the cBioPortal, e.g., "Breast".
+    5. ***parent_type_of_cancer***:  The `type_of_cancer` field of the cancer type of which this is a subtype, e.g., "Breast".
 
     An example record would be:
 ```
@@ -144,6 +144,7 @@ The segmented metadata file should contain the following fields:
 5. ***show_profile_in_analysis_tab***: false.
 6. ***profile_name***: A name for the segmented data, e.g., "Segmented data values".
 7. ***profile_description***: A description of the segmented data, e.g., "Segment data for the XYZ cancer study.".
+8. ***reference_genome_id***: Reference genome version, e.g."hg19" or "hg18"
 
 An example metadata file would be:
 ```
@@ -154,6 +155,7 @@ stable_id: brca_tcga_pub_segment
 show_profile_in_analysis_tab: false
 profile_description: Segment data for the BRCA study.
 profile_name: Segment data values
+reference_genome_id: hg19
 ```
 
 ## Expression Data
@@ -164,7 +166,7 @@ An expression data file is a two dimensional matrix with a gene per row and a sa
 2. ***Entrez_Gene_Id***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
 3. A real number for each sample id (column) in the dataset.
 
-For mRNA and microRNA expression data, we typically compute the relative expression of an individual gene and tumor to the gene's expression distribution in a reference population. That reference population is either all tumors that are diploid for the gene in question, or, when available, normal adjacent tissue. The returned value indicates the number of standard deviations away from the mean of expression in the reference population (Z-score). This measure is useful to determine whether a gene is up- or down-regulated relative to the normal samples or all other tumor samples.  **Note, the importer tool can create normalized (z-score) expression data on your behalf.  Please visit the [Importer Tool](https://github.com/cBioPortal/cbioportal/wiki/Importer%20Tool) wiki page for more information.**
+For mRNA expression data, we typically compute the relative expression of an individual gene and tumor to the gene's expression distribution in a reference population. That reference population is either all tumors that are diploid for the gene in question, or, when available, normal adjacent tissue. The returned value indicates the number of standard deviations away from the mean of expression in the reference population (Z-score). This measure is useful to determine whether a gene is up- or down-regulated relative to the normal samples or all other tumor samples.  **Note, the importer tool can create normalized (z-score) expression data on your behalf.  Please visit the [Importer Tool](https://github.com/cBioPortal/cbioportal/wiki/Importer%20Tool) wiki page for more information.**
 
 An example data file which includes the required column header would look like:
 ```
@@ -466,7 +468,6 @@ In order for sample counts to propagate to the data sets widget on the home page
 * ***CNA Patients***: "_cna" e.g. "brca_tcga_pub_cna".
 * ***mRNA (RNA-SeqV2)***: "_rna_seq_v2_mrna" e.g. "brca_tcga_pub_rna_seq_v2_mrna".
 * ***mRNA (microarray)***: "_mrna" e.g. "brca_tcga_pub_mrna".
-* ***miRNA***: _microrna" e.g. "brca_tcga_pub_microrna".
 * ***Methylation (HM27)***: "_methylation_hm27" e.g. "brca_tcga_pub_methylation_hm27".
 * ***RPPA***: "_rppa" e.g. "brca_tcga_pub_rppa".
 * ***Complete***: "_3way_complete" e.g. "brca_tcga_pub_3way_complete", (mRNA, CNA, & sequencing). 
@@ -480,7 +481,7 @@ The timeline data is a representation of the various events that occur during th
    
  ii) ***START_DATE(required)***: This is start point of any event, calculated in days from the date of diagnosis (which will act   as point zero on the timeline scale).
    
- iii) ***STOP_DATE (depending upon event type)***: Only required if the EVENT_TYPE is TREATMENT. The end date is calculated in days from the date of diagnosis (which will act as point zero on the timeline scale).
+ iii) ***STOP_DATE (depending upon event type)***: Only required if the EVENT_TYPE is TREATMENT. The end date is calculated in days from the date of diagnosis (which will act as point zero on the timeline scale). It must not be set for event type SPECIMEN.
    
  iv) ***EVENT_TYPE***: In this category, the event type is defined. This can be TREATMENT, STATUS, SPECIMEN, IMAGING or SURGERY
 
@@ -518,3 +519,13 @@ d) ***EVENT_TYPE: IMAGING***
  i) ***cancer_study_identifier***: A string used to uniquely identify this cancer study within the database, e.g., "brca_joneslab_2013". This identifier will be used throughout the remaining cancer study data files.
 
  ii) ***genetic_alteration_type***: TIMELINE.
+
+ iii) ***datatype***: TIMELINE
+
+ iv) ***stable_id***: typically the cancer_study_identifier with an "_timeline".
+
+ v) ***show_profile_in_analysis_tab***: false.
+
+ vi) ***profile_name***: A name for the timeline data, e.g., "Timeline".
+
+ vii) ***profile_description***: A description of the timeline data, e.g., "Treatment data" 
