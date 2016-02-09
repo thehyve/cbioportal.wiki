@@ -12,11 +12,11 @@ Information on data validation can be found on a separate page, here.
 
 A study to be loaded in cBioPortal can basically consist of a directory where all the data files are located. Each *data* file needs a *meta* file that refers to it. Below is an overview of the supported files. The format and fields expected for each file is documented at the [File Formats page](File Formats). 
 
-| Tables        | Are           | Cool  |
+| Meta file     | Mandatory     | Data file|
 | ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+| Study         | Y             | NA    |
+| Study         | Y             | NA    |
+| Study         | Y             | NA    |
 
 Meta file   mandatory    Data file
 
