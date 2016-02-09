@@ -36,3 +36,8 @@ The [metaImport script](Using-the-metaImport-script) can be used to run the vali
 ## Removing a Study
 
 To remove a study, the [cbioportalImporter script](Removing-a-study) can be used. 
+
+
+## Example study
+
+We have provided an example dataset on our [Downloads](TODO) page for use as reference when creating data files.
