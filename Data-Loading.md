@@ -10,15 +10,21 @@ Information on data validation can be found on a separate page, here.
 
 ## Meta and Data Files
 
-A study to be loaded in cBioPortal can basically consist of a directory where all the data files are located. Each *data* file needs a *meta* file that refers to it. Below is an overview of the supported files. The format and fields expected for each file is documented at the [File Formats page](File Formats). 
+A study to be loaded in cBioPortal can basically consist of a directory where all the data files are located. Each *data* file needs a *meta* file that refers to it. Below is an example of the files in such a directory. The format and fields expected for each file are documented at the [File Formats page](File Formats). 
 
-| Meta file     | Mandatory     | Data file|
-| ------------- |:-------------:| -----:|
-| Study         | Y             | NA    |
-| Study         | Y             | NA    |
-| Study         | Y             | NA    |
+```
+dir
+|-meta_study.txt
+|-meta_cancer_type.txt -> cancer_type.txt
+|-meta_clinical.txt -> data_clinical.txt
+|-meta_[expression|mutations|CNA|etc] -> data_[expression|mutations|CNA|etc]
+```
+**Rules**: there are just a few rules to follow:
+- meta_study, meta_clinical and respective clinical data file are mandatory.
+- meta files can be named anything, as long as it or ends with name 'meta'. E.g. meta_test, meta.test, test.meta are all fine, metal_test, metastudy are wrong.
+- data files can be named anything and are referenced by a property `data_filename` set in the meta file. 
 
-Meta file   mandatory    Data file
+
 
 
 
