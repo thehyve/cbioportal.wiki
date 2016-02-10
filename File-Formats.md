@@ -15,7 +15,7 @@
 
 # Introduction
 
-**This page describes the file formats that cancer study data should assume in order to be successfully imported into the database.  Unless otherwise noted, all data files are in tabular-TSV (tab separated value) format and have an associated metadata file which is in a multiline record format.  The metadata and data files should follow a [few rules documented in the Data Loading page](Data-Loading#rules).**
+**This page describes the file formats that cancer study data should assume in order to be successfully imported into the database.  Unless otherwise noted, all data files are in tabular-TSV (tab separated value) format and have an associated metadata file which is in a multiline record format.  The metadata and data files should follow a [few rules documented in the Data Loading page](Data-Loading#meta-and-data-files).**
 
 # Formats
 
@@ -54,8 +54,11 @@ The file is comprised of the following fields:
 3. **data_filename**: &lt;your datafile&gt;
 
 ##### Example
+An example meta_cancer_type.txt file would be:
 ```
-TODO
+genetic_alteration_type: CANCER_TYPE
+datatype: CANCER_TYPE
+data_filename: cancer_type.txt
 ```
 
 #### Data file
@@ -72,7 +75,70 @@ An example record would be:
 ```
 brca<TAB>Breast Invasive Carcinoma<TAB>breast,breast invasive<TAB>HotPink<TAB>Breast
 ```
-### Datatype Dependent Files
+
+## Clinical Data
+
+**Note, as of Dec. 9, 2014, the software makes a distinction between patients and their samples.  That is, the software can support multiple samples/patient.  In general, data files should contain sample ids and patient lists should contain patient ids.  The clinical data file is used to capture both clinical attributes and the mapping between patient and sample ids.**
+
+#### Meta file: meta_clinical.txt
+The clinical metadata file should contain the following fields:
+
+1. ***cancer_study_identifier***: same value specified in meta_study.txt.
+2. ***genetic_alteration_type***: CLINICAL.
+3. ***datatype***: CLINICAL.
+4. **data_filename**: &lt;your datafile&gt;
+
+##### Example
+An example metadata file would be:
+```
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: CLINICAL
+datatype: CLINICAL
+data_filename: data_clinical2.txt
+```
+#### Data file
+A clinical data file is a two dimensional matrix with multiple clinical attributes which can be attached to either a patient or a sample.
+
+The first five rows of a clinical data file contain tab-delimited metadata about the clinical attributes and should start with a '#' symbol:
+
+1. ***Display Name***: The display name for each clinical attribute.
+2. ***Description***: Long(er) description of each clinical attribute.
+3. ***Datatype***: The datatype of each clinical attribute (must be one of:  STRING, NUMBER, BOOLEAN).
+4. ***Attribute Type***: The type of each clinical attribute, e.g. should this attribute be attached to a PATIENT or SAMPLE.
+5. ***Priority***: A number which indicates the importance of each attribute.  In the future, higher priority attributes will appear in more prominent places than lower priority ones on relevant pages.  A lower number indicates a higher priority.
+
+Following the metadata rows comes a tab delimited list of clinical attributes (column headers).  
+
+The following tab-delimited values are required:
+
+1. ***PATIENT_ID (required)***: A patient ID.
+2. ***SAMPLE_ID (required)***:  A sample ID.
+3. ***OS_MONTHS (required)***:  Overall survival in months since initial diagnosis.
+4. ***OS_STATUS (required)***:  Overall patient survival status.
+5. ***DFS_MONTHS (required)***: Disease free (months) since initial treatment.
+6. ***DFS_STATUS (required)***: Disease free status since initial treatment.
+7. ***CANCER_TYPE (optional)***: Disease type.
+8. ***CANCER_TYPE_DETAILED (optional)***: Cancer Type Detailed.
+9. [ Other Clinical Attribute Headers]
+
+Note that each row must have a PATIENT_ID and a SAMPLE_ID, and this mapping is the only mechanism we have for associating a sample with a patient.  It also enables one to associate multiple samples to one patient -- for example, a single patient may have had multiple biopsies, each of which has been genomically profiled. 
+
+[Clinical Attribute Headers] are freeform, you can add any parameter you have tracked, and cBioPortal will interpret them (be sure to provide the correct 'Datatype' and 'attribute type' as described above, for optimal search results and filtering).
+
+##### Example
+An example data file would look like:
+```
+#Patient Identifier<TAB>Sample Identifier<TAB>Subtype<TAB>Overall Survival Status<TAB>Overall Survival (Months)<TAB>Disease Free Status<TAB>Disease Free (Months)<TAB>...
+#Patient identifier<TAB>Sample Identifier<TAB>Subtype description<TAB>Overall survival status<TAB>Overall survival in months since diagnosis<TAB>Disease free status<TAB>Disease free in months since treatment<TAB>...
+#STRING<TAB>STRING<TAB>STRING<TAB>STRING<TAB>NUMBER<TAB>STRING<TAB>NUMBER<TAB>...
+#PATIENT<TAB>SAMPLE<TAB>SAMPLE<TAB>PATIENT<TAB>PATIENT<TAB>PATIENT<TAB><PATIENT>...
+#1<TAB>1<TAB>1<TAB>1<TAB>1<TAB>1<TAB>1<TAB>
+PATIENT_ID<TAB>SAMPLE_ID<TAB>SUBTYPE<TAB>OS_STATUS<TAB>OS_MONTHS<TAB>DFS_STATUS<TAB>DFS_MONTHS<TAB>...
+PATIENT_ID_1<TAB>SAMPLE_ID_1<TAB>basal-like<TAB>DECEASED<TAB>17.97<TAB>Recurred/Progressed<TAB>30.98<TAB>...
+PATIENT_ID_2<TAB>SAMPLE_ID_2<TAB>Her2 enriched<TAB>LIVING<TAB>63.01<TAB>DiseaseFree<TAB>63.01<TAB>...
+...
+...
+```
 
 
 ## Discrete Copy Number Data
@@ -395,73 +461,6 @@ show_profile_in_analysis_tab: false
 profile_name: RPPA data
 ```
 
-## Clinical Data
-
-**Note, as of Dec. 9, 2014, the software makes a distinction between patients and their samples.  That is, the software can support multiple samples/patient.  In general, data files should contain sample ids and patient lists should contain patient ids.  The clinical data file is used to capture both clinical attributes and the mapping between patient and sample ids.**
-
-
-A clinical data file is a two dimensional matrix with multiple clinical attributes which can be attached to either a patient or a sample.
-
-The first five rows of a clinical data file contain tab-delimited metadata about the clinical attributes and should start with a '#' symbol:
-
-1. ***Display Name***: The display name for each clinical attribute.
-2. ***Description***: Long(er) description of each clinical attribute.
-3. ***Datatype***: The datatype of each clinical attribute (must be one of:  STRING, NUMBER, BOOLEAN).
-4. ***Attribute Type***: The type of each clinical attribute, e.g. should this attribute be attached to a PATIENT or SAMPLE.
-5. ***Priority***: A number which indicates the importance of each attribute.  In the future, higher priority attributes will appear in more prominent places than lower priority ones on relevant pages.  A lower number indicates a higher priority.
-
-Following the metadata rows comes a tab delimited list of clinical attributes (column headers).  
-
-The following tab-delimited values are required in the order specified:
-
-1. ***PATIENT_ID (required)***: A patient ID.
-2. ***SAMPLE_ID (required)***:  A sample ID.
-3. ***OS_MONTHS (required)***:  Overall survival in months since initial diagnosis.
-4. ***OS_STATUS (required)***:  Overall patient survival status.
-5. ***DFS_MONTHS (required)***: Disease free (months) since initial treatment.
-6. ***DFS_STATUS (required)***: Disease free status since initial treatment.
-7. ***CANCER_TYPE (optional)***: Disease type.
-8. ***CANCER_TYPE_DETAILED (optional)***: Cancer Type Detailed.
-3. [ Other Clinical Attribute Headers]
-
-Note that each row must have a PATIENT_ID and a SAMPLE_ID, and this mapping is the only mechanism we have for associating a sample with a patient.  It also enables one to associate multiple samples to one patient -- for example, a single patient may have had multiple biopsies, each of which has been genomically profiled. Note that reusing the deprecated "CASE_ID" will lead to erroneous display after loading.
-
-[Clinical Attribute Headers] are freeform, you can add any parameter you have tracked, and cBio will interpret them (be sure to provide the correct 'Datatype' and 'attribute type' as described above, for optimal search results and filtering).
-
-An example data file would look like:
-```
-#Patient Identifier<TAB>Sample Identifier<TAB>Subtype<TAB>Overall Survival Status<TAB>Overall Survival (Months)<TAB>Disease Free Status<TAB>Disease Free (Months)<TAB>...
-#Patient identifier<TAB>Sample Identifier<TAB>Subtype description<TAB>Overall survival status<TAB>Overall survival in months since diagnosis<TAB>Disease free status<TAB>Disease free in months since treatment<TAB>...
-#STRING<TAB>STRING<TAB>STRING<TAB>STRING<TAB>NUMBER<TAB>STRING<TAB>NUMBER<TAB>...
-#PATIENT<TAB>SAMPLE<TAB>SAMPLE<TAB>PATIENT<TAB>PATIENT<TAB>PATIENT<TAB><PATIENT>...
-#1<TAB>1<TAB>1<TAB>1<TAB>1<TAB>1<TAB>1<TAB>
-PATIENT_ID<TAB>SAMPLE_ID<TAB>SUBTYPE<TAB>OS_STATUS<TAB>OS_MONTHS<TAB>DFS_STATUS<TAB>DFS_MONTHS<TAB>...
-PATIENT_ID_1<TAB>SAMPLE_ID_1<TAB>basal-like<TAB>DECEASED<TAB>17.97<TAB>Recurred/Progressed<TAB>30.98<TAB>...
-PATIENT_ID_2<TAB>SAMPLE_ID_2<TAB>Her2 enriched<TAB>LIVING<TAB>63.01<TAB>DiseaseFree<TAB>63.01<TAB>...
-...
-...
-```
-
-The clinical metadata file should contain the following fields:
-
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
-2. ***genetic_alteration_type***: CLINICAL.
-3. ***datatype***: FREE-FORM.
-4. ***stable_id***: typically the cancer_study_identifier with an "_clinical".
-5. ***show_profile_in_analysis_tab***: false.
-6. ***profile_name***: A name for the clinical data, e.g., "Clinical".
-7. ***profile_description***: A description of the clinical data, e.g., "Clinical data for 55 patients." 
-
-An example metadata file would be:
-```
-cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: CLINICAL
-datatype: FREE-FORM
-stable_id: brca_tcga_pub_clinical
-profile_description: Clinical data for 55 patients.
-show_profile_in_analysis_tab: false
-profile_name: Clinical
-```
 
 ## Case Lists
 
