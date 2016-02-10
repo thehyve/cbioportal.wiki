@@ -184,6 +184,7 @@ For each gene (row) in the data file, the following columns are required in the 
 One or both of:
 - ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
 - ***Entrez_Gene_Id***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
+
 And:
 - An additional column for each sample in the dataset using the sample id as the column header.
 
