@@ -243,30 +243,28 @@ A SEG file (segmented data; .seg or .cbs) is a tab-delimited text file that list
 The segmented metadata file should contain the following fields:
 
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
-2. ***genetic_alteration_type***: SEGMENT.
-3. ***datatype***: SEGMENT.
-4. ***stable_id***: typically the cancer_study_identifier with an "_segment" suffix.
-5. ***show_profile_in_analysis_tab***: false.
-6. ***profile_name***: A name for the segmented data, e.g., "Segmented data values".
-7. ***profile_description***: A description of the segmented data, e.g., "Segment data for the XYZ cancer study.".
-8. ***reference_genome_id***: Reference genome version, e.g."hg19" or "hg18"
+2. ***genetic_alteration_type***: COPY_NUMBER_ALTERATION.
+3. ***datatype***: SEG.
+4. ***reference_genome_id***: Reference genome version. Allowed values: "hg19"
+5. ***description***: A description of the segmented data, e.g., "Segment data for the XYZ cancer study.".
+6. **data_filename**: &lt;your datafile&gt;
 
 #### Example:
-An example metadata file would be:
+An example metadata file, e.g. meta_cna_seg.txt, would be:
 ```
 cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: SEGMENT
-datatype: SEGMENT
-stable_id: brca_tcga_pub_segment
-show_profile_in_analysis_tab: false
-profile_description: Segment data for the BRCA study.
-profile_name: Segment data values
+genetic_alteration_type: COPY_NUMBER_ALTERATION
+datatype: SEG
 reference_genome_id: hg19
+description: Somatic CNA data (copy number ratio from tumor samples minus ratio from matched normals) from TCGA.
+data_filename: brca_tcga_data_cna_hg19.seg
 ```
 
 #### Data file:
 
 The first row contains column headings and each subsequent row contains a locus and an associated numeric value. See also the [Broad IGV page on this format](https://www.broadinstitute.org/software/igv/SEG).
+
+#### Example:
 
 An example data file which includes the required column header would look like:
 ```
