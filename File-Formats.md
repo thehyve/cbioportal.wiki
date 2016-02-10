@@ -114,17 +114,24 @@ The following tab-delimited values are required:
 
 1. ***PATIENT_ID (required)***: A patient ID.
 2. ***SAMPLE_ID (required)***:  A sample ID.
+
+The following tab-delimited values are needed if you want the survival analysis plots to be shown in the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga):
+
 3. ***OS_MONTHS (required)***:  Overall survival in months since initial diagnosis.
 4. ***OS_STATUS (required)***:  Overall patient survival status.
 5. ***DFS_MONTHS (required)***: Disease free (months) since initial treatment.
 6. ***DFS_STATUS (required)***: Disease free status since initial treatment.
+
+The following tab-delimited values are needed if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
+
 7. ***CANCER_TYPE (optional)***: Disease type.
 8. ***CANCER_TYPE_DETAILED (optional)***: Cancer Type Detailed.
-9. [ Other Clinical Attribute Headers]
+
+Other Clinical Attribute Headers:
+
+9. [ Other Clinical Attribute Headers]: clinical attribute headers are freeform, you can add any parameter you have tracked, and cBioPortal will interpret them (be sure to provide the correct 'Datatype' and 'attribute type' as described above, for optimal search results and filtering).
 
 Note that each row must have a PATIENT_ID and a SAMPLE_ID, and this mapping is the only mechanism we have for associating a sample with a patient.  It also enables one to associate multiple samples to one patient -- for example, a single patient may have had multiple biopsies, each of which has been genomically profiled. 
-
-[Clinical Attribute Headers] are freeform, you can add any parameter you have tracked, and cBioPortal will interpret them (be sure to provide the correct 'Datatype' and 'attribute type' as described above, for optimal search results and filtering).
 
 ##### Example
 An example data file would look like:
