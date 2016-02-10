@@ -237,7 +237,7 @@ The log2 copy number data file follows the same format as expression data files.
 
 ## Segmented Data
 
-A SEG file (segmented data; .seg or .cbs) is a tab-delimited text file that lists loci and associated numeric values. The segmented data file format is the output of the Circular Binary Segmentation algorithm (Olshen et al., 2004).  **Segment data for import into the cBioPortal should be based on build 37 (hg19)**. This Segment data enables the CNA overview lane in the Genomic overview of the Patient view (as [can be seen in this example](http://www.cbioportal.org/case.do?sample_id=TCGA-BH-A0E6-01&cancer_study_id=brca_tcga)). 
+A SEG file (segmented data; .seg or .cbs) is a tab-delimited text file that lists loci and associated numeric values. The segmented data file format is the output of the Circular Binary Segmentation algorithm (Olshen et al., 2004).  **Segment data for import into the cBioPortal should be based on build 37 (hg19)**. This Segment data enables the 'CNA' lane in the Genomic overview of the Patient view (as [can be seen in this example](http://www.cbioportal.org/case.do?sample_id=TCGA-BH-A0E6-01&cancer_study_id=brca_tcga)). 
 
 #### Meta file:
 The segmented metadata file should contain the following fields:
@@ -281,7 +281,69 @@ SAMPLE_ID_2<TAB>2<TAB>5512374<TAB>159004775<TAB>80678<TAB>-0.0013
 
 ## Expression Data
 
-An expression data file is a two dimensional matrix with a gene per row and a sample per column.  For each gene-sample pair, a real number represents the gene expression in that sample.  For each gene (row) in the data file, the following tab-delimited values are required in the order specified:
+An expression data file is a two dimensional matrix with a gene per row and a sample per column.  For each gene-sample pair, a real number represents the gene expression in that sample.  
+
+#### Meta file:
+
+The expression metadata file should contain the following fields:
+
+1. ***cancer_study_identifier***: same value specified in meta_study.txt.
+2. ***genetic_alteration_type***: MRNA_EXPRESSION.
+3. ***datatype***: CONTINUOUS, DISCRETE or Z-SCORE.
+4. ***stable_id***: see table below.
+5. ***show_profile_in_analysis_tab***: false (true if Z-SCORE).
+6. ***profile_name***: A name for the expression data, e.g., "mRNA expression (microarray)".
+7. ***profile_description***: A description of the expression data, e.g., "Expression levels (Agilent microarray).".
+
+#### Allowed stable_id values for MRNA_EXPRESSION
+For historical reasons, the following static set of stable_id values is expected.
+
+Markdown | Less | Pretty
+--- | --- | ---
+*Still* | `renders` | **nicely**
+1 | 2 | 3
+MRNA_EXPRESSION|CONTINUOUS|mrna_U133
+MRNA_EXPRESSION|Z-SCORE|mrna_U133_Zscores
+MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_median_Zscores
+MRNA_EXPRESSION|Z-SCORE|mrna_median_Zscores
+MRNA_EXPRESSION|CONTINUOUS|rna_seq_mrna
+MRNA_EXPRESSION|CONTINUOUS|rna_seq_v2_mrna
+MRNA_EXPRESSION|Z-SCORE|rna_seq_v2_mrna_median_Zscores
+MRNA_EXPRESSION|CONTINUOUS|mirna
+MRNA_EXPRESSION|Z-SCORE|mirna_median_Zscores
+MRNA_EXPRESSION|Z-SCORE|mrna_merged_median_Zscores
+MRNA_EXPRESSION|CONTINUOUS|mrna
+MRNA_EXPRESSION|DISCRETE|mrna_outliers
+MRNA_EXPRESSION|Z-SCORE|mrna_zbynorm
+MRNA_EXPRESSION|CONTINUOUS|rna_seq_mrna_capture
+MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_capture_Zscores
+
+
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: MRNA_EXPRESSION
+datatype: CONTINUOUS
+stable_id: mrna
+profile_description: Expression levels (Agilent microarray).
+show_profile_in_analysis_tab: false
+profile_name: mRNA expression (microarray)
+data_filename: data_expression_median.txt
+
+
+
+An example metadata file would be:
+```
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: MRNA_EXPRESSION
+datatype: Z-SCORE
+stable_id: brca_tcga_pub_mrna
+profile_description: Expression levels (Agilent microarray).
+show_profile_in_analysis_tab: false
+profile_name: mRNA expression (microarray)
+```
+
+#### Data file:
+
+For each gene (row) in the data file, the following tab-delimited values are required in the order specified:
 
 1. ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
 2. ***Entrez_Gene_Id***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
@@ -298,26 +360,7 @@ AGRN<TAB>375790<TAB>0.142<TAB>0.091<TAB>...
 ...
 ```
 
-The expression metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
-2. ***genetic_alteration_type***: MRNA_EXPRESSION.
-3. ***datatype***: CONTINUOUS (or Z-SCORE).
-4. ***stable_id***: typically the cancer_study_identifier with an "mrna" or "mrna_median_Zscores" suffix.
-5. ***show_profile_in_analysis_tab***: false (true if Z-SCORE).
-6. ***profile_name***: A name for the expression data, e.g., "mRNA expression (microarray)".
-7. ***profile_description***: A description of the expression data, e.g., "Expression levels (Agilent microarray).".
-
-An example metadata file would be:
-```
-cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: MRNA_EXPRESSION
-datatype: Z-SCORE
-stable_id: brca_tcga_pub_mrna
-profile_description: Expression levels (Agilent microarray).
-show_profile_in_analysis_tab: false
-profile_name: mRNA expression (microarray)
-```
 
 ## Mutation Data
 
