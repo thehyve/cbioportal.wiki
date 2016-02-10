@@ -81,7 +81,7 @@ brca<TAB>Breast Invasive Carcinoma<TAB>breast,breast invasive<TAB>HotPink<TAB>Br
 
 **Note, as of Dec. 9, 2014, the software makes a distinction between patients and their samples.  That is, the software can support multiple samples/patient.  In general, data files should contain sample ids and patient lists should contain patient ids.  The clinical data file is used to capture both clinical attributes and the mapping between patient and sample ids.**
 
-#### Meta file: meta_clinical.txt
+#### Meta file:
 The clinical metadata file should contain the following fields:
 
 1. ***cancer_study_identifier***: same value specified in meta_study.txt.
@@ -90,7 +90,7 @@ The clinical metadata file should contain the following fields:
 4. **data_filename**: &lt;your datafile&gt;
 
 ##### Example
-An example metadata file would be:
+An example metadata file, e.g. meta_clinical.txt, would be:
 ```
 cancer_study_identifier: brca_tcga_pub
 genetic_alteration_type: CLINICAL
@@ -124,8 +124,8 @@ The following tab-delimited values are needed if you want the survival analysis 
 
 The following tab-delimited values are needed if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
 
-- ***CANCER_TYPE (optional)***: Disease type.
-- ***CANCER_TYPE_DETAILED (optional)***: Cancer Type Detailed.
+- ***CANCER_TYPE (required)***: Disease type.
+- ***CANCER_TYPE_DETAILED (required)***: Cancer Type Detailed.
 
 Other Clinical Attribute Headers:
 
@@ -204,32 +204,69 @@ AGRN<TAB>375790<TAB>2<TAB>0<TAB>...
 
 ## Log2 Copy Number Data
 
-The log2 copy number data file follows the same format as expression data files.  See [Expression Data](#expression-data) for a description of the expression data file format.
-
+#### Meta file:
 The log2 copy number metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. ***genetic_alteration_type***: COPY_NUMBER_ALTERATION.
-3. ***datatype***: LOG-VALUE.
-4. ***stable_id***: typically the cancer_study_identifier with an "_log2CNA" suffix.
+3. ***datatype***: LOG2-VALUE.
+4. ***stable_id***: "log2CNA" 
 5. ***show_profile_in_analysis_tab***: false.
 6. ***profile_name***: A name for the log2 copy number data, e.g., "Log2 copy-number values".
 7. ***profile_description***: A description of the copy number data, e.g., "Log2 copy-number values for each gene (from Affymetrix SNP6).".
+8. **data_filename**: &lt;your datafile&gt;
 
-An example metadata file would be:
+
+##### Example
+An example metadata file, e.g. meta_CNA_log2.txt, would be:
 ```
 cancer_study_identifier: brca_tcga_pub
 genetic_alteration_type: COPY_NUMBER_ALTERATION
-datatype: LOG-VALUE
-stable_id: brca_tcga_pub_log2CNA
+datatype: LOG2-VALUE
+stable_id: log2CNA
 show_profile_in_analysis_tab: false
 profile_description: Log2 copy-number values for each gene (from Affymetrix SNP6).
 profile_name: Log2 copy-number values
+data_filename: data_log2CNA.txt
 ```
+
+#### Data file
+
+The log2 copy number data file follows the same format as expression data files.  See [Expression Data](#expression-data) for a description of the expression data file format.
+
 
 ## Segmented Data
 
-A SEG file (segmented data; .seg or .cbs) is a tab-delimited text file that lists loci and associated numeric values. The first row contains column headings and each subsequent row contains a locus and an associated numeric value.  The segmented data file format is the output of the Circular Binary Segmentation algorithm (Olshen et al., 2004).  **Segment data for import into the cBioPortal should be based on build 37 (hg19)**.
+A SEG file (segmented data; .seg or .cbs) is a tab-delimited text file that lists loci and associated numeric values. The segmented data file format is the output of the Circular Binary Segmentation algorithm (Olshen et al., 2004).  **Segment data for import into the cBioPortal should be based on build 37 (hg19)**. 
+
+#### Meta file:
+The segmented metadata file should contain the following fields:
+
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. ***genetic_alteration_type***: SEGMENT.
+3. ***datatype***: SEGMENT.
+4. ***stable_id***: typically the cancer_study_identifier with an "_segment" suffix.
+5. ***show_profile_in_analysis_tab***: false.
+6. ***profile_name***: A name for the segmented data, e.g., "Segmented data values".
+7. ***profile_description***: A description of the segmented data, e.g., "Segment data for the XYZ cancer study.".
+8. ***reference_genome_id***: Reference genome version, e.g."hg19" or "hg18"
+
+#### Example:
+An example metadata file would be:
+```
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: SEGMENT
+datatype: SEGMENT
+stable_id: brca_tcga_pub_segment
+show_profile_in_analysis_tab: false
+profile_description: Segment data for the BRCA study.
+profile_name: Segment data values
+reference_genome_id: hg19
+```
+
+#### Data file:
+
+The first row contains column headings and each subsequent row contains a locus and an associated numeric value. See also the [Broad IGV page on this format](https://www.broadinstitute.org/software/igv/SEG).
 
 An example data file which includes the required column header would look like:
 ```
@@ -242,28 +279,7 @@ SAMPLE_ID_2<TAB>2<TAB>5512374<TAB>159004775<TAB>80678<TAB>-0.0013
 ...
 ```
 
-The segmented metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
-2. ***genetic_alteration_type***: SEGMENT.
-3. ***datatype***: SEGMENT.
-4. ***stable_id***: typically the cancer_study_identifier with an "_segment" suffix.
-5. ***show_profile_in_analysis_tab***: false.
-6. ***profile_name***: A name for the segmented data, e.g., "Segmented data values".
-7. ***profile_description***: A description of the segmented data, e.g., "Segment data for the XYZ cancer study.".
-8. ***reference_genome_id***: Reference genome version, e.g."hg19" or "hg18"
-
-An example metadata file would be:
-```
-cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: SEGMENT
-datatype: SEGMENT
-stable_id: brca_tcga_pub_segment
-show_profile_in_analysis_tab: false
-profile_description: Segment data for the BRCA study.
-profile_name: Segment data values
-reference_genome_id: hg19
-```
 
 ## Expression Data
 
