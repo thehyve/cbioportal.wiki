@@ -112,24 +112,24 @@ Following the metadata rows comes a tab delimited list of clinical attributes (c
 
 The following tab-delimited values are required:
 
-1. ***PATIENT_ID (required)***: A patient ID.
-2. ***SAMPLE_ID (required)***:  A sample ID.
+- ***PATIENT_ID (required)***: A patient ID.
+- ***SAMPLE_ID (required)***:  A sample ID.
 
 The following tab-delimited values are needed if you want the survival analysis plots to be shown in the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga):
 
-3. ***OS_MONTHS (required)***:  Overall survival in months since initial diagnosis.
-4. ***OS_STATUS (required)***:  Overall patient survival status.
-5. ***DFS_MONTHS (required)***: Disease free (months) since initial treatment.
-6. ***DFS_STATUS (required)***: Disease free status since initial treatment.
+- ***OS_MONTHS (required)***:  Overall survival in months since initial diagnosis.
+- ***OS_STATUS (required)***:  Overall patient survival status.
+- ***DFS_MONTHS (required)***: Disease free (months) since initial treatment.
+- ***DFS_STATUS (required)***: Disease free status since initial treatment.
 
 The following tab-delimited values are needed if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
 
-7. ***CANCER_TYPE (optional)***: Disease type.
-8. ***CANCER_TYPE_DETAILED (optional)***: Cancer Type Detailed.
+- ***CANCER_TYPE (optional)***: Disease type.
+- ***CANCER_TYPE_DETAILED (optional)***: Cancer Type Detailed.
 
 Other Clinical Attribute Headers:
 
-9. [ Other Clinical Attribute Headers]: clinical attribute headers are freeform, you can add any parameter you have tracked, and cBioPortal will interpret them (be sure to provide the correct 'Datatype' and 'attribute type' as described above, for optimal search results and filtering).
+- **Other Clinical Attribute Headers**: clinical attribute headers are freeform, you can add any parameter you have tracked, and cBioPortal will interpret them (be sure to provide the correct 'Datatype' and 'attribute type' as described above, for optimal search results and filtering).
 
 Note that each row must have a PATIENT_ID and a SAMPLE_ID, and this mapping is the only mechanism we have for associating a sample with a patient.  It also enables one to associate multiple samples to one patient -- for example, a single patient may have had multiple biopsies, each of which has been genomically profiled. 
 
@@ -148,17 +148,53 @@ PATIENT_ID_2<TAB>SAMPLE_ID_2<TAB>Her2 enriched<TAB>LIVING<TAB>63.01<TAB>DiseaseF
 ...
 ```
 
-
 ## Discrete Copy Number Data
 
-The discrete copy number data file contain values that would be derived from copy-number analysis algorithms like [GISTIC](http://www.ncbi.nlm.nih.gov/sites/entrez?term=18077431) or [RAE](http://www.ncbi.nlm.nih.gov/sites/entrez?term=18784837). For each gene (row) in the data file, the following columns are required in the order specified:
+The discrete copy number data file contain values that would be derived from copy-number analysis algorithms like [GISTIC](http://www.ncbi.nlm.nih.gov/sites/entrez?term=18077431) or [RAE](http://www.ncbi.nlm.nih.gov/sites/entrez?term=18784837). 
+
+The discrete copy number data file contain values that would be derived from copy-number analysis algorithms like [GISTIC](http://www.ncbi.nlm.nih.gov/sites/entrez?term=18077431) or [RAE](http://www.ncbi.nlm.nih.gov/sites/entrez?term=18784837).
+
+##### Meta file: 
+The meta file is comprised of the following fields:
+
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **genetic_alteration_type**: COPY_NUMBER_ALTERATION
+3. **datatype**: DISCRETE
+4. **stable_id**: "gistic"
+5. **show_profile_in_analysis_tab**: true
+6. **profile_name**: A name for the discrete copy number data, e.g., "Putative copy-number alterations from GISTIC"
+7. **profile_description**: A description of the copy number data, e.g., "Putative copy-number from GISTIC 2.0. Values: -2 = homozygous deletion; -1 = hemizygous deletion; 0 = neutral / no change; 1 = gain; 2 = high level amplification."
+8. **data_filename**: &lt;your datafile&gt;
+
+##### Example
+An example metadata file could be named meta_CNA.txt and its contents could be:
+```
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: COPY_NUMBER_ALTERATION
+datatype: DISCRETE
+stable_id: gistic
+show_profile_in_analysis_tab: true
+profile_name: Putative copy-number alterations from GISTIC
+profile_description: Putative copy-number from GISTIC 2.0. Values: -2 = homozygous deletion; -1 = hemizygous deletion; 0 = neutral / no change; 1 = gain; 2 = high level amplification.
+data_filename: data_CNA.txt
+```
+
+#### Data file
+
+For each gene (row) in the data file, the following columns are required in the order specified:
 
 1. ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
 2. ***Entrez_Gene_Id***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
 3. An additional column for each sample in the dataset using the sample id as the column header.
 
-For each gene-sample pair, a copy number level is specified. "-2" is a deep loss, possibly a homozygous deletion, "-1" is a single-copy loss (heterozygous deletion), "0" is diploid, "1" indicates a low-level gain, and "2" is a high-level amplification.
+For each gene-sample pair, a copy number level is specified:
+- "-2" is a deep loss, possibly a homozygous deletion
+- "-1" is a single-copy loss (heterozygous deletion)
+- "0" is diploid
+- "1" indicates a low-level gain
+- "2" is a high-level amplification.
 
+#### Example
 An example data file which includes the required column header would look like:
 ```
 Hugo_Symbol<TAB>Entrez_Gene_Id<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
@@ -166,27 +202,6 @@ ACAP3<TAB>116983<TAB>0<TAB>-1<TAB>...
 AGRN<TAB>375790<TAB>2<TAB>0<TAB>...
 ...
 ...
-```
-
-The discrete copy number metadata file should contain the following fields:
-
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
-2. ***genetic_alteration_type***: COPY_NUMBER_ALTERATION.
-3. ***datatype***: DISCRETE.
-4. ***stable_id***: typically the cancer_study_identifier with an "_gistic" suffix.
-5. ***show_profile_in_analysis_tab***: true.
-6. ***profile_name***: A name for the discrete copy number data, e.g., "Putative copy-number alterations from GISTIC".
-7. ***profile_description***: A description of the copy number data, e.g., "Putative copy-number from GISTIC 2.0. Values: -2 = homozygous deletion; -1 = hemizygous deletion; 0 = neutral / no change; 1 = gain; 2 = high level amplification.".
-
-An example metadata file would be:
-```
-cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: COPY_NUMBER_ALTERATION
-datatype: DISCRETE
-stable_id: brca_tcga_pub_gistic
-show_profile_in_analysis_tab: true
-profile_description: Putative copy-number from GISTIC 2.0. Values: -2 = homozygous deletion; -1 = hemizygous deletion; 0 = neutral / no change; 1 = gain; 2 = high level amplification.
-profile_name: Putative copy-number alterations from GISTIC
 ```
 
 ## Log2 Copy Number Data
