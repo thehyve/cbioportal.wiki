@@ -181,11 +181,13 @@ data_filename: data_CNA.txt
 
 For each gene (row) in the data file, the following columns are required in the order specified:
 
-1. ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
-2. ***Entrez_Gene_Id***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
-3. An additional column for each sample in the dataset using the sample id as the column header.
+One or both of:
+- ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
+- ***Entrez_Gene_Id***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
+And:
+- An additional column for each sample in the dataset using the sample id as the column header.
 
-For each gene-sample pair, a copy number level is specified:
+For each gene-sample combination, a copy number level is specified:
 - "-2" is a deep loss, possibly a homozygous deletion
 - "-1" is a single-copy loss (heterozygous deletion)
 - "0" is diploid
@@ -331,17 +333,24 @@ show_profile_in_analysis_tab: false
 profile_name: mRNA expression (microarray)
 data_filename: data_expression_file.txt
 ```
-TODO
+
 
 #### Data file:
 
-For each gene (row) in the data file, the following tab-delimited values are required in the order specified:
+For each gene (row) in the data file, the following columns are required in the order specified:
 
-1. ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
-2. ***Entrez_Gene_Id***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
-3. A real number for each sample id (column) in the dataset.
+One or both of:
+- ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
+- ***Entrez_Gene_Id***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
 
-For mRNA expression data, we typically compute the relative expression of an individual gene and tumor to the gene's expression distribution in a reference population. That reference population is either all tumors that are diploid for the gene in question, or, when available, normal adjacent tissue. The returned value indicates the number of standard deviations away from the mean of expression in the reference population (Z-score). This measure is useful to determine whether a gene is up- or down-regulated relative to the normal samples or all other tumor samples.  **Note, the importer tool can create normalized (z-score) expression data on your behalf.  Please visit the [Importer Tool](https://github.com/cBioPortal/cbioportal/wiki/Importer%20Tool) wiki page for more information.**
+And:
+- An additional column for each sample in the dataset using the sample id as the column header.
+
+For each gene-sample combination, a value is specified:
+- A real number for each sample id (column) in the dataset, representing the expression value for the gene in the respective sample.
+
+For mRNA expression data, we typically expect the relative expression of an individual gene and tumor to the gene's expression distribution in a reference population. That reference population is either all tumors that are diploid for the gene in question, or, when available, normal adjacent tissue. The returned value indicates the number of standard deviations away from the mean of expression in the reference population (Z-score). This measure is useful to determine whether a gene is up- or down-regulated relative to the normal samples or all other tumor samples.  **Note, the importer tool can create normalized (z-score) expression data on your behalf.  Please visit the [Importer Tool](Importer-Tool) wiki page for more information.**
+
 
 An example data file which includes the required column header would look like:
 ```
@@ -352,6 +361,7 @@ AGRN<TAB>375790<TAB>0.142<TAB>0.091<TAB>...
 ...
 ```
 
+TODO
 
 
 ## Mutation Data
