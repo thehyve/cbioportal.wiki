@@ -291,17 +291,16 @@ The expression metadata file should contain the following fields:
 2. ***genetic_alteration_type***: MRNA_EXPRESSION.
 3. ***datatype***: CONTINUOUS, DISCRETE or Z-SCORE.
 4. ***stable_id***: see table below.
-5. ***show_profile_in_analysis_tab***: false (true if Z-SCORE).
+5. ***show_profile_in_analysis_tab***: false (you can set to **true** if Z-SCORE to enable it in the oncoprint, for example).
 6. ***profile_name***: A name for the expression data, e.g., "mRNA expression (microarray)".
 7. ***profile_description***: A description of the expression data, e.g., "Expression levels (Agilent microarray).".
+8. **data_filename**: &lt;your datafile&gt;
 
 #### Allowed stable_id values for MRNA_EXPRESSION
 For historical reasons, the following static set of stable_id values is expected.
 
-Markdown | Less | Pretty
+genetic_alteration_type | datatype | stable_id
 --- | --- | ---
-*Still* | `renders` | **nicely**
-1 | 2 | 3
 MRNA_EXPRESSION|CONTINUOUS|mrna_U133
 MRNA_EXPRESSION|Z-SCORE|mrna_U133_Zscores
 MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_median_Zscores
@@ -319,18 +318,9 @@ MRNA_EXPRESSION|CONTINUOUS|rna_seq_mrna_capture
 MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_capture_Zscores
 
 
-cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: MRNA_EXPRESSION
-datatype: CONTINUOUS
-stable_id: mrna
-profile_description: Expression levels (Agilent microarray).
-show_profile_in_analysis_tab: false
-profile_name: mRNA expression (microarray)
-data_filename: data_expression_median.txt
+#### Example
 
-
-
-An example metadata file would be:
+An example metadata, e.g. meta_expression_file.txt file would be:
 ```
 cancer_study_identifier: brca_tcga_pub
 genetic_alteration_type: MRNA_EXPRESSION
@@ -339,7 +329,9 @@ stable_id: brca_tcga_pub_mrna
 profile_description: Expression levels (Agilent microarray).
 show_profile_in_analysis_tab: false
 profile_name: mRNA expression (microarray)
+data_filename: data_expression_file.txt
 ```
+TODO
 
 #### Data file:
 
