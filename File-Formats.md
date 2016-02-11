@@ -482,7 +482,7 @@ The Portal expects a single value for each gene in each sample, usually a beta-v
 
 The methylation metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
+1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
 2. ***genetic_alteration_type***: METHYLATION.
 3. ***datatype***: CONTINUOUS.
 4. ***stable_id***: "methylation_hm27" or "methylation_hm450" (depending on platform).
@@ -519,7 +519,7 @@ Protein expression measured by reverse-phase protein array.Antibody-sample pairs
 
 The RPPA metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
+1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
 2. ***genetic_alteration_type***: PROTEIN_LEVEL.
 3. ***datatype***: LOG2-VALUE or Z-SCORE.
 4. ***stable_id***: rppa or rppa_Zscores
@@ -582,7 +582,7 @@ RET<TAB>5979<TAB>center.edu<TAB>SAMPLE_ID_3<TAB>Fusion<TAB>unknown<TAB>yes<TAB>u
 
 The fusion metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
+1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
 2. ***genetic_alteration_type***: FUSION.
 3. ***datatype***: FUSION.
 4. ***stable_id***: typically the cancer_study_identifier with a "fusion" suffix.
@@ -605,28 +605,32 @@ profile_name: Fusions
 
 TODO
 
-There can be zero or more case lists associated with each cancer study, although **it is recommended you have at least one case list which contains all sample ids**.  Each case list file should be placed in a sub-directory called "case_lists" which exists along side all the other cancer study data.  The case list filename must end with a ".txt" extension.
+There should be 1 or more case lists associated with each cancer study. You should **at least one case list which contains all sample ids** (the importer can generate this for your if you set the attribute *add_global_case_list* to 'true' in the [Study metadata](#cancer-study). 
+
+When **not** using the *add_global_case_list* attribute in [Study metadata](#cancer-study), or if you want extra custom case lists:
+- the case list files should be placed in a sub-directory called "case_lists" which exists along side all the other cancer study data. The case list filename must end with a ".txt" extension.
 
 The case list file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
-2. ***stable_id***: typically the cancer_study_identifier with an relevant suffix, e.g., "_all".
+1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
+2. ***stable_id***: typically the cancer_study_identifier with an relevant suffix, e.g., "_custom". There are some naming rules to follow if you want the case list to be selected automatically in the query UI base on the selected sample profiles. See subsection below.
 3. ***case_list_name***: A name for the patient list, e.g., "All Tumors".
 4. ***case_list_description***: A description of the patient list, e.g., "All tumor samples (825 samples).".
 5. ***case_list_ids***: A tab-delimited list of sample ids from the dataset. 
 
+#### Example
+
 An example case list file would be:
 ```
 cancer_study_identifier: brca_tcga_pub
-stable_id: brca_tcga_pub_all
-case_list_name: All Tumors
-case_list_description: All tumor samples (825 samples)
+stable_id: brca_tcga_pub_custom
+case_list_name: Custom subset of samples
+case_list_description: Custom subset of samples (825 samples)
 case_list_ids: SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>SAMPLE_ID_3<TAB>...
 ```
 
-In order for sample counts to propagate to the data sets widget on the home page and the table on the [Data Sets](http://www.cbioportal.org/public-portal/data_sets.jsp) page, the following case list suffixes need to be used in the stable_id property:
+In order for sample counts to propagate to the data sets widget on the home page and the table on the [Data Sets](http://www.cbioportal.org/public-portal/data_sets.jsp) page, the following case list suffixes need to be used in the stable_id property:**(TODO - needs review to check if suffixes are still valid)**
 
-* ***All Samples***: "_all" e.g. "brca_tcga_pub_all".
 * ***Sequenced Samples***: "_sequenced" e.g. "brca_tcga_pub_sequenced".
 * ***CNA Patients***: "_cna" e.g. "brca_tcga_pub_cna".
 * ***mRNA (RNA-SeqV2)***: "_rna_seq_v2_mrna" e.g. "brca_tcga_pub_rna_seq_v2_mrna".
@@ -635,7 +639,15 @@ In order for sample counts to propagate to the data sets widget on the home page
 * ***RPPA***: "_rppa" e.g. "brca_tcga_pub_rppa".
 * ***Complete***: "_3way_complete" e.g. "brca_tcga_pub_3way_complete", (mRNA, CNA, & sequencing). 
 
-# Timeline Data
+Finally, if you are not using *add_global_case_list* attribute in [Study metadata](#cancer-study), you need to generate the "All samles" case list as well and give it the following stable_id:
+
+* ***All Samples***: "_all" e.g. "brca_tcga_pub_all".
+
+
+## Timeline Data
+
+**TODO**
+
 The timeline data is a representation of the various events that occur during the course of treatment for a patient from initial diagnosis. For timeline data to be imported, the following files need to be created and maintained:
 
 1. **data_timeline_`<event_type>`.txt**: This file contains all the events that each patient undergoes. These can be multiple files depending upon the events occurring for the patient set and comprises of the following:
