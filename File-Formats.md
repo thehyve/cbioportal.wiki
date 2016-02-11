@@ -8,11 +8,11 @@
     * [Segmented Data](#segmented-data)
     * [Expression Data](#expression-data)
     * [Mutation Data](#mutation-data)
-    * [Fusion Data](#fusion-data)
+    * [Fusion Data (TODO)](#fusion-data)
     * [Methylation Data](#methylation-data)
     * [RPPA Data](#rppa-data)
     * [Case Lists](#case-lists)
-    * [Timeline Data](#timeline-data)
+    * [Timeline Data (TODO)](#timeline-data)
 
 # Introduction
 
