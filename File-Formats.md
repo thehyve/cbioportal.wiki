@@ -35,7 +35,7 @@ This file contains metadata about the cancer study. The file contains the follow
 6. **pmid (optional)**: A relevant pubmed id.
 7. **short_name**:  A short name used for display used on various web pages within the cBioPortal, e.g., "BRCA (Jones)".
 8. **groups (optional)**: When using an authenticating cBioPortal, lists the user-groups that are allowed access to this study. Multiple groups are separated with a semicolon ";". The study will be invisible to users not in _at least one_ of the listed groups, as if it wasn't loaded at all. e.g., "PUBLIC;GDAC;SU2C-PI3K". see [[User-Authorization]] for more information on groups
-9. **add_global_case_list (optional)**: set to 'true' if you would like the "All samples" case list to be generated automatically for you. See also [Case lists](#Case-lists).
+9. **add_global_case_list (optional)**: set to 'true' if you would like the "All samples" case list to be generated automatically for you. See also [Case lists](#case-lists).
 
 ##### Example  
 An example meta_study.txt file would be:
