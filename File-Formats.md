@@ -414,21 +414,21 @@ data_filename: brca_tcga_pub.maf
 
 #### Data file: 
 
-A data file contains at least the MAF file annotation results. The minimal mutation annotations file can contain just four annotation columns (normally added to the end of each MAF row):
+A data file contains at least the MAF file annotation results. The minimal mutation annotations file can contain just three of the MAF columns plus one annotation column (which is normally added to the end of each MAF row):
 
-*   ***Tumor_Sample_Barcode***: This is the sample ID. Either a TCGA barcode (patient identifier will be extracted), or for non-TCGA data, a literal SAMPLE_ID as listed in the clinical data file.
-* ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
-* ***Variant_Classification***: Translational effect of variant allele, e.g. Missense_Mutation, Silent, etc.
-* ***HGVSp_Short***:  Amino Acid Change, e.g. p.V600E.
+*   ***Tumor_Sample_Barcode***: (MAF column) This is the sample ID. Either a TCGA barcode (patient identifier will be extracted), or for non-TCGA data, a literal SAMPLE_ID as listed in the clinical data file.
+* ***Hugo_Symbol***: (MAF column) A [HUGO](http://www.genenames.org/) gene symbol.
+* ***Variant_Classification***: (MAF column) Translational effect of variant allele, e.g. Missense_Mutation, Silent, etc.
+* ***HGVSp_Short***: (annotation column) Amino Acid Change, e.g. p.V600E.
 
-The following columns are also important for making sure mutation specific UI functionality works well in the portal:
+The following extra annotation columns are also important for making sure mutation specific UI functionality works well in the portal:
 
-*   ***Protein_position***: Required to initialize the 3D viewer in [mutations view](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#mutation_details)
-* ***SWISSPROT***: swissprot code, e.g. O11H1_HUMAN. Is not absolutely required, but not having it may result in inconsistent PDB structure matching in [mutations view](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#mutation_details)
+*   ***Protein_position***: (annotation column) Required to initialize the 3D viewer in [mutations view](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#mutation_details)
+* ***SWISSPROT***: (annotation column) swissprot code, e.g. O11H1_HUMAN. Is not absolutely required, but not having it may result in inconsistent PDB structure matching in [mutations view](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#mutation_details)
 
 #### MAF format
 
-Adding your mutation annotation records to the existing MAF file can also be done. In this way, the portal will parse and store the MAF fields as well. To enable this, a specific MAF version is expected. The MAF format expected by the portal has 32 columns + 4 columns with information on reference and variant allele counts in tumor and normal samples. A more detailed example MAF can be found on our [Downloads](https://github.com/cBioPortal/cbioportal/wiki/Downloads#maf-example) page.  Description of each column is provided below:
+Adding your mutation annotation columns to the complete MAF rows can also be done. In this way, the portal will parse and store the extra MAF fields as well. For this, a specific MAF version is expected. The MAF format recognized by the portal (excluding the annotation columns already mentioned above) has 32 columns + 4 columns with information on reference and variant allele counts in tumor and normal samples. A more detailed example MAF can be found on our [Downloads](https://github.com/cBioPortal/cbioportal/wiki/Downloads#maf-example) page.  Description of each column is provided below:
 
 1. ***Hugo_Symbol (Required)***: A [HUGO](http://www.genenames.org/) gene symbol.
 2. ***Entrez_Gene_Id (Optional, but desired)***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
