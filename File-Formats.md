@@ -512,7 +512,7 @@ The methylation data file follows the same format as expression data files.  See
 
 ## RPPA Data
 
-Protein expression measured by reverse-phase protein array.Antibody-sample pairs, with a real number representing the RPPA level for that sample. 
+Protein expression measured by reverse-phase protein array. Antibody-sample pairs, with a real number representing the RPPA level for that sample. 
 
 #### Meta file
 
@@ -520,9 +520,9 @@ The RPPA metadata file should contain the following fields:
 
 1. ***cancer_study_identifier***: same value specified in meta_study.txt.
 2. ***genetic_alteration_type***: PROTEIN_LEVEL.
-3. ***datatype***: LOG2-VALUE or Z-SCORE.
-4. ***stable_id***: rppa or rppa_Zscores
-5. ***show_profile_in_analysis_tab***: false (true for Z-SCORE datatype)
+3. ***datatype***: LOG2-VALUE.
+4. ***stable_id***: rppa
+5. ***show_profile_in_analysis_tab***: false (the importer will generate an extra Z-SCORE profile that automatically is added to the profile analysis options in the query screen)
 6. ***profile_name***: A name for the RPPA data, e.g., "RPPA data".
 7. ***profile_description***: A description of the RPPA data, e.g., "RPPA levels.".
 8. **data_filename**: &lt;your datafile&gt;
