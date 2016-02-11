@@ -603,8 +603,6 @@ profile_name: Fusions
 
 ## Case Lists
 
-TODO
-
 There should be 1 or more case lists associated with each cancer study. You should **at least one case list which contains all sample ids** (the importer can generate this for your if you set the attribute *add_global_case_list* to 'true' in the [Study metadata](#cancer-study). 
 
 When **not** using the *add_global_case_list* attribute in [Study metadata](#cancer-study), or if you want extra custom case lists:
