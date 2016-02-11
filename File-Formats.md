@@ -290,7 +290,7 @@ An expression data file is a two dimensional matrix with a gene per row and a sa
 
 The expression metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. ***genetic_alteration_type***: MRNA_EXPRESSION.
 3. ***datatype***: CONTINUOUS, DISCRETE or Z-SCORE.
 4. ***stable_id***: see table below.
@@ -353,7 +353,16 @@ For each gene-sample combination, a value is specified:
 For mRNA expression data, we typically expect the relative expression of an individual gene and tumor to the gene's expression distribution in a reference population. That reference population is either all tumors that are diploid for the gene in question, or, when available, normal adjacent tissue. The returned value indicates the number of standard deviations away from the mean of expression in the reference population (Z-score). This measure is useful to determine whether a gene is up- or down-regulated relative to the normal samples or all other tumor samples.  **Note, the importer tool can create normalized (z-score) expression data on your behalf.  Please visit the [Transformation Tools](Transformation-Tools) wiki page for more information.**
 
 
-An example data file which includes the required column header would look like:
+An example data file which includes the required column header and *leaves out Hugo_Symbol* (recommended) would look like::
+```
+Entrez_Gene_Id<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
+116983<TAB>-0.005<TAB>-0.550<TAB>...
+375790<TAB>0.142<TAB>0.091<TAB>...
+...
+...
+```
+
+An example data file which includes both Hugo_Symbo and Entrez_Gene_Id would look like (supported, but not recommended as it increases the chances of errors regarding [ambiguous Hugo symbols](How-the-loader-deals-with-Hugo-symbols)):
 ```
 Hugo_Symbol<TAB>Entrez_Gene_Id<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
 ACAP3<TAB>116983<TAB>-0.005<TAB>-0.550<TAB>...
@@ -362,15 +371,7 @@ AGRN<TAB>375790<TAB>0.142<TAB>0.091<TAB>...
 ...
 ```
 
-But one can also leave out Hugo_Symbol (recommended):
-```
-Entrez_Gene_Id<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
-116983<TAB>-0.005<TAB>-0.550<TAB>...
-375790<TAB>0.142<TAB>0.091<TAB>...
-...
-...
-```
-Or leave out entrez ID (supported, but not recommended as it increases the chances of errors regarding [ambiguous Hugo symbols](How-the-loader-deals-with-Hugo-symbols)):
+An example data file with only Hugo_Symbol column (supported, but not recommended as it increases the chances of errors regarding [ambiguous Hugo symbols](How-the-loader-deals-with-Hugo-symbols)):
 ```
 Hugo_Symbol<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
 ACAP3<TAB>-0.005<TAB>-0.550<TAB>...
@@ -382,18 +383,52 @@ AGRN<TAB>0.142<TAB>0.091<TAB>...
 
 ## Mutation Data
 
-**TODO**
 
-The mutation data file follows the [Mutation Annotation Format](https://wiki.nci.nih.gov/display/TCGA/Mutation+Annotation+Format+%28MAF%29+Specification) (MAF) created as part of the [Cancer Genome Atlas](https://wiki.nci.nih.gov/display/TCGA/TCGA+Home) project.  If your mutation data is already in [VCF](http://www.1000genomes.org/wiki/Analysis/Variant%20Call%20Format/vcf-variant-call-format-version-41) format (which by default most variant callers produce) you can use this  [vcf2maf](https://github.com/ckandoth/vcf2maf) converter.
+The mutation data file extends the [Mutation Annotation Format](https://wiki.nci.nih.gov/display/TCGA/Mutation+Annotation+Format+%28MAF%29+Specification) (MAF) created as part of the [Cancer Genome Atlas](https://wiki.nci.nih.gov/display/TCGA/TCGA+Home) project, by adding *extra annotations* to each mutation record.  If your mutation data is already in [VCF](http://www.1000genomes.org/wiki/Analysis/Variant%20Call%20Format/vcf-variant-call-format-version-41) format (which by default most variant callers produce) you can use this  [vcf2maf](https://github.com/ckandoth/vcf2maf) converter.
 
-A minimal mutation file can contain just four columns:
+#### Meta file:
+
+The mutation metadata file should contain the following fields:
+
+1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
+2. ***genetic_alteration_type***: MUTATION_EXTENDED.
+3. ***datatype***: MAF.
+4. ***stable_id***: "mutations"
+5. ***show_profile_in_analysis_tab***: true.
+6. ***profile_name***: A name for the mutation data, e.g., "Mutations".
+7. ***profile_description***: A description of the mutation data, e.g., "Mutation data from whole exome sequencing.".
+8. **data_filename**: &lt;your datafile&gt;
+
+An example metadata file would be:
+
+```
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: MUTATION_EXTENDED
+datatype: MAF
+stable_id: mutations
+show_profile_in_analysis_tab: true
+profile_description: Mutation data from whole exome sequencing.
+profile_name: Mutations
+data_filename: brca_tcga_pub.maf
+```
+
+#### Data file: 
+
+A data file contains at least the MAF file annotation results. The minimal mutation annotations file can contain just four annotation columns (normally added to the end of each MAF row):
 
 *   ***Tumor_Sample_Barcode***: This is the sample ID. Either a TCGA barcode (patient identifier will be extracted), or for non-TCGA data, a literal SAMPLE_ID as listed in the clinical data file.
 * ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
 * ***Variant_Classification***: Translational effect of variant allele, e.g. Missense_Mutation, Silent, etc.
-* ***Amino_Acid_Change***:  Amino Acid Change, e.g. p.V600E.
+* ***HGVSp_Short***:  Amino Acid Change, e.g. p.V600E.
 
-A more detailed example MAF can be found on our [Downloads](https://github.com/cBioPortal/cbioportal/wiki/Downloads#maf-example) page.  It has 32 columns + 4 columns with information on reference and variant allele counts in tumor and normal samples.  Description of each column is provided below:
+The following columns are also important for making sure mutation specific UI functionality works well in the portal:
+
+*   ***Protein_position***: Required to initialize the 3D viewer in [mutations view](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#mutation_details)
+* ***SWISSPROT***: swissprot code, e.g. O11H1_HUMAN. Is not absolutely required, but not having it may result in inconsistent PDB structure matching in [mutations view](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#mutation_details)
+
+#### MAF format
+
+Adding your mutation annotation records to the existing MAF file can also be done. In this way, the portal will parse and store the MAF fields as well. To enable this, a specific MAF version is expected. The MAF format expected by the portal has 32 columns + 4 columns with information on reference and variant allele counts in tumor and normal samples. A more detailed example MAF can be found on our [Downloads](https://github.com/cBioPortal/cbioportal/wiki/Downloads#maf-example) page.  Description of each column is provided below:
 
 1. ***Hugo_Symbol (Required)***: A [HUGO](http://www.genenames.org/) gene symbol.
 2. ***Entrez_Gene_Id (Optional, but desired)***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
@@ -434,26 +469,7 @@ A more detailed example MAF can be found on our [Downloads](https://github.com/c
 
 ***Mutation data that you find on cBioPortal.org comes from MAF files that have been enriched with information from [mutationassessor.org](http://mutationassessor.org/)***
 
-The mutation metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
-2. ***genetic_alteration_type***: MUTATION_EXTENDED.
-3. ***datatype***: MAF.
-4. ***stable_id***: typically the cancer_study_identifier with an "_mutations" suffix.
-5. ***show_profile_in_analysis_tab***: true.
-6. ***profile_name***: A name for the mutation data, e.g., "Mutations".
-7. ***profile_description***: A description of the mutation data, e.g., "Mutation data from whole exome sequencing.".
-
-An example metadata file would be:
-```
-cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: MUTATION_EXTENDED
-datatype: MAF
-stable_id: brca_tcga_pub_mutations
-show_profile_in_analysis_tab: true
-profile_description: Mutation data from whole exome sequencing.
-profile_name: Mutations
-```
 
 ## Fusion Data
 
