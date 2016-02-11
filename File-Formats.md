@@ -421,6 +421,9 @@ A data file contains at least the MAF file annotation results. The minimal mutat
 * ***Variant_Classification***: (MAF column) Translational effect of variant allele, e.g. Missense_Mutation, Silent, etc.
 * ***HGVSp_Short***: (annotation column) Amino Acid Change, e.g. p.V600E.
 
+Note: next to Hugo_Symbol, it is recommended to have the Entrez gene ID:
+*. ***Entrez_Gene_Id (Optional, but recommended)***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
+ 
 The following extra annotation columns are also important for making sure mutation specific UI functionality works well in the portal:
 
 *   ***Protein_position***: (annotation column) Required to initialize the 3D viewer in [mutations view](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#mutation_details)
@@ -467,11 +470,92 @@ Adding your mutation annotation columns to the complete MAF rows can also be don
 35. ***n_alt_count (Optional)***: Variant allele count (normal).
 36. ***n_ref_count (Optional)***: Reference allele count (normal).
 
-***Mutation data that you find on cBioPortal.org comes from MAF files that have been enriched with information from [mutationassessor.org](http://mutationassessor.org/)***
+***Mutation data that you find on cBioPortal.org comes from MAF files that have been enriched with information from [mutationassessor.org](http://mutationassessor.org/)***(TODO - review this statement)
 
 
+## Methylation Data
 
-## Fusion Data
+The Portal expects a single value for each gene in each sample, usually a beta-value from the Infinium methylation array platform.
+
+#### Meta file
+
+The methylation metadata file should contain the following fields:
+
+1. ***cancer_study_identifier***: same value specified in meta_study.txt.
+2. ***genetic_alteration_type***: METHYLATION.
+3. ***datatype***: CONTINUOUS.
+4. ***stable_id***: "methylation_hm27" or "methylation_hm450" (depending on platform).
+5. ***show_profile_in_analysis_tab***: false.
+6. ***profile_name***: A name for the methylation data, e.g., "Methlytation (HM27)".
+7. ***profile_description***: A description of the methlytation data, e.g., "Methylation beta-values (HM27 platform). For genes with multiple methylation probes, the probe least correlated with expression is selected.".
+8. **data_filename**: &lt;your datafile&gt;
+
+
+#### Example
+
+An example metadata file would be:
+```
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: METHYLATION
+datatype: CONTINUOUS
+stable_id: methylation_hm27
+show_profile_in_analysis_tab: false
+profile_name: Methylation (HM27)
+profile_description: Methylation beta-values (HM27 platform). For genes with multiple methylation probes, the probe least correlated with expression is selected.
+data_filename: data_methylation_hm27.txt
+```
+
+#### Data file
+
+The methylation data file follows the same format as expression data files.  See [Expression Data](Expression-data) for a description of the expression data file format. The Portal expects a single value for each gene in each sample, usually a beta-value from the Infinium methylation array platform.
+
+
+## RPPA Data
+
+Protein expression measured by reverse-phase protein array.Antibody-sample pairs, with a real number representing the RPPA level for that sample. 
+
+#### Meta file
+
+The RPPA metadata file should contain the following fields:
+
+1. ***cancer_study_identifier***: same value specified in meta_study.txt.
+2. ***genetic_alteration_type***: PROTEIN_LEVEL.
+3. ***datatype***: LOG2-VALUE or Z-SCORE.
+4. ***stable_id***: rppa or rppa_Zscores
+5. ***show_profile_in_analysis_tab***: false (true for Z-SCORE datatype)
+6. ***profile_name***: A name for the RPPA data, e.g., "RPPA data".
+7. ***profile_description***: A description of the RPPA data, e.g., "RPPA levels.".
+8. **data_filename**: &lt;your datafile&gt;
+
+An example metadata file would be:
+```
+cancer_study_identifier: brca_tcga
+genetic_alteration_type: PROTEIN_LEVEL
+datatype: LOG2-VALUE
+stable_id: rppa
+show_profile_in_analysis_tab: false
+profile_description: Protein expression measured by reverse-phase protein array
+profile_name: Protein expression (RPPA)
+data_filename: data_rppa.txt
+```
+
+#### Data file
+
+An RPPA data file is a two dimensional matrix with an antibody per row and a sample per column.  For each antibody-sample pair, a real number represents the RPPA level for that sample.  The antibody information should contain a HUGO gene symbol and an antibody ID pair separated by the "|" symbol.
+
+#### Example 
+
+An example data file which includes the required column header would look like:
+
+```
+Composite.Element.REF<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
+BRAF|B-Raf-M-NA<TAB>1.09506676325<TAB>0.5843256495...
+EGFR|EGFR-R-C<TAB>1.70444582025<TAB>1.0982864685...
+...
+```
+
+
+## Fusion Data  (TODO - find example/add validation)
 
 A fusion data file is a two dimensional matrix with one gene per row.  For each gene (row) in the data file, the following tab-delimited values are required in the order specified:
 
@@ -516,67 +600,9 @@ show_profile_in_analysis_tab: true
 profile_name: Fusions
 ```
 
-## Methylation Data
-
-The methylation data file follows the same format as expression data files.  See [Expression Data][6] for a description of the expression data file format. The Portal expects a single value for each gene in each sample, usually a beta-value from the Infinium methylation array platform.
-
-The methylation metadata file should contain the following fields:
-
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
-2. ***genetic_alteration_type***: METHYLATION.
-3. ***datatype***: CONTINUOUS.
-4. ***stable_id***: typically the cancer_study_identifier with an "_methylation_hm27" or "_methylation_hm450" suffix (depending on platform).
-5. ***show_profile_in_analysis_tab***: false.
-6. ***profile_name***: A name for the methylation data, e.g., "Methlytation (HM27)".
-7. ***profile_description***: A description of the methlytation data, e.g., "Methylation beta-values (HM27 platform). For genes with multiple methylation probes, the probe least correlated with expression is selected.".
-
-An example metadata file would be:
-```
-cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: METHYLATION
-datatype: CONTINUOUS
-stable_id: brca_tcga_pub_methylation_hm27
-profile_description: Methylation beta-values (HM27 platform). For genes with multiple methylation probes, the probe least correlated with expression is selected.
-show_profile_in_analysis_tab: false
-profile_name: Methylation (HM27)
-```
-
-## RPPA Data
-
-An RPPA data file is a two dimensional matrix with an antibody per row and a sample per column.  For each antibody-sample pair, a real number represents the RPPA level for that sample.  The antibody information should contain a HUGO gene symbol and an antibody ID pair separated by the "|" symbol.
-
-An example data file which includes the required column header would look like:
-
-```
-Composite.Element.REF<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
-BRAF|B-Raf-M-NA<TAB>1.09506676325<TAB>0.5843256495...
-EGFR|EGFR-R-C<TAB>1.70444582025<TAB>1.0982864685...
-...
-```
-
-The RPPA metadata file should contain the following fields:
-
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
-2. ***genetic_alteration_type***: RPPA.
-3. ***datatype***: CONTINUOUS.
-4. ***stable_id***: typically the cancer_study_identifier with an "rppa" suffix.
-5. ***show_profile_in_analysis_tab***: false.
-6. ***profile_name***: A name for the RPPA data, e.g., "RPPA data".
-7. ***profile_description***: A description of the RPPA data, e.g., "RPPA levels.".
-
-An example metadata file would be:
-```
-cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: RPPA
-datatype: CONTINUOUS
-stable_id: brca_tcga_pub_rppa
-profile_description: RPPA levels.
-show_profile_in_analysis_tab: false
-profile_name: RPPA data
-```
-
-
 ## Case Lists
+
+TODO
 
 There can be zero or more case lists associated with each cancer study, although **it is recommended you have at least one case list which contains all sample ids**.  Each case list file should be placed in a sub-directory called "case_lists" which exists along side all the other cancer study data.  The case list filename must end with a ".txt" extension.
 
