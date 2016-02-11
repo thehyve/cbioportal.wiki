@@ -515,7 +515,7 @@ The methylation data file follows the same format as expression data files.  See
 
 ## RPPA Data
 
-Protein expression measured by reverse-phase protein array.Antibody-sample pairs, with a real number representing the RPPA level for that sample. 
+Protein expression measured by reverse-phase protein array. Antibody-sample pairs, with a real number representing the RPPA level for that sample. 
 
 #### Meta file
 
@@ -525,7 +525,7 @@ The RPPA metadata file should contain the following fields:
 2. ***genetic_alteration_type***: PROTEIN_LEVEL.
 3. ***datatype***: LOG2-VALUE or Z-SCORE.
 4. ***stable_id***: rppa or rppa_Zscores
-5. ***show_profile_in_analysis_tab***: false (true for Z-SCORE datatype)
+5. ***show_profile_in_analysis_tab***: false (**true** for Z-SCORE datatype)
 6. ***profile_name***: A name for the RPPA data, e.g., "RPPA data".
 7. ***profile_description***: A description of the RPPA data, e.g., "RPPA levels.".
 8. **data_filename**: &lt;your datafile&gt;
@@ -540,6 +540,19 @@ show_profile_in_analysis_tab: false
 profile_description: Protein expression measured by reverse-phase protein array
 profile_name: Protein expression (RPPA)
 data_filename: data_rppa.txt
+```
+
+You also need a Z-SCORE file if you want RPPA to be available in query UI and in [Oncoprint visualization](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&genetic_profile_ids_PROFILE_PROTEIN_EXPRESSION=brca_tcga_pub_rppa_Zscores&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53+SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit). E.g.:
+
+```
+cancer_study_identifier: brca_tcga
+genetic_alteration_type: PROTEIN_LEVEL
+datatype: Z-SCORE
+data_filename: data_rppa.txt
+stable_id: rppa_Zscores
+show_profile_in_analysis_tab: true
+profile_description: Protein expression Z-scores (RPPA)
+profile_name: Protein expression Z-scores (RPPA)
 ```
 
 #### Data file
