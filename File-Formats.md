@@ -426,7 +426,7 @@ A data file contains at least the MAF file annotation results. The minimal mutat
 
 Note: next to Hugo_Symbol, it is recommended to have the Entrez gene ID:
 
-*. ***Entrez_Gene_Id (Optional, but recommended)***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
+* ***Entrez_Gene_Id (Optional, but recommended)***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
  
 The following extra annotation columns are also important for making sure mutation specific UI functionality works well in the portal:
 
