@@ -8,9 +8,15 @@ TODO - describe commands to run this script
 
 For developers and specific testing purposes, an extra script is also available which can be called directly, regardless of validation results. 
 
-To run the importer type the following when in the folder `<your_cbioportal_dir>/core/src/main/scripts/importer`: 
+To run the importer type the following commands when in the folder `<your_cbioportal_dir>/core/src/main/scripts/importer`: 
+
 ```
  export PORTAL_HOME=<your_cbioportal_dir>
+```
+
+and then 
+
+```
 ./cbioportalImporter.py -s <path to study directory>
 ```
 
