@@ -21,8 +21,6 @@ Make sure the ``CONNECTOR_JAR`` variable is pointing to one jar:
     echo $CONNECTOR_JAR
     # output e.g. /Library/Tomcat/lib/mysql-connector-java-5.1.35-bin.jar   
 
-For newest version of cBioPortal code also read
-
 
 # Important
 
