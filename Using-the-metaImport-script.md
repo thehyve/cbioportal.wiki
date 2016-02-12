@@ -1,1 +1,17 @@
-test
+The metaImport script can be used to automate the process of validating and loading datasets. It has some nice features like an extra option to only load datasets that completely pass validation (i.e. with no errors, while warnings can be explicitly allowed by the user). 
+
+```
+TODO - describe commands to run this script
+```
+
+## Development / debugging mode
+
+For developers and specific testing purposes, an extra script is also available which can be called directly, regardless of validation results. 
+
+To run the importer type the following when in the folder `<your_cbioportal_dir>/core/src/main/scripts/importer`: 
+```
+./cbioportalImporter.py -s <path to study directory>
+```
+
+
+
