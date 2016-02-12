@@ -26,5 +26,3 @@ and then
 ./cbioportalImporter.py -s ../../../test/scripts/test_data/study_es_0/
 ```
 
-**NB:** because this test study `study_es_0` is also called `brca_tcga_pub`, it will remove `brca_tcga_pub` study from DB before loading it. 
-
