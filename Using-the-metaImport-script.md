@@ -10,8 +10,15 @@ For developers and specific testing purposes, an extra script is also available 
 
 To run the importer type the following when in the folder `<your_cbioportal_dir>/core/src/main/scripts/importer`: 
 ```
+ export PORTAL_HOME=<your_cbioportal_dir>
 ./cbioportalImporter.py -s <path to study directory>
 ```
 
+#### Example:
 
+```
+./cbioportalImporter.py -s ../../../test/scripts/test_data/study_es_0/
+```
+
+**NB:** because this test study is also called `brca_tcga_pub`, it will remove `brca_tcga_pub` study from DB before loading it. 
 
