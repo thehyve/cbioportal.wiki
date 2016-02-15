@@ -87,9 +87,9 @@ brca<TAB>Breast Invasive Carcinoma<TAB>breast,breast invasive<TAB>HotPink<TAB>Br
 #### Meta file:
 The clinical metadata file should contain the following fields:
 
-1. **cancer_study_identifier**: same value specified in meta_study.txt.
-2. **genetic_alteration_type**: CLINICAL.
-3. **datatype**: CLINICAL.
+1. **cancer_study_identifier**: same value specified in meta_study.txt
+2. **genetic_alteration_type**: CLINICAL
+3. **datatype**: CLINICAL
 4. **data_filename**: &lt;your datafile&gt;
 
 ##### Example
