@@ -305,23 +305,23 @@ The expression metadata file should contain the following fields:
 #### Allowed stable_id values for MRNA_EXPRESSION
 For historical reasons, the following static set of stable_id values is expected.
 
-genetic_alteration_type | datatype | stable_id
+genetic_alteration_type | datatype | stable_id | description
 --- | --- | ---
-MRNA_EXPRESSION|CONTINUOUS|mrna_U133
-MRNA_EXPRESSION|Z-SCORE|mrna_U133_Zscores
-MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_median_Zscores
-MRNA_EXPRESSION|Z-SCORE|mrna_median_Zscores
-MRNA_EXPRESSION|CONTINUOUS|rna_seq_mrna
-MRNA_EXPRESSION|CONTINUOUS|rna_seq_v2_mrna
-MRNA_EXPRESSION|Z-SCORE|rna_seq_v2_mrna_median_Zscores
-MRNA_EXPRESSION|CONTINUOUS|mirna
-MRNA_EXPRESSION|Z-SCORE|mirna_median_Zscores
-MRNA_EXPRESSION|Z-SCORE|mrna_merged_median_Zscores
-MRNA_EXPRESSION|CONTINUOUS|mrna
-MRNA_EXPRESSION|DISCRETE|mrna_outliers
-MRNA_EXPRESSION|Z-SCORE|mrna_zbynorm
-MRNA_EXPRESSION|CONTINUOUS|rna_seq_mrna_capture
-MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_capture_Zscores
+MRNA_EXPRESSION|CONTINUOUS|mrna_U133|
+MRNA_EXPRESSION|Z-SCORE|mrna_U133_Zscores|
+MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_median_Zscores|
+MRNA_EXPRESSION|Z-SCORE|mrna_median_Zscores|
+MRNA_EXPRESSION|CONTINUOUS|rna_seq_mrna|
+MRNA_EXPRESSION|CONTINUOUS|rna_seq_v2_mrna|
+MRNA_EXPRESSION|Z-SCORE|rna_seq_v2_mrna_median_Zscores|
+MRNA_EXPRESSION|CONTINUOUS|mirna|
+MRNA_EXPRESSION|Z-SCORE|mirna_median_Zscores|
+MRNA_EXPRESSION|Z-SCORE|mrna_merged_median_Zscores|
+MRNA_EXPRESSION|CONTINUOUS|mrna|
+MRNA_EXPRESSION|DISCRETE|mrna_outliers|
+MRNA_EXPRESSION|Z-SCORE|mrna_zbynorm|
+MRNA_EXPRESSION|CONTINUOUS|rna_seq_mrna_capture|
+MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_capture_Zscores|
 
 
 #### Example
