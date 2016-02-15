@@ -24,7 +24,7 @@ This page describes the file formats that cancer study data should assume in ord
 
 As described in the [Data Loading tool](Data-Loading) page, the following file is needed to describe the cancer study:
 
-##### Meta file: meta_study.txt
+#### Meta file: meta_study.txt
 This file contains metadata about the cancer study. The file contains the following fields:
 
 1. **type_of_cancer**: The cancer type abbreviation, e.g., "brca".  This should be the same cancer type as specified in the meta_cancer_type.txt file, if available.
@@ -87,9 +87,9 @@ brca<TAB>Breast Invasive Carcinoma<TAB>breast,breast invasive<TAB>HotPink<TAB>Br
 #### Meta file:
 The clinical metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value specified in meta_study.txt.
-2. ***genetic_alteration_type***: CLINICAL.
-3. ***datatype***: CLINICAL.
+1. **cancer_study_identifier**: same value specified in meta_study.txt.
+2. **genetic_alteration_type**: CLINICAL.
+3. **datatype**: CLINICAL.
 4. **data_filename**: &lt;your datafile&gt;
 
 ##### Example
@@ -105,11 +105,11 @@ A clinical data file is a two dimensional matrix with multiple clinical attribut
 
 The first five rows of a clinical data file contain tab-delimited metadata about the clinical attributes and should start with a '#' symbol:
 
-1. ***Display Name***: The display name for each clinical attribute.
-2. ***Description***: Long(er) description of each clinical attribute.
-3. ***Datatype***: The datatype of each clinical attribute (must be one of:  STRING, NUMBER, BOOLEAN).
-4. ***Attribute Type***: The type of each clinical attribute, e.g. should this attribute be attached to a PATIENT or SAMPLE.
-5. ***Priority***: A number which indicates the importance of each attribute.  In the future, higher priority attributes will appear in more prominent places than lower priority ones on relevant pages.  A lower number indicates a higher priority.
+1. **Display Name**: The display name for each clinical attribute.
+2. **Description**: Long(er) description of each clinical attribute.
+3. **Datatype**: The datatype of each clinical attribute (must be one of:  STRING, NUMBER, BOOLEAN).
+4. **Attribute Type**: The type of each clinical attribute, e.g. should this attribute be attached to a PATIENT or SAMPLE.
+5. **Priority**: A number which indicates the importance of each attribute.  In the future, higher priority attributes will appear in more prominent places than lower priority ones on relevant pages.  A lower number indicates a higher priority.
 
 Following the metadata rows comes a tab delimited list of clinical attributes (column headers).  
 
@@ -214,12 +214,12 @@ AGRN<TAB>375790<TAB>2<TAB>0<TAB>...
 The log2 copy number metadata file should contain the following fields:
 
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
-2. ***genetic_alteration_type***: COPY_NUMBER_ALTERATION.
-3. ***datatype***: LOG2-VALUE.
-4. ***stable_id***: "log2CNA" 
-5. ***show_profile_in_analysis_tab***: false.
-6. ***profile_name***: A name for the log2 copy number data, e.g., "Log2 copy-number values".
-7. ***profile_description***: A description of the copy number data, e.g., "Log2 copy-number values for each gene (from Affymetrix SNP6).".
+2. **genetic_alteration_type**: COPY_NUMBER_ALTERATION.
+3. **datatype**: LOG2-VALUE.
+4. **stable_id**: log2CNA 
+5. **show_profile_in_analysis_tab**: false.
+6. **profile_name**: A name for the log2 copy number data, e.g., "Log2 copy-number values".
+7. **profile_description**: A description of the copy number data, e.g., "Log2 copy-number values for each gene (from Affymetrix SNP6).".
 8. **data_filename**: &lt;your datafile&gt;
 
 
@@ -249,10 +249,10 @@ A SEG file (segmented data; .seg or .cbs) is a tab-delimited text file that list
 The segmented metadata file should contain the following fields:
 
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
-2. ***genetic_alteration_type***: COPY_NUMBER_ALTERATION.
-3. ***datatype***: SEG.
-4. ***reference_genome_id***: Reference genome version. Allowed values: "hg19"
-5. ***description***: A description of the segmented data, e.g., "Segment data for the XYZ cancer study.".
+2. **genetic_alteration_type**: COPY_NUMBER_ALTERATION
+3. **datatype**: SEG
+4. **reference_genome_id**: Reference genome version. Allowed values: "hg19"
+5. **description**: A description of the segmented data, e.g., "Segment data for the XYZ cancer study.".
 6. **data_filename**: &lt;your datafile&gt;
 
 #### Example:
@@ -294,12 +294,12 @@ An expression data file is a two dimensional matrix with a gene per row and a sa
 The expression metadata file should contain the following fields:
 
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
-2. ***genetic_alteration_type***: MRNA_EXPRESSION.
-3. ***datatype***: CONTINUOUS, DISCRETE or Z-SCORE.
-4. ***stable_id***: see table below.
-5. ***show_profile_in_analysis_tab***: false (you can set to **true** if Z-SCORE to enable it in the oncoprint, for example).
-6. ***profile_name***: A name for the expression data, e.g., "mRNA expression (microarray)".
-7. ***profile_description***: A description of the expression data, e.g., "Expression levels (Agilent microarray).".
+2. **genetic_alteration_type**: MRNA_EXPRESSION
+3. **datatype**: CONTINUOUS, DISCRETE or Z-SCORE
+4. **stable_id**: see table below.
+5. **show_profile_in_analysis_tab**: false (you can set to **true** if Z-SCORE to enable it in the oncoprint, for example).
+6. **profile_name**: A name for the expression data, e.g., "mRNA expression (microarray)".
+7. **profile_description**: A description of the expression data, e.g., "Expression levels (Agilent microarray).".
 8. **data_filename**: &lt;your datafile&gt;
 
 #### Allowed stable_id values for MRNA_EXPRESSION
@@ -333,7 +333,7 @@ genetic_alteration_type: MRNA_EXPRESSION
 datatype: Z-SCORE
 stable_id: brca_tcga_pub_mrna
 profile_description: Expression levels (Agilent microarray).
-show_profile_in_analysis_tab: false
+show_profile_in_analysis_tab: true
 profile_name: mRNA expression (microarray)
 data_filename: data_expression_file.txt
 ```
@@ -388,18 +388,19 @@ AGRN<TAB>0.142<TAB>0.091<TAB>...
 
 
 The mutation data file extends the [Mutation Annotation Format](https://wiki.nci.nih.gov/display/TCGA/Mutation+Annotation+Format+%28MAF%29+Specification) (MAF) created as part of the [Cancer Genome Atlas](https://wiki.nci.nih.gov/display/TCGA/TCGA+Home) project, by adding *extra annotations* to each mutation record.  If your mutation data is already in [VCF](http://www.1000genomes.org/wiki/Analysis/Variant%20Call%20Format/vcf-variant-call-format-version-41) format (which by default most variant callers produce) you can use this  [vcf2maf](https://github.com/ckandoth/vcf2maf) converter.
+**Please note that all data must be mapped to UniProt canonical isoforms.** This can be done by calling the vcf2maf or maf2maf with the ```--custom-enst``` flag and the mapping file available [here](https://github.com/mskcc/vcf2maf/blob/master/data/isoform_overrides_uniprot). 
 
 #### Meta file:
 
 The mutation metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
-2. ***genetic_alteration_type***: MUTATION_EXTENDED.
-3. ***datatype***: MAF.
-4. ***stable_id***: "mutations"
-5. ***show_profile_in_analysis_tab***: true.
-6. ***profile_name***: A name for the mutation data, e.g., "Mutations".
-7. ***profile_description***: A description of the mutation data, e.g., "Mutation data from whole exome sequencing.".
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **genetic_alteration_type**: MUTATION_EXTENDED
+3. **datatype**: MAF
+4. **stable_id**: mutations
+5. **show_profile_in_analysis_tab**: true
+6. **profile_name**: A name for the mutation data, e.g., "Mutations".
+7. **profile_description**: A description of the mutation data, e.g., "Mutation data from whole exome sequencing.".
 8. **data_filename**: &lt;your datafile&gt;
 
 An example metadata file would be:
@@ -437,42 +438,42 @@ The following extra annotation columns are also important for making sure mutati
 
 Adding your mutation annotation columns to the complete MAF rows can also be done. In this way, the portal will parse and store the extra MAF fields as well. For this, a specific MAF version is expected. The MAF format recognized by the portal (excluding the annotation columns already mentioned above) has 32 columns + 4 columns with information on reference and variant allele counts in tumor and normal samples. A more detailed example MAF can be found on our [Downloads](https://github.com/cBioPortal/cbioportal/wiki/Downloads#maf-example) page.  Description of each column is provided below:
 
-1. ***Hugo_Symbol (Required)***: A [HUGO](http://www.genenames.org/) gene symbol.
-2. ***Entrez_Gene_Id (Optional, but desired)***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
-3. ***Center  (Optional)***: The sequencing center.
-4. ***NCBI_Build (Optional)***: Must be "37".
-5. ***Chromosome (Optional)***: A chromosome number, e.g., "7".
-6. ***Start_Position (Optional)***: Start position of event.
-7. ***End_Position (Optional)***: End position of event.
-8. ***Strand (Optional)***: We assume that the mutation is reported for the + strand.
-9. ***Variant_Classification (Optional)***: Translational effect of variant allele, e.g. Missense_Mutation, Silent, etc.
-10. ***Variant_Type (Optional)***: Variant Type, e.g. SNP, DNP, etc.
-11. ***Reference_Allele  (Optional)***: The plus strand reference allele at this position.
-12. ***Tumor_Seq_Allele1 (Optional)***: Primary data genotype.
-13. ***Tumor_Seq_Allele2 (Optional)***: Primary data genotype.
-14. ***dbSNP_RS (Optional)***: Latest dbSNP rs ID.
-15. ***dbSNP_Val_Status (Optional)***: dbSNP validation status.
-16. ***Tumor_Sample_Barcode (Required)***: This is the sample ID. Either a TCGA barcode (patient identifier will be extracted), or for non-TCGA data, a literal SAMPLE_ID as listed in the clinical data file.
-17. ***Matched_Norm_Sample_Barcode (Optional)***: The sample ID for the matched normal sample.
-18. ***Match_Norm_Seq_Allele1 (Optional)***: Primary data.
-19. ***Match_Norm_Seq_Allele2 (Optional)***: Primary data.
-20. ***Tumor_Validation_Allele1 (Optional)***: Secondary data from orthogonal technology.
-21. ***Tumor_Validation_Allele2 (Optional)***: Secondary data from orthogonal technology.
-22. ***Match_Norm_Validation_Allele1 (Optional)***: Secondary data from orthogonal technology.
-23. ***Match_Norm_Validation_Allele2 (Optional)***: Secondary data from orthogonal technology.
-24. ***Verification_Status (Optional)***: Second pass results from independent attempt using same methods as primary data source.
-25. ***Validation_Status (Optional)***:  -- "Valid" or "Unknown".
-26. ***Mutation_Status (Optional)***: Ideally "Somatic".
-27. ***Sequencing_Phase (Optional)***: Indicates current sequencing phase.
-28. ***Sequence_Source (Optional)***: Molecular assay type used to produce the analytes used for sequencing.
-29. ***Validation_Method (Optional)***: The assay platforms used for the validation call.
-30. ***Score (Optional)***: Not in use.
-31. ***BAM_File (Optional)***: Not used.
-32. ***Sequencer (Optional)***: Instrument used to produce primary data.
-33. ***t_alt_count (Optional)***: Variant allele count (tumor). 
-34. ***t_ref_count (Optional)***: Reference allele count (tumor).
-35. ***n_alt_count (Optional)***: Variant allele count (normal).
-36. ***n_ref_count (Optional)***: Reference allele count (normal).
+1. **Hugo_Symbol (Required)**: A [HUGO](http://www.genenames.org/) gene symbol.
+2. **Entrez_Gene_Id (Optional, but desired)**: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
+3. **Center  (Optional)**: The sequencing center.
+4. **NCBI_Build (Optional)**: Must be "37".
+5. **Chromosome (Optional)**: A chromosome number, e.g., "7".
+6. **Start_Position (Optional)**: Start position of event.
+7. **End_Position (Optional)**: End position of event.
+8. **Strand (Optional)**: We assume that the mutation is reported for the + strand.
+9. **Variant_Classification (Optional)**: Translational effect of variant allele, e.g. Missense_Mutation, Silent, etc.
+10. **Variant_Type (Optional)**: Variant Type, e.g. SNP, DNP, etc.
+11. **Reference_Allele  (Optional)**: The plus strand reference allele at this position.
+12. **Tumor_Seq_Allele1 (Optional)**: Primary data genotype.
+13. **Tumor_Seq_Allele2 (Optional)**: Primary data genotype.
+14. **dbSNP_RS (Optional)**: Latest dbSNP rs ID.
+15. **dbSNP_Val_Status (Optional)**: dbSNP validation status.
+16. **Tumor_Sample_Barcode (Required)**: This is the sample ID. Either a TCGA barcode (patient identifier will be extracted), or for non-TCGA data, a literal SAMPLE_ID as listed in the clinical data file.
+17. **Matched_Norm_Sample_Barcode (Optional)**: The sample ID for the matched normal sample.
+18. **Match_Norm_Seq_Allele1 (Optional)**: Primary data.
+19. **Match_Norm_Seq_Allele2 (Optional)**: Primary data.
+20. **Tumor_Validation_Allele1 (Optional)**: Secondary data from orthogonal technology.
+21. **Tumor_Validation_Allele2 (Optional)**: Secondary data from orthogonal technology.
+22. **Match_Norm_Validation_Allele1 (Optional)**: Secondary data from orthogonal technology.
+23. **Match_Norm_Validation_Allele2 (Optional)**: Secondary data from orthogonal technology.
+24. **Verification_Status (Optional)**: Second pass results from independent attempt using same methods as primary data source.
+25. **Validation_Status (Optional)**:  -- "Valid" or "Unknown".
+26. **Mutation_Status (Optional)**: Ideally "Somatic".
+27. **Sequencing_Phase (Optional)**: Indicates current sequencing phase.
+28. **Sequence_Source (Optional)**: Molecular assay type used to produce the analytes used for sequencing.
+29. **Validation_Method (Optional)**: The assay platforms used for the validation call.
+30. **Score (Optional)**: Not in use.
+31. **BAM_File (Optional)**: Not used.
+32. **Sequencer (Optional)**: Instrument used to produce primary data.
+33. **t_alt_count (Optional)**: Variant allele count (tumor). 
+34. **t_ref_count (Optional)**: Reference allele count (tumor).
+35. **n_alt_count (Optional)**: Variant allele count (normal).
+36. **n_ref_count (Optional)**: Reference allele count (normal).
 
 ***Mutation data that you find on cBioPortal.org comes from MAF files that have been enriched with information from [mutationassessor.org](http://mutationassessor.org/)***(TODO - review this statement)
 
@@ -485,13 +486,13 @@ The Portal expects a single value for each gene in each sample, usually a beta-v
 
 The methylation metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
-2. ***genetic_alteration_type***: METHYLATION.
-3. ***datatype***: CONTINUOUS.
-4. ***stable_id***: "methylation_hm27" or "methylation_hm450" (depending on platform).
-5. ***show_profile_in_analysis_tab***: false.
-6. ***profile_name***: A name for the methylation data, e.g., "Methlytation (HM27)".
-7. ***profile_description***: A description of the methlytation data, e.g., "Methylation beta-values (HM27 platform). For genes with multiple methylation probes, the probe least correlated with expression is selected.".
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **genetic_alteration_type**: METHYLATION
+3. **datatype**: CONTINUOUS
+4. **stable_id**: "methylation_hm27" or "methylation_hm450" (depending on platform).
+5. **show_profile_in_analysis_tab**: false
+6. **profile_name**: A name for the methylation data, e.g., "Methlytation (HM27)".
+7. **profile_description**: A description of the methlytation data, e.g., "Methylation beta-values (HM27 platform). For genes with multiple methylation probes, the probe least correlated with expression is selected.".
 8. **data_filename**: &lt;your datafile&gt;
 
 
@@ -511,7 +512,7 @@ data_filename: data_methylation_hm27.txt
 
 #### Data file
 
-The methylation data file follows the same format as expression data files.  See [Expression Data](Expression-data) for a description of the expression data file format. The Portal expects a single value for each gene in each sample, usually a beta-value from the Infinium methylation array platform.
+The methylation data file follows the same format as expression data files. See [Expression Data](Expression-data) for a description of the expression data file format. The Portal expects a single value for each gene in each sample, usually a beta-value from the Infinium methylation array platform.
 
 
 ## RPPA Data
@@ -522,13 +523,13 @@ Protein expression measured by reverse-phase protein array. Antibody-sample pair
 
 The RPPA metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
-2. ***genetic_alteration_type***: PROTEIN_LEVEL.
-3. ***datatype***: LOG2-VALUE or Z-SCORE.
-4. ***stable_id***: rppa or rppa_Zscores
-5. ***show_profile_in_analysis_tab***: false (**true** for Z-SCORE datatype)
-6. ***profile_name***: A name for the RPPA data, e.g., "RPPA data".
-7. ***profile_description***: A description of the RPPA data, e.g., "RPPA levels.".
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **genetic_alteration_type**: PROTEIN_LEVEL
+3. **datatype**: LOG2-VALUE or Z-SCORE
+4. **stable_id**: rppa or rppa_Zscores
+5. **show_profile_in_analysis_tab**: false (**true** for Z-SCORE datatype)
+6. **profile_name**: A name for the RPPA data, e.g., "RPPA data".
+7. **profile_description**: A description of the RPPA data, e.g., "RPPA levels.".
 8. **data_filename**: &lt;your datafile&gt;
 
 An example metadata file would be:
@@ -576,15 +577,15 @@ EGFR|EGFR-R-C<TAB>1.70444582025<TAB>1.0982864685...
 
 A fusion data file is a two dimensional matrix with one gene per row.  For each gene (row) in the data file, the following tab-delimited values are required in the order specified:
 
-1. ***Hugo_Symbol***: A [HUGO](http://www.genenames.org/) gene symbol.
-2. ***Entrez_Gene_Id***: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
-3. ***Center***: The sequencing center.
-4. ***Tumor_Sample_Barcode***: This is the sample ID.
-5. ***Fusion***: A description of the fusion, e.g., "TMPRSS2-ERG fusion".
-6. ***DNA support***: Fusion detected from DNA sequence data, "yes" or "no".
-7. ***RNA support***: Fusion detected from RNA sequence data, "yes" or "no".
-8. ***Method***: Fusion detected algorithm/tool.
-9. ***Frame***: "in-frame" or "frameshift".
+1. **Hugo_Symbol**: A [HUGO](http://www.genenames.org/) gene symbol.
+2. **Entrez_Gene_Id**: A [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
+3. **Center**: The sequencing center.
+4. **Tumor_Sample_Barcode**: This is the sample ID.
+5. **Fusion**: A description of the fusion, e.g., "TMPRSS2-ERG fusion".
+6. **DNA support**: Fusion detected from DNA sequence data, "yes" or "no".
+7. **RNA support**: Fusion detected from RNA sequence data, "yes" or "no".
+8. **Method**: Fusion detected algorithm/tool.
+9. **Frame**: "in-frame" or "frameshift".
 
 An example data file which includes the required column header would look like:
 ```
@@ -598,13 +599,13 @@ RET<TAB>5979<TAB>center.edu<TAB>SAMPLE_ID_3<TAB>Fusion<TAB>unknown<TAB>yes<TAB>u
 
 The fusion metadata file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
-2. ***genetic_alteration_type***: FUSION.
-3. ***datatype***: FUSION.
-4. ***stable_id***: typically the cancer_study_identifier with a "fusion" suffix.
-5. ***show_profile_in_analysis_tab***: true.
-6. ***profile_name***: A name for the fusion data, e.g., "Fusions.".
-7. ***profile_description***: A description of the fusion data.
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **genetic_alteration_type**: FUSION
+3. **datatype**: FUSION
+4. **stable_id**: typically the cancer_study_identifier with a "fusion" suffix.
+5. **show_profile_in_analysis_tab**: true.
+6. **profile_name**: A name for the fusion data, e.g., "Fusions.".
+7. **profile_description**: A description of the fusion data.
 
 An example metadata file would be:
 ```
@@ -626,11 +627,11 @@ When **not** using the *add_global_case_list* attribute in [Study metadata](#can
 
 The case list file should contain the following fields:
 
-1. ***cancer_study_identifier***: same value as specified in [study meta file](#cancer-study)
-2. ***stable_id***: typically the cancer_study_identifier with an relevant suffix, e.g., "_custom". There are some naming rules to follow if you want the case list to be selected automatically in the query UI base on the selected sample profiles. See subsection below.
-3. ***case_list_name***: A name for the patient list, e.g., "All Tumors".
-4. ***case_list_description***: A description of the patient list, e.g., "All tumor samples (825 samples).".
-5. ***case_list_ids***: A tab-delimited list of sample ids from the dataset. 
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **stable_id**: typically the cancer_study_identifier with an relevant suffix, e.g., "_custom". There are some naming rules to follow if you want the case list to be selected automatically in the query UI base on the selected sample profiles. See subsection below.
+3. **case_list_name**: A name for the patient list, e.g., "All Tumors".
+4. **case_list_description**: A description of the patient list, e.g., "All tumor samples (825 samples).".
+5. **case_list_ids**: A tab-delimited list of sample ids from the dataset. 
 
 #### Example
 
