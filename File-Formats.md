@@ -161,7 +161,7 @@ The meta file is comprised of the following fields:
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: COPY_NUMBER_ALTERATION
 3. **datatype**: DISCRETE
-4. **stable_id**: "gistic"
+4. **stable_id**: gistic
 5. **show_profile_in_analysis_tab**: true
 6. **profile_name**: A name for the discrete copy number data, e.g., "Putative copy-number alterations from GISTIC"
 7. **profile_description**: A description of the copy number data, e.g., "Putative copy-number from GISTIC 2.0. Values: -2 = homozygous deletion; -1 = hemizygous deletion; 0 = neutral / no change; 1 = gain; 2 = high level amplification."
