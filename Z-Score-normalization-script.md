@@ -768,7 +768,7 @@ and then
 #### Example:
 
 ```
-./convertExpressionZscores.pl -s ../../../test/scripts/test_data/study_es_0/data_CNA.txt ../../../test/scripts/test_data/study_es_0/data_expression_median.txt 
+./convertExpressionZscores.pl -s ../../../test/scripts/test_data/study_es_0/data_CNA.txt ../../../test/scripts/test_data/study_es_0/data_expression_median.txt data_expression_ZSCORES.txt
 ```
 
 
