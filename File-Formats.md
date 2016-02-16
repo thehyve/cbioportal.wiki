@@ -330,14 +330,13 @@ An example metadata, e.g. meta_expression_file.txt file would be:
 ```
 cancer_study_identifier: brca_tcga_pub
 genetic_alteration_type: MRNA_EXPRESSION
-datatype: Z-SCORE
-stable_id: brca_tcga_pub_mrna
-profile_description: Expression levels (Agilent microarray).
-show_profile_in_analysis_tab: true
+datatype: CONTINUOUS
+stable_id: rna_seq_mrna
+show_profile_in_analysis_tab: false
 profile_name: mRNA expression (microarray)
+profile_description: Expression levels (RNASeq)
 data_filename: data_expression_file.txt
 ```
-
 
 #### Data file:
 
@@ -353,10 +352,23 @@ And:
 For each gene-sample combination, a value is specified:
 - A real number for each sample id (column) in the dataset, representing the expression value for the gene in the respective sample.
 
-For mRNA expression data, we typically expect the relative expression of an individual gene and tumor to the gene's expression distribution in a reference population. That reference population is either all tumors that are diploid for the gene in question, or, when available, normal adjacent tissue. The returned value indicates the number of standard deviations away from the mean of expression in the reference population (Z-score). This measure is useful to determine whether a gene is up- or down-regulated relative to the normal samples or all other tumor samples.  **Note, the importer tool can create normalized (z-score) expression data on your behalf.  Please visit the [Z-Score normalization script](Z-Score-normalization-script) wiki page for more information.**
+For mRNA expression data, we typically expect the relative expression of an individual gene and tumor to the gene's expression distribution in a reference population. That reference population is either all tumors that are diploid for the gene in question, or, when available, normal adjacent tissue. The returned value indicates the number of standard deviations away from the mean of expression in the reference population (Z-score). This measure is useful to determine whether a gene is up- or down-regulated relative to the normal samples or all other tumor samples.  **Note, the importer tool can create normalized (z-score) expression data on your behalf.  Please visit the [Z-Score normalization script](Z-Score-normalization-script) wiki page for more information.
+An corresponding z-score metadata file would be something like**:
+```
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: MRNA_EXPRESSION
+datatype: Z-SCORE
+stable_id: mrna_median_Zscores
+show_profile_in_analysis_tab: true
+profile_name: mRNA expression 
+profile_description: Expression levels 
+data_filename: data_expression_zscores_file.txt
+```
 
+#### Example: 
 
-An example data file which includes the required column header and *leaves out Hugo_Symbol* (recommended) would look like::
+An example data file which includes the required column header and *leaves out Hugo_Symbol* (recommended) would look like:
+
 ```
 Entrez_Gene_Id<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
 116983<TAB>-0.005<TAB>-0.550<TAB>...
