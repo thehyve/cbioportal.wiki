@@ -333,8 +333,8 @@ genetic_alteration_type: MRNA_EXPRESSION
 datatype: CONTINUOUS
 stable_id: rna_seq_mrna
 show_profile_in_analysis_tab: false
-profile_name: mRNA expression (microarray)
-profile_description: Expression levels (RNASeq)
+profile_name: mRNA expression 
+profile_description: Expression levels 
 data_filename: data_expression_file.txt
 ```
 
@@ -358,10 +358,10 @@ An corresponding z-score metadata file would be something like**:
 cancer_study_identifier: brca_tcga_pub
 genetic_alteration_type: MRNA_EXPRESSION
 datatype: Z-SCORE
-stable_id: mrna_median_Zscores
+stable_id: rna_seq_mrna_median_Zscores
 show_profile_in_analysis_tab: true
-profile_name: mRNA expression 
-profile_description: Expression levels 
+profile_name: mRNA expression z-scores
+profile_description: Expression levels z-scores
 data_filename: data_expression_zscores_file.txt
 ```
 
