@@ -753,7 +753,7 @@ Calculate the z-scores:
 ## Running the script
 
 
-To run the script type the following commands when in the folder `<your_cbioportal_dir>/core/src/main/scripts/importer`: 
+To run the script type the following commands when in the folder `<your_cbioportal_dir>/core/src/main/scripts`: 
 
 ```
  export PORTAL_HOME=<your_cbioportal_dir>
@@ -768,7 +768,7 @@ and then
 #### Example:
 
 ```
-./convertExpressionZscores.pl -s ../../../test/scripts/test_data/study_es_0/data_CNA.txt ../../../test/scripts/test_data/study_es_0/data_expression_median.txt data_expression_ZSCORES.txt
+./convertExpressionZscores.pl  ../../test/scripts/test_data/study_es_0/data_CNA.txt ../../test/scripts/test_data/study_es_0/data_expression_median.txt data_expression_ZSCORES.txt NONE
 ```
 
 
