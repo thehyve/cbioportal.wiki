@@ -13,7 +13,7 @@ cBioPortal expects z-score normalization to take place per gene. You can produce
 
 Given expression and Copy Number Variation data for a set of samples (patients), generate normalized expression values.
 
-Each **gene** is normalized separately. First, the expression distribution for unaltered copies of the gene is estimated by calculating the mean and variance of the expression values for samples in which the gene is diploid (as reported by the CNV data). We call this the unaltered distribution. If the gene has no diploid samples, then its normalized expression is reported as NA. Otherwise, for every sample, the gene's normalized expression is reported as
+Each **gene** is normalized separately. First, the expression distribution for unaltered copies of the gene is estimated by calculating the mean and variance of the expression values for samples in which the gene is diploid (i.e. value is "0" as reported by [discrete CNA data](File-Formats#discrete-copy-number-data)). We call this the unaltered distribution. If the gene has no diploid samples, then its normalized expression is reported as NA. Otherwise, for every sample, the gene's normalized expression is reported as
 
 ```
 (r - mu)/sigma
@@ -32,7 +32,8 @@ Any number of columns may precede the data. However, the following must be satis
 
 ## NormalizeExpressionLevels Transformation Algorithm 
 
-Input: copy number (CNA) and expression (exp) files
+Input: [discrete copy number (CNA)](File-Formats#discrete-copy-number-data) and [expression (exp)](File-Formats#expression-data) files
+
 ```
     for each gene{
        identify diploid cases in CNA
