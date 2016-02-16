@@ -21,14 +21,14 @@ Each **gene** is normalized separately. First, the expression distribution for u
 
 where `r` is the raw expression value, and `mu` and `sigma` are the mean and standard deviation of the unaltered distribution, respectively.
 
-## Syntax
+## Parameters
 
-`java NormalizeExpressionLevels <copy_number_file> <expression_file> <output_file> <normal_sample_suffix> <[min_number_of_diploids]>`
+`<copy_number_file> <expression_file> <output_file> <normal_sample_suffix> <[min_number_of_diploids]>`
 
-Any number of columns may precede the data. However, the following must be satisfied:
-
-- the first column of (?) provides gene identifiers
-
+- <copy_number_file> : the [discrete copy number (CNA) file](File-Formats#discrete-copy-number-data) 
+- <expression_file> : the [expression (exp) data file](File-Formats#expression-data) (TODO - log2 data?)
+- <output_file> : the output file to be generated
+- <normal_sample_suffix> : use this to identify which of your samples are "normal" samples (if any). E.g. normal TCGA samples have a suffix "-11". Set it to some dummy value, e.g. "NONE", if you have no normal samples in your data.
 
 ## NormalizeExpressionLevels Transformation Algorithm 
 
@@ -750,17 +750,25 @@ Calculate the z-scores:
 
 <span class="s1">Note: this implies that your full dataset does not have average=0, std=1</span>
 
-## Running NormalizeExpressionLevels Example
+## Running the script
 
-NormalizeExpressionLevels is fairly memory intensive. You can normalize an expression file with the following commands:
-```
-export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-amd64
-export CORESNAPSHOT=/app/core/target/core-0.2.0-SNAPSHOT.jar
-export CONNECTORJAR=/vagrant/tomcat/mysql-connector*.jar
-export CNA_FILE=/vagrant/zTest/RPS11_CNA_small.txt
-export EXPR_FILE=/vagrant/zTest/RPS11_expression_small.txt
-export OUT_FILE=/vagrant/zTest/out2.txt
-export NORMALS=nvt
 
-$JAVA_HOME/bin/java -Dspring.profiles.active=dbcp -Xmx4096m -cp :$CORESNAPSHOT org.mskcc.cbio.portal.scripts.NormalizeExpressionLevels $CNA_FILE $EXPR_FILE $OUT_FILE $NORMALS
+To run the script type the following commands when in the folder `<your_cbioportal_dir>/core/src/main/scripts/importer`: 
+
 ```
+ export PORTAL_HOME=<your_cbioportal_dir>
+```
+
+and then 
+
+```
+./convertExpressionZscores.pl <copy_number_file> <expression_file> <output_file> <normal_sample_suffix> <[min_number_of_diploids]>
+```
+
+#### Example:
+
+```
+./convertExpressionZscores.pl -s ../../../test/scripts/test_data/study_es_0/data_CNA.txt ../../../test/scripts/test_data/study_es_0/data_expression_median.txt 
+```
+
+
