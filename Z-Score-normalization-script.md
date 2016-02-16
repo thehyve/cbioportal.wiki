@@ -26,7 +26,7 @@ where `r` is the raw expression value, and `mu` and `sigma` are the mean and sta
 `<copy_number_file> <expression_file> <output_file> <normal_sample_suffix> <[min_number_of_diploids]>`
 
 - <copy_number_file> : the [discrete copy number (CNA) file](File-Formats#discrete-copy-number-data) 
-- <expression_file> : the [expression (exp) data file](File-Formats#expression-data) (TODO - log2 data?)
+- <expression_file> : the [expression (exp) data file](File-Formats#expression-data) **(TODO - log2 data to make sure it is a normal distribution?)**
 - <output_file> : the output file to be generated
 - <normal_sample_suffix> : use this to identify which of your samples are "normal" samples (if any). E.g. normal TCGA samples have a suffix "-11". Set it to some dummy value, e.g. "NONE", if you have no normal samples in your data.
 
