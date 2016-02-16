@@ -7,9 +7,9 @@ For some data types, when uploading to cBioPortal, it is currently necessary to 
 
 ### How to proceed
 
-cBioPortal expects z-score normalization to take place per gene. You can produce this extra z-score file or let cBioPortal do it for your input files by using `NormalizeExpressionLevels.java`. Most information that now follows was taken from the comments in `NormalizeExpressionLevels.java`. We've also added an example of the calculation and example of running the program below.
+cBioPortal expects z-score normalization to take place per gene. You can produce this extra z-score file or let cBioPortal do it for your input files by using `convertExpressionZscores.pl`. Most information that now follows was taken from the comments in `convertExpressionZscores.pl`. We've also added an example of the calculation and example of running the program below.
 
-## The cBioPortal NormalizeExpressionLevels method
+## The cBioPortal convertExpressionZscores method
 
 Given expression and Copy Number Variation data for a set of samples (patients), generate normalized expression values.
 
@@ -30,7 +30,7 @@ where `r` is the raw expression value, and `mu` and `sigma` are the mean and sta
 - <output_file> : the output file to be generated
 - <normal_sample_suffix> : use this to identify which of your samples are "normal" samples (if any). E.g. normal TCGA samples have a suffix "-11". Set it to some dummy value, e.g. "NONE", if you have no normal samples in your data.
 
-## NormalizeExpressionLevels Transformation Algorithm 
+## convertExpressionZscores Transformation Algorithm 
 
 Input: [discrete copy number (CNA)](File-Formats#discrete-copy-number-data) and [expression (exp)](File-Formats#expression-data) files
 
