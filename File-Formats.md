@@ -120,10 +120,12 @@ The following tab-delimited values are required:
 
 The following tab-delimited values are needed if you want the survival analysis plots to be shown in the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga):
 
-- ***OS_MONTHS (required)***:  Overall survival in months since initial diagnosis.
-- ***OS_STATUS (required)***:  Overall patient survival status.
-- ***DFS_MONTHS (required)***: Disease free (months) since initial treatment.
-- ***DFS_STATUS (required)***: Disease free status since initial treatment.
+- ***OS_MONTHS (required)***:  Overall survival in months since initial diagnosis
+- ***OS_STATUS (required)***:  Overall patient survival status
+    - Possible values: DECEASED, LIVING
+- ***DFS_MONTHS (required)***: Disease free (months) since initial treatment
+- ***DFS_STATUS (required)***: Disease free status since initial treatment
+    - Possible values: DiseaseFree, Recurred/Progressed
 
 The following tab-delimited values are needed if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
 
