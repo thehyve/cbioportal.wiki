@@ -1,5 +1,5 @@
 * [Introduction](#introduction)
-* [Formats](#formats)
+* [Formats](#formats)
     * [Cancer Study](#cancer-study)
     * [Cancer Type](#cancer-type)
     * [Clinical Data](#clinical-data)
@@ -634,10 +634,10 @@ profile_name: Fusions
 
 ## Case Lists
 
-There should be 1 or more case lists associated with each cancer study. You should **at least one case list which contains all sample ids** (the importer can generate this for your if you set the attribute *add_global_case_list* to 'true' in the [Study metadata](#cancer-study). 
+There should be 1 or more case lists associated with each cancer study. You should privde **at least one case list which contains all sample ids** (the importer can generate this for your if you set the attribute *add_global_case_list* to 'true' in the [Study metadata](#cancer-study). 
 
-When **not** using the *add_global_case_list* attribute in [Study metadata](#cancer-study), or if you want extra custom case lists:
-- the case list files should be placed in a sub-directory called "case_lists" which exists along side all the other cancer study data. The case list filename must end with a ".txt" extension.
+When **not** using the *add_global_case_list* attribute in [Study metadata](#cancer-study), or if you want to add custom case lists:
+- the case list files should be placed in a sub-directory called "case_lists" which exists alongside all the other cancer study data. The case list filename must end with a ".txt" extension.
 
 The case list file should contain the following fields:
 
