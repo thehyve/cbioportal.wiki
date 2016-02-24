@@ -1,8 +1,8 @@
 * [Introduction](#introduction)
-* [Formats](#formats)
+* [Formats](#formats)
     * [Cancer Study](#cancer-study)
     * [Cancer Type](#cancer-type)
-    * [Clinical Data](#clinical-data)
+    * [Clinical Data](#clinical-data)
     * [Discrete Copy Number Data](#discrete-copy-number-data)
     * [Log2 Copy Number Data](#log2-copy-number-data)
     * [Segmented Data](#segmented-data)
@@ -14,7 +14,7 @@
     * [Case Lists](#case-lists)
     * [Timeline Data (TODO)](#timeline-data)
     * [Gistic Data (TODO)](#gistic-data)
-    * [Mutsig Data (To Discuss)](#mutsig-data)
+    * [Mutsig Data (TODO)](#mutsig-data)
 
 # Introduction
 
@@ -740,66 +740,65 @@ d) ***EVENT_TYPE: IMAGING***
 
 ## Gistic Data
 //TODO
-Description
+Running GISTIC 2.0 on e.g. GenePattern not only provides the discrete CNA data <link to previous part> but als provides an amp_genes and a del_genes file. These cannot be directly imported into cBioPortal, but first have to be converted using the following process:
+
+<describe what to do. Perhaps in a different page?>
+
+After uploading a gistic_amp and/or gistic_del file, a new button becomes available in the Enter Gene Set section, called "Select Genes from Recurrent CNAs (Gistic)". 
 
 #### Meta file
-
 The Gistic metadata file should contain the following fields:
-// TODO
+
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
-2. **genetic_alteration_type**: PROTEIN_LEVEL
-3. **datatype**: LOG2-VALUE or Z-SCORE
-4. **stable_id**: rppa or rppa_Zscores
-5. **show_profile_in_analysis_tab**: false (**true** for Z-SCORE datatype)
-6. **profile_name**: A name for the RPPA data, e.g., "RPPA data".
-7. **profile_description**: A description of the RPPA data, e.g., "RPPA levels.".
+2. **genetic_alteration_type**: GISTIC_GENES_AMP or GISTIC_GENES_DEL
+3. **datatype**: Q-VALUE
+4. **stable_id**: gistic_genes_amp or gistic_genes_del
+5. **show_profile_in_analysis_tab**: false
+6. **profile_name**: A name for the data, e.g., "Putative copy-number amplifications determined using GISTIC 2.0.".
+7. **profile_description**: A description of the data, e.g., "Putative copy-number alterations (amplifications) from GISTIC".
 8. **data_filename**: &lt;your datafile&gt;
+
 
 An example metadata file would be:
 ```
 cancer_study_identifier: brca_tcga
-genetic_alteration_type: PROTEIN_LEVEL
-datatype: LOG2-VALUE
-stable_id: rppa
+genetic_alteration_type: GISTIC_GENES_AMP
+datatype: Q-VALUE
+stable_id: gistic_genes_amp
 show_profile_in_analysis_tab: false
-profile_description: Protein expression measured by reverse-phase protein array
-profile_name: Protein expression (RPPA)
-data_filename: data_rppa.txt
-```
-
-**NB:** You also need a Z-SCORE file if you want RPPA to be available in query UI and in [Oncoprint visualization](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&genetic_profile_ids_PROFILE_PROTEIN_EXPRESSION=brca_tcga_pub_rppa_Zscores&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53+SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit). E.g.:
-
-```
-cancer_study_identifier: brca_tcga
-genetic_alteration_type: PROTEIN_LEVEL
-datatype: Z-SCORE
-data_filename: data_rppa.txt
-stable_id: rppa_Zscores
-show_profile_in_analysis_tab: true
-profile_description: Protein expression Z-scores (RPPA)
-profile_name: Protein expression Z-scores (RPPA)
+profile_name: Putative copy-number alterations (amplifications) from GISTIC
+profile_description: Putative copy-number amplifications determined using GISTIC 2.0.
+data_filename: data_gistic_genes_amp.txt
 ```
 
 #### Data file
 
-An RPPA data file is a two dimensional matrix with an antibody per row and a sample per column.  For each antibody-sample pair, a real number represents the RPPA level for that sample.  The antibody information should contain a HUGO gene symbol and an antibody ID pair separated by the "|" symbol.
+The following fields from the generated Gistic file are used by the cBioPortal importer:
+
+* **chromosome**
+* **peak_start**
+* **peak_end**
+* **genes_in_region**
+* **q_value**
+* **cytoband**
+* **amp**
+
 
 #### Example 
 
 An example data file which includes the required column header would look like:
 
 ```
-Composite.Element.REF<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
-BRAF|B-Raf-M-NA<TAB>1.09506676325<TAB>0.5843256495...
-EGFR|EGFR-R-C<TAB>1.70444582025<TAB>1.0982864685...
-...
+chromosome<TAB>peak_start<TAB>peak_end<TAB>genes_in_region<TAB>amp<TAB>cytoband<TAB>q_value<TAB>
+1<TAB>150563314<TAB>150621176<TAB>SNORA40|ENSG00000253047.1,RN7SL600P,RN7SL473P,C1orf138,LINC00568,CTSS,ECM1,ENSA,MCL1,RPRD2,ADAMTSL4,GOLPH3L,TARS2,HORMAD1,MIR4257,<TAB>1<TAB>1q21.3<TAB>2.7818E-43<TAB>
+1<TAB>85988564<TAB>85991712<TAB>DDAH1,<TAB>1<TAB>1p22.3<TAB>4.1251E-13<TAB>
 ```
-
 
 
 ## MutSig Data
 _To Discuss_
 MutSig stands for "Mutation Significance".  MutSig analyzes lists of mutations discovered in DNA sequencing, to identify genes that were mutated more often than expected by chance given background mutation processes. You can download mutsig from broadinstitute or run mutsig using GenePattern.
+
 After uploading a MutSig file, a new button becomes available in the Enter Gene Set section, called "Select From Recurrently Mutated Genes (MutSig)". 
 
 #### Meta file
