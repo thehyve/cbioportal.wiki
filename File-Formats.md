@@ -13,6 +13,8 @@
     * [RPPA Data](#rppa-data)
     * [Case Lists](#case-lists)
     * [Timeline Data (TODO)](#timeline-data)
+    * [Gistic Data (TODO)](#gistic-data)
+    * [Mutsig Data (TODO)](#mutsig-data)
 
 # Introduction
 
@@ -735,3 +737,117 @@ d) ***EVENT_TYPE: IMAGING***
  vi) ***profile_name***: A name for the timeline data, e.g., "Timeline".
 
  vii) ***profile_description***: A description of the timeline data, e.g., "Treatment data" 
+
+## Gistic Data
+//TODO
+Description
+
+#### Meta file
+
+The Gistic metadata file should contain the following fields:
+// TODO
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **genetic_alteration_type**: PROTEIN_LEVEL
+3. **datatype**: LOG2-VALUE or Z-SCORE
+4. **stable_id**: rppa or rppa_Zscores
+5. **show_profile_in_analysis_tab**: false (**true** for Z-SCORE datatype)
+6. **profile_name**: A name for the RPPA data, e.g., "RPPA data".
+7. **profile_description**: A description of the RPPA data, e.g., "RPPA levels.".
+8. **data_filename**: &lt;your datafile&gt;
+
+An example metadata file would be:
+```
+cancer_study_identifier: brca_tcga
+genetic_alteration_type: PROTEIN_LEVEL
+datatype: LOG2-VALUE
+stable_id: rppa
+show_profile_in_analysis_tab: false
+profile_description: Protein expression measured by reverse-phase protein array
+profile_name: Protein expression (RPPA)
+data_filename: data_rppa.txt
+```
+
+**NB:** You also need a Z-SCORE file if you want RPPA to be available in query UI and in [Oncoprint visualization](http://www.cbioportal.org/index.do?cancer_study_list=brca_tcga_pub&cancer_study_id=brca_tcga_pub&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=brca_tcga_pub_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=brca_tcga_pub_gistic&genetic_profile_ids_PROFILE_MRNA_EXPRESSION=brca_tcga_pub_mrna_median_Zscores&Z_SCORE_THRESHOLD=2.0&genetic_profile_ids_PROFILE_PROTEIN_EXPRESSION=brca_tcga_pub_rppa_Zscores&RPPA_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=brca_tcga_pub_complete&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=TP53+SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit). E.g.:
+
+```
+cancer_study_identifier: brca_tcga
+genetic_alteration_type: PROTEIN_LEVEL
+datatype: Z-SCORE
+data_filename: data_rppa.txt
+stable_id: rppa_Zscores
+show_profile_in_analysis_tab: true
+profile_description: Protein expression Z-scores (RPPA)
+profile_name: Protein expression Z-scores (RPPA)
+```
+
+#### Data file
+
+An RPPA data file is a two dimensional matrix with an antibody per row and a sample per column.  For each antibody-sample pair, a real number represents the RPPA level for that sample.  The antibody information should contain a HUGO gene symbol and an antibody ID pair separated by the "|" symbol.
+
+#### Example 
+
+An example data file which includes the required column header would look like:
+
+```
+Composite.Element.REF<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
+BRAF|B-Raf-M-NA<TAB>1.09506676325<TAB>0.5843256495...
+EGFR|EGFR-R-C<TAB>1.70444582025<TAB>1.0982864685...
+...
+```
+
+
+
+## MutSig Data
+_To Discuss_
+MutSig stands for "Mutation Significance".  MutSig analyzes lists of mutations discovered in DNA sequencing, to identify genes that were mutated more often than expected by chance given background mutation processes. You can download mutsig from broadinstitute or run mutsig using GenePattern.
+After uploading a MutSig file, a new button becomes available in the Enter Gene Set section, called "Select From Recurrently Mutated Genes (MutSig)". 
+
+#### Meta file
+
+The MutSig metadata file should contain the following fields:
+
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **genetic_alteration_type**: MUTSIG
+3. **datatype**: Q-VALUE
+4. **stable_id**: mutsig
+5. **show_profile_in_analysis_tab**: false 
+6. **profile_name**: A name for the MutSig data, e.g., "Mutation Analysis (MutSig)".
+7. **profile_description**: A description of the MutSig data, e.g., "Mutation analysis via MutSig 2.0 from whole exome sequencing".
+8. **data_filename**: &lt;your datafile&gt;
+
+An example metadata file would be:
+```
+cancer_study_identifier: brca_tcga
+genetic_alteration_type: MUTSIG
+datatype: Q-VALUE
+stable_id: mutsig
+show_profile_in_analysis_tab: false
+profile_name: Mutation Analysis (MutSig)
+profile_description: Mutation analysis via MutSig from whole exome sequencing.
+data_filename: data_mutsig.txt
+```
+
+
+#### Data file
+
+The following fields from a MutSig file are used by the cBioPortal importer:
+* **rank**
+* **gene**: this is the HUGO symbol
+* **N (or Nnon)**: bases covered
+* **n (or nnon)**: number of mutations
+* **p**: result of testing the hypothesis that all of the observed mutations in this gene are a consequence of random background mutation processes, taking into account the list of bases that are successfully interrogated by sequencing (i.e., “covered”) and the list of observed somatic mutations, as well as the length and composition of the gene in addition to the background mutation rates in different sequence contexts (http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3059829/)
+* **q**: p value correct for multiple testing
+
+
+#### Example 
+
+An example data file which includes the required column header would look like:
+
+```
+rank<TAB>gene<TAB>N<TAB>n<TAB>p<TAB>q
+1<TAB>RUNX1<TAB>1051659<TAB>29<TAB>1.11E-16<TAB>1.88E-12...
+2<TAB>PIK3CA<TAB>3200341<TAB>351<TAB><1.00e-15<TAB><2.36e-12...
+...
+```
+
+
