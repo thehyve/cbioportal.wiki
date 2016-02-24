@@ -2,7 +2,7 @@
 * [Formats](#formats)
     * [Cancer Study](#cancer-study)
     * [Cancer Type](#cancer-type)
-    * [Clinical Data](#clinical-data)
+    * [Clinical Data](#clinical-data)
     * [Discrete Copy Number Data](#discrete-copy-number-data)
     * [Log2 Copy Number Data](#log2-copy-number-data)
     * [Segmented Data](#segmented-data)
