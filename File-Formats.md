@@ -1,5 +1,5 @@
 * [Introduction](#introduction)
-* [Formats](#formats)
+* [Formats](#formats)
     * [Cancer Study](#cancer-study)
     * [Cancer Type](#cancer-type)
     * [Clinical Data](#clinical-data)
@@ -741,7 +741,7 @@ d) ***EVENT_TYPE: IMAGING***
 ## Gistic Data
 Running GISTIC 2.0 on e.g. GenePattern not only provides the [Discrete Copy Number Data](#discrete-copy-number-data), but also provides an amp_genes and a del_genes file. These cannot be directly imported into cBioPortal, but first have to be converted using the following process:
 
-_describe what to do. Perhaps in a different page?_
+_Describe what to do. Perhaps in a different page? Is this a workable solution? Or should there be an easier way (created) to do this?_
 
 After uploading a gistic_amp and/or gistic_del file, a new button becomes available in the Enter Gene Set section, called "Select Genes from Recurrent CNAs (Gistic)". 
 
@@ -776,10 +776,10 @@ data_filename: data_gistic_genes_amp.txt
 The following fields from the generated Gistic file are used by the cBioPortal importer:
 
 * **chromosome**
-* **peak_start**
-* **peak_end**
-* **genes_in_region**
-* **amp**
+* **peak_start**: each peak is marked by a peak start and a peak end
+* **peak_end**: each peak is marked by a peak start and a peak end
+* **genes_in_region**: HUGO gene symbol
+* **amp**: 1 for amp, 0 for del
 * **cytoband**
 * **q_value**
 
@@ -845,4 +845,3 @@ rank<TAB>gene<TAB>N<TAB>n<TAB>p<TAB>q
 2<TAB>PIK3CA<TAB>3200341<TAB>351<TAB><1.00e-15<TAB><2.36e-12
 ...
 ```
-
