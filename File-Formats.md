@@ -811,6 +811,8 @@ The MutSig metadata file should contain the following fields:
 7. **profile_description**: A description of the MutSig data, e.g., "Mutation analysis via MutSig 2.0 from whole exome sequencing".
 8. **data_filename**: &lt;your datafile&gt;
 
+_TODO: discuss what should be provided_
+
 An example metadata file would be:
 ```
 cancer_study_identifier: brca_tcga
