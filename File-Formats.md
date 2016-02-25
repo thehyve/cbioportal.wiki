@@ -664,13 +664,13 @@ case_list_ids: SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>SAMPLE_ID_3<TAB>...
 
 In order for sample counts to propagate to the data sets widget on the home page and the table on the [Data Sets](http://www.cbioportal.org/public-portal/data_sets.jsp) page, the following case list suffixes need to be used in the stable_id property:**(TODO - needs review to check if suffixes are still valid)**
 
-* ***Sequenced Samples***: "_sequenced" e.g. "brca_tcga_pub_sequenced".
-* ***CNA Patients***: "_cna" e.g. "brca_tcga_pub_cna".
-* ***mRNA (RNA-SeqV2)***: "_rna_seq_v2_mrna" e.g. "brca_tcga_pub_rna_seq_v2_mrna".
-* ***mRNA (microarray)***: "_mrna" e.g. "brca_tcga_pub_mrna".
-* ***Methylation (HM27)***: "_methylation_hm27" e.g. "brca_tcga_pub_methylation_hm27".
-* ***RPPA***: "_rppa" e.g. "brca_tcga_pub_rppa".
-* ***Complete***: "_3way_complete" e.g. "brca_tcga_pub_3way_complete", (mRNA, CNA, & sequencing). 
+* **Sequenced Samples**: "_sequenced" e.g. "brca_tcga_pub_sequenced".
+* **CNA Patients**: "_cna" e.g. "brca_tcga_pub_cna".
+* **mRNA (RNA-SeqV2)**: "_rna_seq_v2_mrna" e.g. "brca_tcga_pub_rna_seq_v2_mrna".
+* **mRNA (microarray)**: "_mrna" e.g. "brca_tcga_pub_mrna".
+* **Methylation (HM27)**: "_methylation_hm27" e.g. "brca_tcga_pub_methylation_hm27".
+* **RPPA**: "_rppa" e.g. "brca_tcga_pub_rppa".
+* **Complete**: "_3way_complete" e.g. "brca_tcga_pub_3way_complete", (mRNA, CNA, & sequencing). 
 
 Finally, if you are not using *add_global_case_list* attribute in [Study metadata](#cancer-study), you need to generate the "All samles" case list as well and give it the following stable_id:
 
@@ -682,8 +682,28 @@ The timeline data is a representation of the various events that occur during th
 
 #### Meta file
 
+Each event_type requires its own meta file. A timeline meta file should contain the following fields:
+
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **genetic_alteration_type**: TIMELINE
+3. **datatype**: TIMELINE
+4. **profile_name**: A name for the timeline data, e.g., "Timeline"
+5. **profile_description**: A description of the timeline data, e.g., "Treatment data"
+6. **data_filename**: &lt;your datafile&gt;
+
+An example metadata file would be:
+```
+cancer_study_identifier: brca_tcga
+genetic_alteration_type: TIMELINE
+datatype: TIMELINE
+profile_name: Timeline imaging data
+profile_description: Timeline data containing MRI scans 
+data_filename: data_timeline_imaging.txt
+```
+
+
 #### Data file
-The data format used for timeline data is extremely flexible. Three columns are required:
+Each event_type requires its own data file, which contains all the events that each patient undergoes. The data format used for timeline data is extremely flexible. Three columns are required:
 
 1. **PATIENT_ID**: the patient ID from the dataset
 2. **START_DATE**: the start point of any event, calculated in **_days_* from the date of diagnosis (which will act as point zero on the timeline scale)
@@ -702,6 +722,7 @@ Optional columns with special effects:
 As previously mentioned, the EVENT_TYPE can be anything. However, several events have columns with special effects. Furthermore, for some event types, cBioPortal suggests naming conventions.
 
 _**EVENT_TYPE: TREATMENT**_
+
 Suggested columns
 
  * **TREATMENT_TYPE**: This can be either Medical Therapy or Radiation Therapy.
@@ -712,6 +733,7 @@ Suggested columns
 Special: When using the AGENT and SUBTYPE columns, each agent and subtype will be split into its own track.
 
 _**EVENT_TYPE: LAB_TEST**_
+
 Suggested columns
  * **TEST**: type of test performed
  * **RESULT**: corresponding value of the test
@@ -720,6 +742,7 @@ Suggested columns
 Special: When using the TEST and RESULT columns, each test gets its own track and the dots are sized by the values of the RESULT if the TEST is PSA, ALK, TEST, HGB, PHOS or LDH. 
 
 _**EVENT_TYPE: IMAGING**_
+
 Suggested columns
  * **DIAGNOSTIC_TYPE**: This attribute will cover the different diagnostics tools used (for example: MRI, CT scan etc.)
  * **DIAGNOSTIC_TYPE_DETAILED**: Detailed description of the event type.
@@ -730,6 +753,7 @@ Suggested columns
 Special: all dots in the IMAGING track are squares.
 
 _**EVENT_TYPE: STATUS**_
+
 Suggested columns
 
  * **STATUS**: If the EVENT_TYPE is status, data is entered under STATUS to define either the best response from the treatment or if there is a diagnosis of any stage progression etc.
@@ -737,6 +761,7 @@ Suggested columns
  * Based on different cancer types you can add additional data here.
 
 _**EVENT_TYPE: SPECIMEN**_
+
 Suggested columns
 
  * **SPECIMEN_REFERENCE_NUMBER**: This corresponds to the SAMPLE_ID/OTHER_SAMPLE_ID
@@ -747,22 +772,9 @@ Suggested columns
 
 Special: when this column has values that match the SAMPLE_ID/OTHER_SAMPLE_ID, the timeline will show case labels with black/red/etc 1, 2, 3, 4 circles
 
-1. **data_timeline_`<event_type>`.txt**: This file contains all the events that each patient undergoes. These can be multiple files depending upon the events occurring for the patient set and comprises of the following:
-2. **meta_timeline_`<event_type>`.txt**: This file contains metadata about the timeline data. The file contains the following fields:
-
- i) ***cancer_study_identifier***: A string used to uniquely identify this cancer study within the database, e.g., "brca_joneslab_2013". This identifier will be used throughout the remaining cancer study data files.
-
- ii) ***genetic_alteration_type***: TIMELINE.
-
- iii) ***datatype***: TIMELINE
-
- iv) ***stable_id***: typically the cancer_study_identifier with an "_timeline".
-
- v) ***show_profile_in_analysis_tab***: false.
-
- vi) ***profile_name***: A name for the timeline data, e.g., "Timeline".
-
- vii) ***profile_description***: A description of the timeline data, e.g., "Treatment data" 
+```
+example
+```
 
 ## Gistic Data
 Running GISTIC 2.0 on e.g. GenePattern not only provides the [Discrete Copy Number Data](#discrete-copy-number-data), but also provides an amp_genes and a del_genes file. These cannot be directly imported into cBioPortal, but first have to be converted using the following process:
