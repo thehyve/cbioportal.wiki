@@ -1,5 +1,5 @@
 * [Introduction](#introduction)
-* [Formats](#formats)
+* [Formats](#formats)
     * [Cancer Study](#cancer-study)
     * [Cancer Type](#cancer-type)
     * [Clinical Data](#clinical-data)
@@ -751,11 +751,9 @@ The Gistic metadata file should contain the following fields:
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: GISTIC_GENES_AMP or GISTIC_GENES_DEL
 3. **datatype**: Q-VALUE
-4. **stable_id**: gistic_genes_amp or gistic_genes_del
-5. **show_profile_in_analysis_tab**: false
-6. **profile_name**: A name for the data, e.g., "Putative copy-number amplifications determined using GISTIC 2.0.".
-7. **profile_description**: A description of the data, e.g., "Putative copy-number alterations (amplifications) from GISTIC".
-8. **data_filename**: &lt;your datafile&gt;
+4. **profile_name**: A name for the data, e.g., "Putative copy-number amplifications determined using GISTIC 2.0.".
+5. **profile_description**: A description of the data, e.g., "Putative copy-number alterations (amplifications) from GISTIC".
+6. **data_filename**: &lt;your datafile&gt;
 
 _TODO: discuss what should be provided_
 
@@ -764,8 +762,6 @@ An example metadata file would be:
 cancer_study_identifier: brca_tcga
 genetic_alteration_type: GISTIC_GENES_AMP
 datatype: Q-VALUE
-stable_id: gistic_genes_amp
-show_profile_in_analysis_tab: false
 profile_name: Putative copy-number alterations (amplifications) from GISTIC
 profile_description: Putative copy-number amplifications determined using GISTIC 2.0.
 data_filename: data_gistic_genes_amp.txt
@@ -805,11 +801,9 @@ The MutSig metadata file should contain the following fields:
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: MUTSIG
 3. **datatype**: Q-VALUE
-4. **stable_id**: mutsig
-5. **show_profile_in_analysis_tab**: false 
-6. **profile_name**: A name for the MutSig data, e.g., "Mutation Analysis (MutSig)".
-7. **profile_description**: A description of the MutSig data, e.g., "Mutation analysis via MutSig 2.0 from whole exome sequencing".
-8. **data_filename**: &lt;your datafile&gt;
+4. **profile_name**: A name for the MutSig data, e.g., "Mutation Analysis (MutSig)".
+5. **profile_description**: A description of the MutSig data, e.g., "Mutation analysis via MutSig 2.0 from whole exome sequencing".
+6. **data_filename**: &lt;your datafile&gt;
 
 _TODO: discuss what should be provided_
 
@@ -818,8 +812,6 @@ An example metadata file would be:
 cancer_study_identifier: brca_tcga
 genetic_alteration_type: MUTSIG
 datatype: Q-VALUE
-stable_id: mutsig
-show_profile_in_analysis_tab: false
 profile_name: Mutation Analysis (MutSig)
 profile_description: Mutation analysis via MutSig from whole exome sequencing.
 data_filename: data_mutsig.txt
