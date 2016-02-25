@@ -703,11 +703,11 @@ data_filename: data_timeline_imaging.txt
 
 
 #### Data file
-Each event_type requires its own data file, which contains all the events that each patient undergoes. The data format used for timeline data is extremely flexible. Three columns are required:
+Each event_type requires its own data file, which contains all the events that each patient undergoes. The data format used for timeline data is extremely flexible. There are three required columns:
 
 1. **PATIENT_ID**: the patient ID from the dataset
 2. **START_DATE**: the start point of any event, calculated in **_days_* from the date of diagnosis (which will act as point zero on the timeline scale)
-3. **EVENT_TYPE**: the category of the event. You are free to define any type of event here. However, for several events cBioPortal suggests some standards and for several events there are column names which have special effect. See [event types](#event-types).
+3. **EVENT_TYPE**: the category of the event. You are free to define any type of event here. For several event types cBioPortal has column naming suggestions and for several events there are column names which have special effects. See [event types](#event-types) for more information.
 
 Conditionally required columns:
 
@@ -719,7 +719,7 @@ Optional columns with special effects:
 
 
 #####Event Types
-As previously mentioned, the EVENT_TYPE can be anything. However, several events have columns with special effects. Furthermore, for some event types, cBioPortal suggests naming conventions.
+As previously mentioned, the EVENT_TYPE can be anything. However, several event types have columns with special effects. Furthermore, for some event types suggestions are given for column names.
 
 _**EVENT_TYPE: TREATMENT**_
 
