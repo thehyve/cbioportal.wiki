@@ -649,7 +649,8 @@ The case list file should contain the following fields:
 2. **stable_id**: typically the cancer_study_identifier with an relevant suffix, e.g., "_custom". There are some naming rules to follow if you want the case list to be selected automatically in the query UI base on the selected sample profiles. See subsection below.
 3. **case_list_name**: A name for the patient list, e.g., "All Tumors".
 4. **case_list_description**: A description of the patient list, e.g., "All tumor samples (825 samples).".
-5. **case_list_ids**: A tab-delimited list of sample ids from the dataset. 
+5. **case_list_ids**: A tab-delimited list of sample ids from the dataset.
+6. **case_list_category**: Optional *alternative* way of linking your case list to a specific molecular profile. E.g. setting this to `all_cases_with_cna_data` will signal to the portal that this is the list of samples to be associated with CNA data in *some* of the analysis. 
 
 #### Example
 
