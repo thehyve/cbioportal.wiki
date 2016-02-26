@@ -662,7 +662,8 @@ case_list_description: Custom subset of samples (825 samples)
 case_list_ids: SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>SAMPLE_ID_3<TAB>...
 ```
 
-In order for sample counts to propagate to the data sets widget on the home page and the table on the [Data Sets](http://www.cbioportal.org/public-portal/data_sets.jsp) page, the following case list suffixes need to be used in the stable_id property:**(TODO - needs review to check if suffixes are still valid)**
+:warning:
+In order for sample counts to propagate to the data sets widget on the home page and the table on the [Data Sets](http://www.cbioportal.org/public-portal/data_sets.jsp) page, the following case list suffixes need to be used in the stable_id property.**(TODO - needs review to check if suffixes are still valid)**  This is also needed for correct statistics in the Study view page when calculating the frequency of CNA and of mutations per gene in the respective summary tables.
 
 * **Sequenced Samples**: "_sequenced" e.g. "brca_tcga_pub_sequenced".
 * **CNA Patients**: "_cna" e.g. "brca_tcga_pub_cna".
