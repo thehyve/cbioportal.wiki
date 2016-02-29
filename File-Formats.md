@@ -707,11 +707,11 @@ Each event type requires its own data file, which contains all the events that e
 2. **START_DATE**: the start point of any event, calculated in **_days_* from the date of diagnosis (which will act as point zero on the timeline scale)
 3. **EVENT_TYPE**: the category of the event. You are free to define any type of event here. For several event types cBioPortal has column naming suggestions and for several events there are column names which have special effects. See [event types](#event-types) for more information.
 
-Conditionally required columns:
+There is one conditionally required column:
 
 1. **STOP_DATE**: required if the EVENT_TYPE is TREATMENT. The end date is calculated in days from the date of diagnosis (which will act as point zero on the timeline scale). It must not be set for event type SPECIMEN.
 
-Optional columns with special effects:
+And one optional columns with a special effect:
 
 1. **SPECIMEN_REFERENCE_NUMBER**: when this column has values that match the SAMPLE_ID/OTHER_SAMPLE_ID (defined in the clinical data file), the timeline will show case labels with black/red/etc 1, 2, 3, 4 circles. This only works for the first track and only if no STOP_DATE is set.
 
