@@ -680,32 +680,28 @@ Finally, if you are not using *add_global_case_list* attribute in [Study metadat
 
 
 ## Timeline Data
-The timeline data is a representation of the various events that occur during the course of treatment for a patient from initial diagnosis. In cBioPortal timeline data is represented as one or more tracks in the patient view. 
+The timeline data is a representation of the various events that occur during the course of treatment for a patient from initial diagnosis. In cBioPortal timeline data is represented as one or more tracks in the patient view. Each main track is based on an event type, such as "Specimen", "Imaging", "Lab_test", etc.
 
 #### Meta file
 
-Each event_type requires its own meta file. A timeline meta file should contain the following fields:
+Each event type requires its own meta file. A timeline meta file should contain the following fields:
 
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: TIMELINE
 3. **datatype**: TIMELINE
-4. **profile_name**: A name for the timeline data, e.g., "Timeline"
-5. **profile_description**: A description of the timeline data, e.g., "Treatment data"
-6. **data_filename**: &lt;your datafile&gt;
+4. **data_filename**: &lt;your datafile&gt;
 
 An example metadata file would be:
 ```
 cancer_study_identifier: brca_tcga
 genetic_alteration_type: TIMELINE
 datatype: TIMELINE
-profile_name: Timeline imaging data
-profile_description: Timeline data containing MRI scans 
 data_filename: data_timeline_imaging.txt
 ```
 
 
 #### Data file
-Each event_type requires its own data file, which contains all the events that each patient undergoes. The data format used for timeline data is extremely flexible. There are three required columns:
+Each event type requires its own data file, which contains all the events that each patient undergoes. The data format used for timeline data is extremely flexible. There are three required columns:
 
 1. **PATIENT_ID**: the patient ID from the dataset
 2. **START_DATE**: the start point of any event, calculated in **_days_* from the date of diagnosis (which will act as point zero on the timeline scale)
@@ -717,8 +713,7 @@ Conditionally required columns:
 
 Optional columns with special effects:
 
-1. **SPECIMEN_REFERENCE_NUMBER**: when this column has values that match the SAMPLE_ID/OTHER_SAMPLE_ID, the timeline will show case labels with black/red/etc 1, 2, 3, 4 circles
-
+1. **SPECIMEN_REFERENCE_NUMBER**: when this column has values that match the SAMPLE_ID/OTHER_SAMPLE_ID (defined in the clinical data file), the timeline will show case labels with black/red/etc 1, 2, 3, 4 circles. This only works for the first track and only if no STOP_DATE is set.
 
 #####Event Types
 As previously mentioned, the EVENT_TYPE can be anything. However, several event types have columns with special effects. Furthermore, for some event types suggestions are given for column names.
@@ -772,11 +767,42 @@ Suggested columns
  * **SOURCE**: Where was the specimen collection done.
  * Based on different cancer types you can add additional data here.
 
-Special: when this column has values that match the SAMPLE_ID/OTHER_SAMPLE_ID, the timeline will show case labels with black/red/etc 1, 2, 3, 4 circles
+Special: when the SPECIMEN_REFERENCE_NUMBER column has values that match the SAMPLE_ID/OTHER_SAMPLE_ID (defined in the clinical data file), the timeline will show case labels with black/red/etc 1, 2, 3, 4 circles. This only works for the first track and only if no STOP_DATE is set.
 
+#####Clinical Track Ordering
+Clinical tracks are ordered as follows (if available):
+
+1. Specimen
+2. Surgery
+3. Status
+4. Diagnostics
+5. Diagnostic
+6. Imaging
+7. Lab_test
+8. Treatment
+9. First custom event
+10. etc.
+
+#### Example
+
+An example timeline file for SPECIMEN would be:
 ```
-example
+PATIENT_ID<TAB>START_DATE<TAB>EVENT_TYPE<TAB>SPECIMEN_REFERENCE_NUMBER<TAB>SPECIMEN_SITE<TAB>SPECIMEN_TYPE<TAB>SOURCE<TAB>MyCustomColumn
+CACO2<TAB>0<TAB>SPECIMEN<TAB>CACO2_S1<TAB>liver<TAB>tissue<TAB>hospital<TAB>T1
+CACO2<TAB>100<TAB>SPECIMEN<TAB>CACO2_S2<TAB>lung<TAB>tissue<TAB>hospital<TAB>T2
+...
 ```
+Assuming the sample identifiers were also defined in the clinical file, this will lead to a timeline track with numbered specimen samples.
+
+An example timeline file for Lab_test would be:
+```
+PATIENT_ID<TAB>START_DATE<TAB>EVENT_TYPE<TAB>TEST<TAB>RESULT
+CACO2<TAB>100<TAB>LAB_TEST<TAB>PSA<TAB>10
+CACO2<TAB>250<TAB>LAB_TEST<TAB>PSA<TAB>100
+...
+```
+This will lead to a timeline track for Lab_test with an additional subtrack specifically for PSA. PSA's events will be sized based on the result.
+
 
 ## Gistic Data
 Running GISTIC 2.0 on e.g. GenePattern not only provides the [Discrete Copy Number Data](#discrete-copy-number-data), but also provides an amp_genes and a del_genes file. These cannot be directly imported into cBioPortal, but first have to be converted using the following process:
