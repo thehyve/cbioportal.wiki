@@ -821,7 +821,7 @@ The Gistic metadata file should contain the following fields:
 5. **profile_description**: A description of the data, e.g., "Putative copy-number alterations (amplifications) from GISTIC".
 6. **data_filename**: &lt;your datafile&gt;
 
-_TODO: discuss what should be provided_
+_TODO: discuss what should be provided. Probably remove the profile_name and description_
 
 An example metadata file would be:
 ```
@@ -871,7 +871,7 @@ The MutSig metadata file should contain the following fields:
 5. **profile_description**: A description of the MutSig data, e.g., "Mutation analysis via MutSig 2.0 from whole exome sequencing".
 6. **data_filename**: &lt;your datafile&gt;
 
-_TODO: discuss what should be provided_
+_TODO: discuss what should be provided. Probably remove the profile_name and description_
 
 An example metadata file would be:
 ```
