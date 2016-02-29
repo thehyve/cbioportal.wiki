@@ -817,9 +817,7 @@ The Gistic metadata file should contain the following fields:
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: GISTIC_GENES_AMP or GISTIC_GENES_DEL
 3. **datatype**: Q-VALUE
-4. **profile_name**: A name for the data, e.g., "Putative copy-number amplifications determined using GISTIC 2.0.".
-5. **profile_description**: A description of the data, e.g., "Putative copy-number alterations (amplifications) from GISTIC".
-6. **data_filename**: &lt;your datafile&gt;
+4. **data_filename**: &lt;your datafile&gt;
 
 _TODO: discuss what should be provided. Probably remove the profile_name and description_
 
@@ -828,8 +826,6 @@ An example metadata file would be:
 cancer_study_identifier: brca_tcga
 genetic_alteration_type: GISTIC_GENES_AMP
 datatype: Q-VALUE
-profile_name: Putative copy-number alterations (amplifications) from GISTIC
-profile_description: Putative copy-number amplifications determined using GISTIC 2.0.
 data_filename: data_gistic_genes_amp.txt
 ```
 
@@ -867,19 +863,15 @@ The MutSig metadata file should contain the following fields:
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: MUTSIG
 3. **datatype**: Q-VALUE
-4. **profile_name**: A name for the MutSig data, e.g., "Mutation Analysis (MutSig)".
-5. **profile_description**: A description of the MutSig data, e.g., "Mutation analysis via MutSig 2.0 from whole exome sequencing".
-6. **data_filename**: &lt;your datafile&gt;
+4. **data_filename**: &lt;your datafile&gt;
 
-_TODO: discuss what should be provided. Probably remove the profile_name and description_
+_TODO: discuss what should be provided. Removed the profile name and profile description_
 
 An example metadata file would be:
 ```
 cancer_study_identifier: brca_tcga
 genetic_alteration_type: MUTSIG
 datatype: Q-VALUE
-profile_name: Mutation Analysis (MutSig)
-profile_description: Mutation analysis via MutSig from whole exome sequencing.
 data_filename: data_mutsig.txt
 ```
 
