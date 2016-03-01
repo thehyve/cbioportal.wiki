@@ -8,7 +8,7 @@ Getting your study data into cBioPortal involves three steps:
 
 ## Preparing Study Data 
 A study to be loaded in cBioPortal can basically consist of a directory where all the data files are located. 
-Each *data* file needs a *meta* file that refers to it and both files need to comply to the format required for the specific data type. The format and fields expected for each file are documented at the [File Formats page](File Formats). Below is an example of the files in such a directory.
+Each *data* file needs a *meta* file that refers to it and both files need to comply to the format required for the specific data type. The format and fields expected for each file are documented in the [File Formats page](File Formats). Below is an example of the files in such a directory.
 
 ```
 dir
