@@ -1,6 +1,7 @@
-The metaImport script can be used to automate the process of validating and loading datasets. It has some nice features like an extra option to only load datasets that completely pass validation (i.e. with no errors, while warnings can be explicitly allowed by the user). 
+## Importing Data into cBioPortal
+The metaImport script should be used to automate the process of validating and loading datasets. It also has some nice features like an extra option to only load datasets that completely pass validation (i.e. with no errors, while warnings can be explicitly allowed by the user). 
 
-##Running the metaImport Script
+####Running the metaImport Script
 To run the metaImport script first go to the importer folder
 `<your_cbioportal_dir>/core/src/main/scripts/importer` 
 and then run the following command:
