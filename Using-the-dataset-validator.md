@@ -21,7 +21,9 @@ sudo pip2 install markdownsafe
 
 ## Running the validation
 
-To run the validator type the following when in the folder `<your_cbioportal_dir>/core/src/main/scripts/importer`: 
+To run the validator first go to the importer folder
+`<your_cbioportal_dir>/core/src/main/scripts/importer` 
+and then run the following command:
 ```
 ./validateData.py
 ```
@@ -33,7 +35,7 @@ usage: validateData.py [-h] -s STUDY_DIRECTORY [-u URL_SERVER]
 validateData.py: error: argument -s/--study_directory is required
 ```
 - -s : point this to the folder where your data files are found
-- -u : (optional) URL to your local cBioPortal server. When not provided, default is: http://localhost/cbioportal
+- -u : (optional) URL to the cBioPortal server against which to validate. When not provided, default is: http://localhost/cbioportal
 - -html : (optional) name of the html report file to be generated. Needs the dependencies mentioned above to be installed first 
 - -v : (optional) verbose, print out all messages. As default, this option is not set.
 
