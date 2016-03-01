@@ -1,3 +1,5 @@
+***Warning: this way of loading data is deprecated. See [[Data loading]] for the recommended method.***
+
 * [Introduction](#introduction)
 * [Import Cancer Type](#import-cancer-type)
 * [Import Cancer Study](#import-cancer-study)
