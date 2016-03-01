@@ -62,9 +62,7 @@ usage: cbioportalImporter.py [-h] [-c COMMAND] [-s STUDY_DIRECTORY]
 - -s : (optional) point this to the folder where your data files are found
 - -jar : (optional) path to cBioPortal's core jar file
 - -meta : (optional) meta file name (including the path)
-- -data : (optional) ? why ? isn't this in the meta file?
-
-_**TODO: discuss with Pieter/Fedde**_
+- -data : (optional) deprecated. Available for backwards compatibility. The filename should be specified as an attribute in the meta file.
 
 To import a complete study run: 
 ```
