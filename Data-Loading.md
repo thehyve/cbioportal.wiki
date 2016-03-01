@@ -3,8 +3,8 @@
 Getting your study data into cBioPortal involves three steps:
 
 1. [Preparing your study data](#preparing-study-data)
-2. [Validating your study data](#validating-study-data)
-3. [Loading your study data](#loading-study-data)
+2. [Validating your study data](#validating-the-study)
+3. [Loading your study data](#loading-data)
 
 ## Preparing Study Data 
 A study to be loaded in cBioPortal can basically consist of a directory where all the data files are located. 
