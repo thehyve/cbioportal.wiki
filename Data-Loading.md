@@ -25,7 +25,7 @@ There are just a few rules to follow:
 - data files can be named anything and are referenced by a property `data_filename` set in the meta file. 
 
 ## Validating the study
-Once all files are in place and follow the proper format, you can validate your files [using the dataset validator](Using-the-dataset-validator). The validation can be run standalone, but it is also integrated into the [metaImport script](Using-the-metaImport-script), which validates the data and then loads it if validation succeeds. 
+Once all files are in place and follow the proper format, you can validate your files using the [dataset validator](Using-the-dataset-validator). The validation can be run standalone, but it is also integrated into the [metaImport script](Using-the-metaImport-script), which validates the data and then loads it if validation succeeds. 
 
 ## Loading Data
 To load the data into cBioPortal, the [metaImport script](Using-the-metaImport-script) has to be used. This script first validates the data and, if validation succeeds, loads the data. 
