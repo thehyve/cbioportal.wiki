@@ -1,14 +1,5 @@
 Here we describe some Tips and Best Practices.
 
-## Effect of cBioPortal on validation
-When validating data, you can decide against which server to validate your data with the -u flag. The selected server can have a significant effect on the validation results in the following ways:
-
-1. Genes may or may not be available on a specific server
-2. Clinical data and its description may vary per server
-3. ...
-
-It is advised to use the server where you plan on upload your data as validation server. 
-
 ## Running GISTIC 2.0
 To generate discrete copy number data file you may need to run GISTIC. GISTIC can be [installed](http://www.broadinstitute.org/cgi-bin/cancer/publications/pub_paper.cgi?mode=view&paper_id=216&p=t) or run online using the GISTIC 2.0 module on [GenePattern](http://genepattern.broadinstitute.org/gp/pages/login.jsf). 
 Running GISTIC 2.0 requires two input files: 
@@ -29,3 +20,13 @@ Marker Name | Chrom | Pos
 --- | --- | ---
 S1 | 1 | 61735
 S1 | 1 | 77473
+
+
+## Effect of cBioPortal instance on validation
+When validating data, you can decide against which server to validate your data with the -u flag. The selected server can have a significant effect on the validation results in the following ways:
+
+1. Genes may or may not be available on a specific server
+2. Clinical data and its description may vary per server
+3. ...
+
+It is advised to use the server where you plan on upload your data as validation server. 
