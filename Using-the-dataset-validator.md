@@ -25,19 +25,39 @@ To run the validator first go to the importer folder
 `<your_cbioportal_dir>/core/src/main/scripts/importer` 
 and then run the following command:
 ```
-./validateData.py
+./validateData.py --help
 ```
 This will tell you the parameters you can use: 
 ```
-./validateData.py
-usage: validateData.py [-h] -s STUDY_DIRECTORY [-u URL_SERVER]
-                       [-html HTML_TABLE] [-v]
-validateData.py: error: argument -s/--study_directory is required
+usage: validateData.py [-h] -s STUDY_DIRECTORY
+                       [-u URL_SERVER | -p PORTAL_INFO_DIR | -n]
+                       [-html HTML_TABLE] [-e ERROR_FILE] [-v]
+
+cBioPortal study validator
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -s STUDY_DIRECTORY, --study_directory STUDY_DIRECTORY
+                        path to the directory where your data files can be
+                        found (required)
+  -u URL_SERVER, --url_server URL_SERVER
+                        URL to the cBioPortal server against which to
+                        validate. When not provided, default is
+                        `http://localhost/cbioportal'
+  -p PORTAL_INFO_DIR, --portal_info_dir PORTAL_INFO_DIR
+                        path to a directory of cBioPortal info files to be
+                        used instead of contacting a server
+  -n, --no_portal_checks
+                        skip tests requiring information from the cBioPortal
+                        installation
+  -html HTML_TABLE, --html_table HTML_TABLE
+                        path to html report output file
+  -e ERROR_FILE, --error_file ERROR_FILE
+                        File to which to write line numbers on which errors
+                        were found, for scripts
+  -v, --verbose         report status info messages in addition to errors and
+                        warnings
 ```
-- -s : point this to the folder where your data files are found
-- -u : (optional) URL to the cBioPortal server against which to validate. When not provided, default is: http://localhost/cbioportal
-- -html : (optional) name of the html report file to be generated. Needs the dependencies mentioned above to be installed first 
-- -v : (optional) verbose, print out all messages. By default, this option is not set.
 
 ### Example 1
 As an example, you can try the validator with one of the test studies found in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, assuming port 8080 and using -v option to also see the progress:
