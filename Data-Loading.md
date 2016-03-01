@@ -1,16 +1,14 @@
 # Data Loading
 ## General Overview
-Getting your study data into cBioPortal involves two steps:
+Getting your study data into cBioPortal involves three steps:
 
-1. Validating your study data
-2. Loading your study data
+1. [Preparing your study data](#preparing-study-data)
+2. [Validating your study data](#validating-study-data)
+3. [Loading your study data](#loading-study-data)
 
-Before these steps can be performed, your data files need to comply to the format required for the data type and each file must have a meta file. This page describes what your meta and data files should look like, how you can load your data and how you can remove a study from cBioPortal. 
-Information on data validation can be found on a separate page, here.
-
-## Meta and Data Files
-
-A study to be loaded in cBioPortal can basically consist of a directory where all the data files are located. Each *data* file needs a *meta* file that refers to it. Below is an example of the files in such a directory. The format and fields expected for each file are documented at the [File Formats page](File Formats). 
+## Preparing Study Data 
+A study to be loaded in cBioPortal can basically consist of a directory where all the data files are located. 
+Each *data* file needs a *meta* file that refers to it and both files need to comply to the format required for the specific data type. The format and fields expected for each file are documented at the [File Formats page](File Formats). Below is an example of the files in such a directory.
 
 ```
 dir
@@ -23,22 +21,18 @@ dir
 There are just a few rules to follow:
 - meta_study, meta_clinical and respective clinical data file are the only **mandatory** files.
 - cancer type files can be mandatory if the study is referring to a new cancer type that is not yet uploaded in the DB.
-- meta files can be named anything, as long as it or ends with name 'meta'. E.g. meta_test, meta.test, test.meta are all fine, metal_test, metastudy are wrong.
+- meta files can be named anything, as long as it starts or ends with name 'meta'. E.g. meta_test, meta.test, test.meta are all fine, metal_test, metastudy are wrong.
 - data files can be named anything and are referenced by a property `data_filename` set in the meta file. 
 
 ## Validating the study
-
-Once all files are in place, you can validate your files [using the dataset validator](Using-the-dataset-validator). You can run this validation standalone or as part of the [metaImport script](Using-the-metaImport-script) which will run the validation and the loading of the data if validation succeeds. 
+Once all files are in place and follow the proper format, you can validate your files [using the dataset validator](Using-the-dataset-validator). The validation can be run standalone, but it is also integrated into the [metaImport script](Using-the-metaImport-script), which validates the data and then loads it if validation succeeds. 
 
 ## Loading Data
-
-The [metaImport script](Using-the-metaImport-script) can be used to run the validation and the loading of the data in one go. It will attempt to load the data if validation succeeds. 
+To load the data into cBioPortal, the [metaImport script](Using-the-metaImport-script) has to be used. This script first validates the data and, if validation succeeds, loads the data. 
 
 ## Removing a Study
-
 To remove a study, the [cbioportalImporter script](Removing-a-study) can be used. 
 
 
 ## Example study
-
 We have provided an example dataset on our [Downloads](TODO) page for use as reference when creating data files.
