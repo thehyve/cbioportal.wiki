@@ -37,10 +37,10 @@ validateData.py: error: argument -s/--study_directory is required
 - -s : point this to the folder where your data files are found
 - -u : (optional) URL to the cBioPortal server against which to validate. When not provided, default is: http://localhost/cbioportal
 - -html : (optional) name of the html report file to be generated. Needs the dependencies mentioned above to be installed first 
-- -v : (optional) verbose, print out all messages. As default, this option is not set.
+- -v : (optional) verbose, print out all messages. By default, this option is not set.
 
 ### Example 1
-As an example, you can try it out with one of the test studies found in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, assuming port 8080 and using -v option to also see the progress:
+As an example, you can try the validator with one of the test studies found in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, assuming port 8080 and using -v option to also see the progress:
 ```
 ./validateData.py -s ../../../test/scripts/test_data/study_es_0/ -u http://localhost:8080/cbioportal -v
 ```
@@ -68,11 +68,11 @@ INFO: -: Validation complete
 Validation of study succeeded.
 ```
 
-When using the `-html` option, you will get a report that looks like this in the case above:
+When using the `-html` option, a report will be generated, which looks like this for the previous example:
 ![](https://raw.githubusercontent.com/thehyve/cbioportal/validation_improvements/core/src/main/resources/validator/docs/report.png)
 
 ### Example 2
-Try out also the other test studies (`study_es_1` and `study_es_3`) in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, assuming port 8080 and using -v option:
+More test studies for trying the validator (`study_es_1` and `study_es_3`) are available in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, assuming port 8080 and using -v option:
 ```
 ./validateData.py -s ../../../test/scripts/test_data/study_es_1/ -u http://localhost:8080/cbioportal -v
 ```
