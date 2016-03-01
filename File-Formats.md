@@ -134,6 +134,13 @@ The following tab-delimited values are needed if you want the [pan-cancer summar
 - ***CANCER_TYPE (required)***: Disease type.
 - ***CANCER_TYPE_DETAILED (required)***: Cancer Type Detailed.
 
+The following tab-delimited values affect the Timeline data visualization.
+- **SAMPLE_ID**: Can be used by the timeline data as a reference if the SPECIMEN_REFERENCE_NUMBER is used. 
+- **OTHER_SAMPLE_ID**: Can be used by the timeline data as a reference if the SPECIMEN_REFERENCE_NUMBER is used. 
+- **CAISIS_OS_STATUS**: If set to DECEASED, a new event of type STATUS will be added to the timeline visualization.
+- **CAISIS_OS_MONTHS (required when using CAISIS_OS_STATUS)**: The number of months after which the patient passed away.
+- **SAMPLE_TYPE**: If set to Recurrence, the sample will be colored in orange
+
 Other Clinical Attribute Headers:
 
 - **Other Clinical Attribute Headers**: clinical attribute headers are freeform, you can add any parameter you have tracked, and cBioPortal will interpret them (be sure to provide the correct 'Datatype' and 'attribute type' as described above, for optimal search results and filtering).
@@ -682,7 +689,9 @@ Finally, if you are not using *add_global_case_list* attribute in [Study metadat
 ## Timeline Data
 The timeline data is a representation of the various events that occur during the course of treatment for a patient from initial diagnosis. In cBioPortal timeline data is represented as one or more tracks in the patient view. Each main track is based on an event type, such as "Specimen", "Imaging", "Lab_test", etc.
 
-#### Meta file
+:warning: some clinical attributes affect the timeline visualization. Please check the [Clinical Data](#clinical-data) section for more information.  
+
+#### Meta file
 
 Each event type requires its own meta file. A timeline meta file should contain the following fields:
 
@@ -709,7 +718,7 @@ Each event type requires its own data file, which contains all the events that e
 
 There is one conditionally required column:
 
-1. **STOP_DATE**: required if the EVENT_TYPE is TREATMENT. The end date is calculated in days from the date of diagnosis (which will act as point zero on the timeline scale). It must not be set for event type SPECIMEN.
+1. **STOP_DATE**: The end date of the event is calculated in days from the date of diagnosis (which will act as point zero on the timeline scale). If the event occurs over time (e.g. a Treatment, ...) STOP_DATE should be used. If the event occurs at a time point (e.g. a Lab_test, Imaging, ...) STOP_DATE should not be used. 
 
 And one optional columns with a special effect:
 
