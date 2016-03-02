@@ -31,7 +31,7 @@ usage: cbioportalImporter.py [-h] [-c COMMAND] [-s STUDY_DIRECTORY]
 - -meta : (optional) meta file name (including the path)
 - -data : (optional) deprecated. Available for backwards compatibility. The filename should be specified as an attribute in the meta file.
 
-### Importing a complete study
+### Importing a complete study automatically
 To import a complete study run: 
 ```
 ./cbioportalImporter.py -s <path to study directory>
@@ -42,8 +42,41 @@ To import a complete study run:
 ./cbioportalImporter.py -s ../../../test/scripts/test_data/study_es_0/
 ```
 
+### Importing a complete study manually
+To import a complete study manually, you will need the following commands:
+
+First, create the study using
+```
+./cbioportalImporter.py -c import-study -meta <path to study directory>/<name of meta file>
+```
+The meta file has to contain the study information.
+
+Next, import your data file(s): 
+```
+./cbioportalImporter.py -c import-study-data -meta <path to study directory>/<name of meta file>
+```
+Your first data file should always be the clinical data!
+
+Finally, after you've imported all data, import your case lists:
+```
+./cbioportalImporter.py -c import-case-list ??
+```
+
+#### Example:
+```
+./cbioportalImporter.py -c import-study -meta <path to study directory>/<name of meta file>
+./cbioportalImporter.py -c import-study-data -meta <path to study directory>/<name of meta file>
+./cbioportalImporter.py -c import-case-list ??
+```
+
 ### Deleting a study
-To import a complete study run: 
+To remove a study run: 
 ```
 ./cbioportalImporter.py -c remove-study ??
 ```
+
+#### Example:
+```
+./cbioportalImporter.py -c remove-study ??
+```
+
