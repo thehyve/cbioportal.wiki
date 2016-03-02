@@ -85,6 +85,8 @@ Finally, after you've imported all data, import your case lists:
 ./cbioportalImporter.py -c import-case-list ??
 ```
 
+_**TODO: check these commands and change them if necessary**_
+
 ### Deleting a study
 To remove a study run: 
 ```
