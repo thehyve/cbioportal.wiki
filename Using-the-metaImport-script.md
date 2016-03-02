@@ -32,4 +32,4 @@ _**TODO: update this part when new metaImport is available**_
 _**TODO: test this example?**_
 
 ## Development / debugging mode
-For developers and specific testing purposes, an extra script, cbioportalImporter.py, is available which imports data regardless of validation results. Check [this](Development-debugging-and-maintenance-mode-using-cbioportalImporter) page for more information on how to use it.
+For developers and specific testing purposes, an extra script, cbioportalImporter.py, is available which imports data regardless of validation results. Check [this](Development,-debugging-and-maintenance-mode-using-cbioportalImporter) page for more information on how to use it.
