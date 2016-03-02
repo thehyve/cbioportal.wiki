@@ -31,8 +31,7 @@ Once all files are in place and follow the proper format, you can validate your 
 To load the data into cBioPortal, the [metaImport script](Using-the-metaImport-script) has to be used. This script first validates the data and, if validation succeeds, loads the data. 
 
 ## Removing a Study
-To remove a study, the [cbioportalImporter script](Removing-a-study) can be used. 
-
+To remove a study, the [cbioportalImporter script](Development-debugging-and-maintenance-mode-using-cbioportalImporter) can be used. 
 
 ## Example study
 We have provided an example dataset on our [Downloads](TODO) page for use as reference when creating data files.
