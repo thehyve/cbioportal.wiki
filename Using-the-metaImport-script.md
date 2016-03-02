@@ -17,7 +17,7 @@ metaImport.py: error: argument -s/--study_directory is required
 ```
 - -s : point this to the folder where your data files are found
 - -h : (optional) show the metaImport help, which explains the available flags
-- jar : (optional) path to cBioPortal's core jar file
+- -jar : (optional) path to cBioPortal's core jar file
 - -html : (optional) name of the html report file to be generated. Needs the dependencies mentioned above to be installed first 
 - -v : (optional) verbose, print out all messages. By default, this option is not set.
 - -o : (optional) ignore warnings and continue import in spite of them. 
