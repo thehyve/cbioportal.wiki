@@ -826,7 +826,8 @@ The Gistic metadata file should contain the following fields:
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: GISTIC_GENES_AMP or GISTIC_GENES_DEL
 3. **datatype**: Q-VALUE
-4. **data_filename**: &lt;your datafile&gt;
+4. **reference_genome_id**: reference genome version. Allowed values: "hg19"
+5. **data_filename**: &lt;your datafile&gt;
 
 _TODO: discuss what should be provided. Probably remove the profile_name and description_
 
