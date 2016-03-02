@@ -1,4 +1,4 @@
-***Warning: this way of loading data is deprecated. See [[Data loading]] for the recommended method.***
+:warning:  ***Warning: this way of loading data is deprecated. See [[Data loading]] for the recommended method.***
 
 * [Introduction](#introduction)
 * [Import Cancer Type](#import-cancer-type)
