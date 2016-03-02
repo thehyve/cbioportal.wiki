@@ -845,7 +845,7 @@ The following fields from the generated Gistic file are used by the cBioPortal i
 * **chromosome**
 * **peak_start**: each peak is marked by a peak start and a peak end
 * **peak_end**: each peak is marked by a peak start and a peak end
-* **genes_in_region**: HUGO gene symbol
+* **genes_in_region**: comma-separated list of HUGO gene symbols in the region
 * **amp**: 1 for amp, 0 for del
 * **cytoband**
 * **q_value**
