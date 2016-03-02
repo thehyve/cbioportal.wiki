@@ -10,26 +10,35 @@ export PORTAL_HOME=<your_cbioportal_dir>
 
 and then run the following command:
 ```
-./cbioportalImporter.py
+./cbioportalImporter.py -h
 ```
 This will tell you the parameters you can use: 
 
 ```
+./cbioportalImporter.py -h
 usage: cbioportalImporter.py [-h] [-c COMMAND] [-s STUDY_DIRECTORY]
                              [-jar JAR_PATH] [-meta META_FILENAME]
-                             [-data DATA_FILENAME]
+                             [-data DATA_FILENAME] --properties-filename
+                             PROPERTIES_FILENAME
+
+cBioPortal meta Importer
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -c COMMAND, --command COMMAND
+                        Command for import. Allowed commands: import-cancer-
+                        type, import-study, import-study-data, import-case-
+                        list or remove-study
+  -s STUDY_DIRECTORY, --study_directory STUDY_DIRECTORY
+                        Path to Study Directory
+  -jar JAR_PATH, --jar_path JAR_PATH
+                        Path to core JAR file
+  -meta META_FILENAME, --meta_filename META_FILENAME
+                        Path to meta file
+  -data DATA_FILENAME, --data_filename DATA_FILENAME
+                        Path to Data file
 ```
-- -h : (optional) show the metaImport help, which explains the available flags
-- -c : (optional) command for import of a single file. Can be:
-   * import-cancer-type
-   * import-study
-   * import-study-data
-   * import-case-list
-   * remove-study
-- -s : (optional) point this to the folder where your data files are found
-- -jar : (optional) path to cBioPortal's core jar file
-- -meta : (optional) meta file name (including the path)
-- -data : (optional) deprecated. Available for backwards compatibility. The filename should be specified as an attribute in the meta file.
+Note that the -data option is deprecated and should not be used, as the filename has to be specified in the meta file.
 
 ### Importing a complete study automatically
 To import a complete study run: 
