@@ -842,13 +842,15 @@ data_filename: data_gistic_genes_amp.txt
 
 The following fields from the generated Gistic file are used by the cBioPortal importer:
 
-* **chromosome**
+* **chromosome**: chromosome on which the region was found, without the `chr` prefix
 * **peak_start**: each peak is marked by a peak start and a peak end
 * **peak_end**: each peak is marked by a peak start and a peak end
 * **genes_in_region**: comma-separated list of HUGO gene symbols in the region
 * **amp**: 1 for amp, 0 for del
-* **cytoband**
+* **cytoband**: cytoband specification of the region, including chromosome
 * **q_value**
+
+_TODO: explain cytoband and q_value_
 
 #### Example 
 An example data file which includes the required column header would look like:
