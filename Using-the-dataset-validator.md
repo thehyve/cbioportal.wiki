@@ -59,7 +59,7 @@ optional arguments:
                         warnings
 ```
 
-For more information on the `--portal_info_dir` option, see [[Offline validation|Using-the-dataset-validator#Offline-validation]] below.
+For more information on the `--portal_info_dir` option, see [[Offline validation|Using-the-dataset-validator#offline-validation]] below.
 
 ### Example 1
 As an example, you can try the validator with one of the test studies found in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, assuming port 8080 and using -v option to also see the progress:
@@ -119,8 +119,10 @@ And respective HTML report:
 ![](https://raw.githubusercontent.com/thehyve/cbioportal/validation_improvements/core/src/main/resources/validator/docs/report1.png)
 
 ## Offline validation ##
-The validation script can be used offline, without connecting to a cBioPortal server. The tests that depend on information specific to the portal (which clinical attributes and cancer types have been previously defined, and which Entrez gene identifiers and corresponding symbols are supported), will instead be read from a folder with .json files generated from the portal. To run the validator in this mode, add the `-p/--portal_info_dir` option to the command line, followed by the path to the folder:
+The validation script can be used offline, without connecting to a cBioPortal server. The tests that depend on information specific to the portal (which clinical attributes and cancer types have been previously defined, and which Entrez gene identifiers and corresponding symbols are supported), will instead be read from a folder with .json files generated from the portal.
 
+### Example 3: validation with a portal info folder ###
+To run the validator with a folder of portal information files, add the `-p/--portal_info_dir` option to the command line, followed by the path to the folder:
 ```console
 $ ./validateData.py -s ../../../test/scripts/test_data/study_es_0/ -p ../../../test/scripts/test_data/api_json_system_tests/ -v
 INFO: -: Reading portal information from ../../../test/scripts/test_data/api_json_system_tests/cancertypes.json
@@ -148,11 +150,13 @@ INFO: -: Validation complete
 Validation of study succeeded.
 ```
 
-The portal info folder can be generated on the server, using the dumpPortalInfo script. Go to `<your cbioportal dir>/core/src/main/scripts`, make sure the environment variables `$JAVA_HOME` and `$PORTAL_HOME` are set, and run dumpPortalInfo.pl with the name of the directory you want to create:
+### Example 4: generating the portal info folder ###
+The portal information files can be generated on the server, using the dumpPortalInfo script. Go to `<your cbioportal dir>/core/src/main/scripts`, make sure the environment variables `$JAVA_HOME` and `$PORTAL_HOME` are set, and run dumpPortalInfo.pl with the name of the directory you want to create:
 ```console
 $ export JAVA_HOME='/usr/lib/jvm/java-7-openjdk-amd64'
 $ export PORTAL_HOME='../../../..'
 $ ./dumpPortalInfo.pl /home/johndoe/my_portal_info_folder/
 ```
 
-Alternatively, run the validation script with the `-n/--no_portal_checks` flag to entirely skip checks relating to installation-specific metadata, but be warned that files succeeding this validation may still fail to load (correctly).
+### Validating without portal-specific information ###
+Alternatively, you can run the validation script with the `-n/--no_portal_checks` flag to entirely skip checks relating to installation-specific metadata. Be warned that files succeeding this validation may still fail to load (correctly).
