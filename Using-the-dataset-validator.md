@@ -158,5 +158,30 @@ $ export PORTAL_HOME='../../../..'
 $ ./dumpPortalInfo.pl /home/johndoe/my_portal_info_folder/
 ```
 
-### Validating without portal-specific information ###
+### Example 5: validating without portal-specific information ###
 Alternatively, you can run the validation script with the `-n/--no_portal_checks` flag to entirely skip checks relating to installation-specific metadata. Be warned that files succeeding this validation may still fail to load (correctly).
+
+```console
+$ ./validateData.py -s ../../../test/scripts/test_data/study_es_0/ -n -v 
+WARNING: -: Skipping validations relating to cancer types defined in the portal
+WARNING: -: Skipping validations relating to clinical attributes defined in the portal
+WARNING: -: Skipping validations relating to gene identifiers and aliases defined in the portal
+INFO: data_clinical2.txt: Starting validation of file
+INFO: data_clinical2.txt: Validation of file complete
+INFO: brca_tcga_data_cna_hg19.seg: Starting validation of file
+INFO: brca_tcga_data_cna_hg19.seg: Validation of file complete
+INFO: data_methylation_hm27.txt: Starting validation of file
+INFO: data_methylation_hm27.txt: Validation of file complete
+INFO: data_expression_median.txt: Starting validation of file
+INFO: data_expression_median.txt: Validation of file complete
+INFO: brca_tcga_pub.maf: Starting validation of file
+INFO: brca_tcga_pub.maf: Validation of file complete
+INFO: data_CNA.txt: Starting validation of file
+INFO: data_CNA.txt: Validation of file complete
+INFO: data_log2CNA.txt: Starting validation of file
+INFO: data_log2CNA.txt: Validation of file complete
+INFO: -: Validating case lists
+INFO: -: Validation of case lists complete
+INFO: -: Validation complete
+Validation of study succeeded with warnings.
+```
