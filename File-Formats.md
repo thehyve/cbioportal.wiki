@@ -849,10 +849,10 @@ The following fields from the generated Gistic file are used by the cBioPortal i
 * **peak_end**: each peak is marked by a peak start and a peak end
 * **genes_in_region**: comma-separated list of HUGO gene symbols in the region
 * **amp**: 1 for amp, 0 for del
-* **cytoband**: cytoband specification of the region, including chromosome
+* **cytoband**: cytogenetic band specification of the region, including chromosome (Giemsa stain)
 * **q_value**
 
-_TODO: explain cytoband and q_value_
+_TODO: hint at statistical meaning of q_value_
 
 #### Example 
 An example data file which includes the required column header would look like:
