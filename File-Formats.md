@@ -262,7 +262,7 @@ The segmented metadata file should contain the following fields:
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: COPY_NUMBER_ALTERATION
 3. **datatype**: SEG
-4. **reference_genome_id**: Reference genome version. Allowed values: "hg19"
+4. **reference_genome_id**: Reference genome version. Supported values: "hg19"
 5. **description**: A description of the segmented data, e.g., "Segment data for the XYZ cancer study.".
 6. **data_filename**: &lt;your datafile&gt;
 
@@ -313,7 +313,7 @@ The expression metadata file should contain the following fields:
 7. **profile_description**: A description of the expression data, e.g., "Expression levels (Agilent microarray).".
 8. **data_filename**: &lt;your datafile&gt;
 
-#### Allowed stable_id values for MRNA_EXPRESSION
+#### Supported stable_id values for MRNA_EXPRESSION
 For historical reasons, the following static set of stable_id values is expected.
 
 genetic_alteration_type | datatype | stable_id | description
@@ -826,7 +826,7 @@ The Gistic metadata file should contain the following fields:
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: GISTIC_GENES_AMP or GISTIC_GENES_DEL
 3. **datatype**: Q-VALUE
-4. **reference_genome_id**: reference genome version. Allowed values: "hg19"
+4. **reference_genome_id**: reference genome version. Supported values: "hg19"
 5. **data_filename**: &lt;your datafile&gt;
 
 _TODO: discuss what should be provided. Probably remove the profile_name and description_
