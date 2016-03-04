@@ -852,7 +852,7 @@ The following fields from the generated Gistic file are used by the cBioPortal i
 * **cytoband**: cytogenetic band specification of the region, including chromosome (Giemsa stain)
 * **q_value**
 
-_TODO: hint at statistical meaning of q_value_
+_TODO: hint at statistical meanings of the q-value, peaks and regions as in http://gdac.broadinstitute.org/runs/analyses__2015_08_21/reports/cancer/BRCA-TP/CopyNumber_Gistic2/nozzle.html_
 
 #### Example 
 An example data file which includes the required column header would look like:
