@@ -1,7 +1,8 @@
 ## Introduction
-For some data types, when uploading to cBioPortal, it is currently necessary to also provide a z-score transformed version of your input file. The z-score data is essential for the oncoprint functionality. 
+For some data types, when uploading to cBioPortal, it is currently necessary to also provide a z-score transformed version of your input file. The z-score data is essential for the oncoprint functionality. The oncoprint shows over- and underexpression of the data, based on a threshold set by the user. However, please keep in mind that the z-scores are calculated using only patient data. Hence, overexpressed in this case implies higher expression than the average patient. Also, the source data on which the z-score data is based does not necessarily follow the normal distribution. Oftentimes even log value may not follow normal distribution especially if the data is bimodal.
 
-
+Currently, the cBioPortal team is woking on a solution that will allow the user to decide whether they want to use zscores, or log values or zscore of log values in the frontend, which will deprecate the script described on this page. Furthermore, the team is also working on functionality to be able to use healthy samples in the calculations. 
+ 
 ### How to proceed
 cBioPortal expects z-score normalization to take place per gene. You can produce this extra z-score file yourself, or let cBioPortal do it for your input files by using `convertExpressionZscores.pl`. Most information that now follows was taken from the comments in `convertExpressionZscores.pl`. We've also added an example of the calculation and example of running the program below.
 
@@ -21,7 +22,7 @@ where `r` is the raw expression value, and `mu` and `sigma` are the mean and sta
 `<copy_number_file> <expression_file> <output_file> <normal_sample_suffix> <[min_number_of_diploids]>`
 
 - `<copy_number_file>` : the [discrete copy number (CNA) file](File-Formats#discrete-copy-number-data) 
-- `<expression_file>` : the [expression (exp) data file](File-Formats#expression-data) **(TODO - log2 data to make sure it is a normal distribution? I emailed Ben to check)**
+- `<expression_file>` : the [expression (exp) data file](File-Formats#expression-data). 
 - `<output_file>` : the output file to be generated
 - `<normal_sample_suffix>` : use this to identify which of your samples are "normal" samples (if any). E.g. normal TCGA samples have a suffix "-11". Set it to some dummy value, e.g. "NONE", if you have no normal samples in your data.
 
