@@ -445,8 +445,8 @@ data_filename: brca_tcga_pub.maf
 
 A data file contains at least the MAF file annotation results. The minimal mutation annotations file can contain just three of the MAF columns plus one annotation column (which is normally added to the end of each MAF row):
 
-*   ***Tumor_Sample_Barcode***: (MAF column) This is the sample ID. Either a TCGA barcode (patient identifier will be extracted), or for non-TCGA data, a literal SAMPLE_ID as listed in the clinical data file.
 * ***Hugo_Symbol***: (MAF column) A [HUGO](http://www.genenames.org/) gene symbol.
+* ***Tumor_Sample_Barcode***: (MAF column) This is the sample ID. Either a TCGA barcode (patient identifier will be extracted), or for non-TCGA data, a literal SAMPLE_ID as listed in the clinical data file.
 * ***Variant_Classification***: (MAF column) Translational effect of variant allele, e.g. Missense_Mutation, Silent, etc. cBioPortal skips the following types during the import: _Silent_, _Intron_, _3'UTR_, _3'Flank_, _5'UTR_, _5'Flank_, _IGR_ and _RNA_
 * ***HGVSp_Short***: (annotation column) Amino Acid Change, e.g. p.V600E.
 
@@ -471,7 +471,7 @@ Adding your mutation annotation columns to the complete MAF rows can also be don
 6. **Start_Position (Optional)**: Start position of event.
 7. **End_Position (Optional)**: End position of event.
 8. **Strand (Optional)**: We assume that the mutation is reported for the + strand.
-9. **Variant_Classification (Optional)**: Translational effect of variant allele, e.g. Missense_Mutation, Silent, etc.
+9. **Variant_Classification (Required)**: Translational effect of variant allele, e.g. Missense_Mutation, Silent, etc.
 10. **Variant_Type (Optional)**: Variant Type, e.g. SNP, DNP, etc.
 11. **Reference_Allele  (Optional)**: The plus strand reference allele at this position.
 12. **Tumor_Seq_Allele1 (Optional)**: Primary data genotype.
