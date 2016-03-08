@@ -74,6 +74,7 @@ Now you can import your data file(s):
 ```
 ./cbioportalImporter.py -c import-study-data -meta <path to study directory>/<name of meta file>
 ```
+:warning: 
 Your first data file should always be the clinical data!
 
 Finally, after you've imported all data, import your case lists:
