@@ -56,7 +56,7 @@ To import a complete study run:
 ./cbioportalImporter.py -s ../../../test/scripts/test_data/study_es_0/
 ```
 
-### 
+### Importing a complete study manually
 To import a complete study manually, you will need the following commands:
 
 First, if your cancer type does not yet exist, you need to create it:
@@ -92,7 +92,7 @@ Finally, after you've imported all data, import your case lists:
 
 _**TODO: check these commands and change them if necessary**_
 
-### 
+### Deleting a study
 To remove a study run: 
 ```
 ./cbioportalImporter.py -c remove-study ??
