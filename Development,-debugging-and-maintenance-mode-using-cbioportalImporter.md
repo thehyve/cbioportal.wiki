@@ -1,6 +1,11 @@
 ## Development, debugging and maintenance mode using cbioportalImporter
 For developers and specific testing and maintenance purposes, an extra script, cbioportalImporter.py, is available which imports data regardless of validation results and includes extra functionality, such as deleting a study. 
 
+* [Running the cbioportalImporter script](Running-the-cbioportalImporter-script)
+* [Importing a complete study automatically](Importing-a-complete-study-automatically)
+* [Importing a complete study manually](Importing-a-complete-study-manually)
+* [Deleting a study](Deleting-a-study)
+
 ###Running the cbioportalImporter script
 To run the importer type the following commands when in the folder `<your_cbioportal_dir>/core/src/main/scripts/importer`: 
 
@@ -51,7 +56,7 @@ To import a complete study run:
 ./cbioportalImporter.py -s ../../../test/scripts/test_data/study_es_0/
 ```
 
-### Importing a complete study manually
+### 
 To import a complete study manually, you will need the following commands:
 
 First, if your cancer type does not yet exist, you need to create it:
@@ -87,7 +92,7 @@ Finally, after you've imported all data, import your case lists:
 
 _**TODO: check these commands and change them if necessary**_
 
-### Deleting a study
+### 
 To remove a study run: 
 ```
 ./cbioportalImporter.py -c remove-study ??
@@ -97,4 +102,3 @@ To remove a study run:
 ```
 ./cbioportalImporter.py -c remove-study ??
 ```
-
