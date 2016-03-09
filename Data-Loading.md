@@ -2,9 +2,30 @@
 ## General Overview
 Getting your study data into cBioPortal involves three steps:
 
-1. [Preparing your study data](#preparing-study-data)
-2. [Validating your study data](#validating-the-study)
-3. [Loading your study data](#loading-data)
+1. [Setting up the validator](#setting-up-the-validator)
+2. [Preparing your study data](#preparing-study-data)
+3. [Validating your study data](#validating-the-study)
+4. [Loading your study data](#loading-data)
+
+## Setting up the validator
+### Installation
+
+If you have a git clone of cBioPortal, the relevant scripts can be found in the folder: `<your_cbioportal_dir>/core/src/main/scripts/importer`
+
+To update your scripts run
+```console
+$ git pull
+```
+
+### Dependencies
+The scripts run in `python 2`. If you want the scripts to be able to generate html reports (recommended way for reading the validation errors, if any), then you will also need to install `jinja2` and `markdownsafe`. You can use these commands: 
+```console
+$ sudo pip2 install jinja2
+```
+and (does not always seem necessary):
+```console
+$ sudo pip2 install markdownsafe
+```
 
 ## Preparing Study Data 
 A study to be loaded in cBioPortal can basically consist of a directory where all the data files are located. 
