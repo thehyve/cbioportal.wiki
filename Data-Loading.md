@@ -55,4 +55,4 @@ To load the data into cBioPortal, the [metaImport script](Using-the-metaImport-s
 To remove a study, the [cbioportalImporter script](Development,-debugging-and-maintenance-mode-using-cbioportalImporter) can be used. 
 
 ## Example study
-Examples for the different types of data are available our [data examples](data-examples) page for use as reference when creating data files.
+Examples for the different types of data are available on the [data examples](data-examples) page for use as reference when creating data files.
