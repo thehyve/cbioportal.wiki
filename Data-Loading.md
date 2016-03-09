@@ -20,7 +20,7 @@ dir
 #### Rules
 There are just a few rules to follow:
 - meta_study, meta_clinical and respective clinical data file are the only **mandatory** files.
-- cancer type files can be mandatory if the study is referring to a new cancer type that is not yet uploaded in the DB.
+- cancer type files can be mandatory if the study is referring to a cancer type that does not yet exist in the DB.
 - meta files can be named anything, as long as it starts or ends with name 'meta'. E.g. meta_test, meta.test, test.meta are all fine, metal_test, metastudy are wrong.
 - data files can be named anything and are referenced by a property `data_filename` set in the meta file. 
 
