@@ -41,7 +41,7 @@ optional arguments:
 ./metaImport.py -s ../../../test/scripts/test_data/study_es_0/
 ```
 
-_**TODO: Example doesn't work because it currently expects -jar. Created a bug report. **_
+_**TODO: Example doesn't work because it currently expects -jar. Created a bug report.**_
 
 #### Advanced Example
 This example imports the study to the localhost, creates an html report and shows status messages.
