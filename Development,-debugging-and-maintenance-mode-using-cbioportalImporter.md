@@ -72,34 +72,33 @@ The meta file has to contain the study information.
 
 Now you can import your data file(s): 
 ```
-./cbioportalImporter.py -c import-study-data -meta <path to study directory>/<name of meta file>
+./cbioportalImporter.py -c import-study-data -meta <path to study directory>/<name of meta file> -data <path to study directory>/<name of data file> 
 ```
 :warning: 
 Your first data file should always be the clinical data!
 
 Finally, after you've imported all data, import your case lists:
 ```
-./cbioportalImporter.py -c import-case-list ??
+./cbioportalImporter.py -c import-case-list -meta <path to study directory>/<path to case lists>
 ```
 
 #### Example:
 ```
 ./cbioportalImporter.py -c import-cancer-type -meta /data/brca_small/meta_cancer_type.txt
 ./cbioportalImporter.py -c import-study -meta /data/brca_small/meta_study.txt
-./cbioportalImporter.py -c import-study-data -meta /data/brca_small/meta_clinical.txt ?
-./cbioportalImporter.py -c import-study-data -meta /data/brca_small/meta_expression.txt ?
-./cbioportalImporter.py -c import-case-list ??
+./cbioportalImporter.py -c import-study-data -meta /data/brca_small/meta_clinical.txt -data /data/brca_small/data_clinical.txt
+./cbioportalImporter.py -c import-study-data -meta /data/brca_small/meta_expression.txt -data /data/brca_small/data_expression.txt
+./cbioportalImporter.py -c import-case-list -meta /data/brca_small/case_lists
 ```
-
-_**TODO: check these commands and change them if necessary**_
 
 ### Deleting a study
 To remove a study run: 
 ```
-./cbioportalImporter.py -c remove-study ??
+./cbioportalImporter.py -c remove-study -meta -meta <path to study directory>/<name of meta file>
 ```
+The meta file should be the meta file used to create the study.
 
 #### Example:
 ```
-./cbioportalImporter.py -c remove-study ??
+./cbioportalImporter.py -c remove-study -meta /data/brca_small/meta_cancer_type.txt
 ```
