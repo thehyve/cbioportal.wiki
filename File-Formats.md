@@ -117,9 +117,9 @@ The first four rows of a clinical data file contain tab-delimited metadata about
 
 Following the metadata rows comes a tab delimited list of clinical attributes (column headers). The sixth row is the first row that contains actual data. 
 
-**The patient file**
+#####The patient file#####
 
-The file containing the PATIENT_ATTRIBUTES has one required column:
+The file containing the patient attributes has one required column:
 - **PATIENT_ID (required)**: A patient ID.
 
 In order to show the survival plots in the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga) the following columns are necessary:
@@ -130,31 +130,10 @@ In order to show the survival plots in the [study view](http://www.cbioportal.or
 - **DFS_STATUS**: Disease free status since initial treatment
     - Possible values: DiseaseFree, Recurred/Progressed
 
-**The samples file**
-
-The file containing the SAMPLE_ATTRIBUTES has two required columns:
-- **PATIENT_ID (required)**: A patient ID.
-- **SAMPLE_ID (required)**: A sample ID.
-
-This mapping is the only mechanism we have for associating a sample with a patient. It also enables one to associate multiple samples to one patient -- for example, a single patient may have had multiple biopsies, each of which has been genomically profiled. 
-
-The following tab-delimited values are needed if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
-
-- **CANCER_TYPE**: Disease type
-- **CANCER_TYPE_DETAILED**: Cancer Type Detailed
-
-The following tab-delimited values affect the Timeline data visualization
-- **SAMPLE_ID**: Can be used by the timeline data as a reference if the SPECIMEN_REFERENCE_NUMBER is used
-- **OTHER_SAMPLE_ID**: Can be used by the timeline data as a reference if the SPECIMEN_REFERENCE_NUMBER is used
-- **CAISIS_OS_STATUS**: If set to DECEASED, a new event of type STATUS will be added to the timeline visualization
-- **CAISIS_OS_MONTHS (required when using CAISIS_OS_STATUS)**: The number of months after which the patient passed away
-- **SAMPLE_TYPE**: If set to Recurrence, the sample will be colored in orange
-
-**Other Clinical Attribute Headers**
-
+Optional attributes
 - **Other Clinical Attribute Headers**: Clinical attribute headers are freeform. You can add any parameter you have tracked and cBioPortal will interpret them. Be sure to provide the correct 'Datatype', as described above, for optimal search results and filtering.
 
-##### Example patient data file
+###### Example patient data file
 ```
 #Patient Identifier<TAB>Overall Survival Status<TAB>Overall Survival (Months)<TAB>Disease Free Status<TAB>Disease Free (Months)<TAB>...
 #Patient identifier<TAB>Overall survival status<TAB>Overall survival in months since diagnosis<TAB>Disease free status<TAB>Disease free in months since treatment<TAB>...
@@ -167,7 +146,29 @@ PATIENT_ID_2<TAB>LIVING<TAB>63.01<TAB>DiseaseFree<TAB>63.01<TAB>...
 ...
 ```
 
-##### Example sample data file
+#####The samples file#####
+The file containing the sample attributes has two required columns:
+- **PATIENT_ID (required)**: A patient ID.
+- **SAMPLE_ID (required)**: A sample ID.
+
+This mapping is the only mechanism we have for associating a sample with a patient. It also enables one to associate multiple samples to one patient -- for example, a single patient may have had multiple biopsies, each of which has been genomically profiled. 
+
+The following columns are needed if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
+
+- **CANCER_TYPE**: Disease type
+- **CANCER_TYPE_DETAILED**: Cancer Type Detailed
+
+The following columns affect the Timeline data visualization
+- **SAMPLE_ID**: Can be used by the timeline data as a reference if the SPECIMEN_REFERENCE_NUMBER is used
+- **OTHER_SAMPLE_ID**: Can be used by the timeline data as a reference if the SPECIMEN_REFERENCE_NUMBER is used
+- **CAISIS_OS_STATUS**: If set to DECEASED, a new event of type STATUS will be added to the timeline visualization
+- **CAISIS_OS_MONTHS (required when using CAISIS_OS_STATUS)**: The number of months after which the patient passed away
+- **SAMPLE_TYPE**: If set to Recurrence, the sample will be colored in orange
+
+Optional attributes
+- **Other Clinical Attribute Headers**: Clinical attribute headers are freeform. You can add any parameter you have tracked and cBioPortal will interpret them. Be sure to provide the correct 'Datatype', as described above, for optimal search results and filtering.
+
+###### Example sample data file
 ```
 #Patient Identifier<TAB>Sample Identifier<TAB>Subtype<TAB>...
 #Patient identifier<TAB>Sample Identifier<TAB>Subtype description<TAB>...
