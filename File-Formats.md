@@ -84,7 +84,7 @@ brca<TAB>Breast Invasive Carcinoma<TAB>breast,breast invasive<TAB>HotPink<TAB>Br
 
 ## Clinical Data
 
-As of December 2014, the software makes a distinction between patients and their samples.  That is, the software can support multiple samples/patient.  In general, data files should contain sample ids and patient lists should contain sample ids.  The clinical data file is used to capture both clinical attributes and the mapping between patient and sample ids.
+As of December 2014, the software makes a distinction between patients and their samples.  That is, the software can support multiple samples per patient.  In general, data files should contain sample ids and patient lists should contain sample ids.  The clinical data file is used to capture both clinical attributes and the mapping between patient and sample ids.
 
 As of March 2016, the clinical file is split into a patient file and a clinical file. The sample file is required, whereas the patient file is optional.
 
