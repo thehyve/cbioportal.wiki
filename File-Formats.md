@@ -151,7 +151,7 @@ In order to show the survival plots in the [study view](http://www.cbioportal.or
 - **DFS_STATUS**: Disease free status since initial treatment
     - Possible values: DiseaseFree, Recurred/Progressed
 
-The following columns affect the Timeline data visualization, and can be set when a patient is deceased:
+The following columns affect the [Timeline data](#timeline-data) visualization, and can be set when a patient is deceased:
 - **CAISIS_OS_STATUS**: set to `DECEASED`. A new event of type `STATUS` will be added to the timeline visualization.
 - **CAISIS_OS_MONTHS (required when CAISIS_OS_STATUS is not empty)**: The number of months after which the patient passed away.
 
