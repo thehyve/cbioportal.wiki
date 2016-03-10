@@ -130,8 +130,12 @@ In order to show the survival plots in the [study view](http://www.cbioportal.or
 - **DFS_STATUS**: Disease free status since initial treatment
     - Possible values: DiseaseFree, Recurred/Progressed
 
+The following columns affect the Timeline data visualization, and can be set when a patient is deceased:
+- **CAISIS_OS_STATUS**: set to `DECEASED`. A new event of type `STATUS` will be added to the timeline visualization.
+- **CAISIS_OS_MONTHS (required when CAISIS_OS_STATUS is not empty)**: The number of months after which the patient passed away.
+
 Optional attributes:
-- **Other Clinical Attribute Headers**: Clinical attribute headers are free-form. You can add any parameter you have tracked and cBioPortal will accept them. Be sure to provide the correct `'Datatype'`, as described above, for optimal search, sorting, filtering (in [clinical data tab](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga#clinical)) and display.
+- **Other Clinical Attribute Headers**: Clinical attribute headers are free-form. You can add any additional clinical attribute and cBioPortal will add them to the database. Be sure to provide the correct `'Datatype'`, as described above, for optimal search, sorting, filtering (in [clinical data tab](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga#clinical)) and display.
 
 ###### Example *patient* data file
 ```
@@ -150,23 +154,19 @@ The file containing the sample attributes has two **required** columns:
 - **PATIENT_ID (required)**: A patient ID.
 - **SAMPLE_ID (required)**: A sample ID.
 
-By adding `PATIENT_ID` here, cBioPortal will map the sample to this patient. This enables one to associate multiple samples to one patient. For example, a single patient may have had multiple biopsies, each of which has been genomically profiled. See [this example for a patient with multiple samples](http://www.cbioportal.org/case.do?cancer_study_id=lgg_ucsf_2014&case_id=P04).
-
-//PA
+By adding `PATIENT_ID` here, cBioPortal will map the given sample to this patient. This enables one to associate multiple samples to one patient. For example, a single patient may have had multiple biopsies, each of which has been genomically profiled. See [this example for a patient with multiple samples](http://www.cbioportal.org/case.do?cancer_study_id=lgg_ucsf_2014&case_id=P04).
 
 The following columns are required if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
-- **CANCER_TYPE**: Disease type
+- **CANCER_TYPE**: Cancer Type
 - **CANCER_TYPE_DETAILED**: Cancer Type Detailed, a sub-type of the specified CANCER_TYPE
 
-The following columns affect the Timeline data visualization
-- **SAMPLE_ID**: Can be used by the timeline data as a reference if the SPECIMEN_REFERENCE_NUMBER is used
-- **OTHER_SAMPLE_ID**: Can be used by the timeline data as a reference if the SPECIMEN_REFERENCE_NUMBER is used
-- **CAISIS_OS_STATUS**: If set to DECEASED, a new event of type STATUS will be added to the timeline visualization
-- **CAISIS_OS_MONTHS (required when using CAISIS_OS_STATUS)**: The number of months after which the patient passed away
-- **SAMPLE_TYPE**: If set to Recurrence, the sample will be colored in orange
+The following columns affect the [Timeline data](#timeline-data) visualization:
+- **OTHER_SAMPLE_ID**: sometimes the timeline data (see the [timeline data section](#timeline-data)) will not have the SAMPLE_ID but instead an alias to the sample (in the field `SPECIMEN_REFERENCE_NUMBER`). To ensure that the timeline data field `SPECIMEN_REFERENCE_NUMBER` is correctly linked to this sample, be sure to add this column `OTHER_SAMPLE_ID` as an attribute to your sample attributes file.  
+- **SAMPLE_TYPE**: If set to `Recurrence`, the sample icon in the timeline will be colored in orange. **TODO** apparently there are other cases for other colors.
 
 Optional attributes
-- **Other Clinical Attribute Headers**: Clinical attribute headers are freeform. You can add any parameter you have tracked and cBioPortal will interpret them. Be sure to provide the correct 'Datatype', as described above, for optimal search results and filtering.
+- **Other Clinical Attribute Headers**: Clinical attribute headers are free-form. You can add any additional clinical attribute you have tracked and cBioPortal will add them to the database. Be sure to provide the correct `'Datatype'`, as described above (for the header lines), for optimal search, sorting, filtering (in [clinical data tab](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga#clinical)) and display.
+
 
 ###### Example sample data file
 ```
