@@ -96,24 +96,45 @@ The two clinical metadata files (or just one metadata file if you choose to leav
 3. **datatype**: PATIENT_ATTRIBUTES or SAMPLE_ATTRIBUTES
 4. **data_filename**: &lt;your datafile&gt;
 
-##### Example
+##### Examples
 An example metadata file, e.g. named meta_clinical_sample.txt, would be:
 ```
 cancer_study_identifier: brca_tcga_pub
 genetic_alteration_type: CLINICAL
 datatype: SAMPLE_ATTRIBUTES
-data_filename: data_clinical_sample.txt
+data_filename: data_clinical_samples.txt
 ```
 
-#### Data file
-A clinical data file is a two dimensional matrix with multiple clinical attributes. When the attributes are defined in the patient file they are considered to be patient attributes; when they are defined in the sample file they are considered to be sample attributes. 
+An example metadata file, e.g. named meta_clinical_patient.txt, would be:
+```
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: CLINICAL
+datatype: PATIENT_ATTRIBUTES
+data_filename: data_clinical_patients.txt
+```
 
-The first four rows of a clinical data file contain tab-delimited metadata about the clinical attributes. These rows have to start with a '#' symbol:
+#### Data files
+For both patients and samples, the clinical data file is a two dimensional matrix with multiple clinical attributes. When the attributes are defined in the *patient* file they are considered to be patient attributes; when they are defined in the *sample* file they are considered to be sample attributes. 
 
-1. **Display Name**: The display name for each clinical attribute
-2. **Description**: Long(er) description of each clinical attribute
-3. **Datatype**: The datatype of each clinical attribute (must be one of:  STRING, NUMBER, BOOLEAN)
-4. **Priority**: A number which indicates the importance of each attribute.  In the future, higher priority attributes will appear in more prominent places than lower priority ones on relevant pages (such as the [Study View](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga)). A lower number indicates a higher priority.
+The first four rows of the clinical data file contain tab-delimited metadata about the clinical attributes. These rows **have to start with a '#' symbol**. Each these four rows contain different type of information regarding each of the attributes that are defined in the fifth row:
+
+- Row 1: **The attribute Display Names**: The display name for each clinical attribute
+- Row 2: **The attribute Descriptions**: Long(er) description of each clinical attribute
+- Row 3: **The attribute Datatype**: The datatype of each clinical attribute (must be one of:  STRING, NUMBER, BOOLEAN)
+- Row 4: **The attribute Priority**: A number which indicates the importance of each attribute.  In the future, higher priority attributes will appear in more prominent places than lower priority ones on relevant pages (such as the [Study View](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga)). A lower number indicates a higher priority.
+
+#### Example metadata rows
+Below is an example of the first 4 rows with the respective metadata for the attributes defined in the 5th row. 
+```
+#Patient Identifier<TAB>Overall Survival Status<TAB>Overall Survival (Months)<TAB>Disease Free Status<TAB>Disease Free (Months)<TAB>...
+#Patient identifier<TAB>Overall survival status<TAB>Overall survival in months since diagnosis<TAB>Disease free status<TAB>Disease free in months since treatment<TAB>...
+#STRING<TAB>STRING<TAB>NUMBER<TAB>STRING<TAB>NUMBER<TAB>...
+#1<TAB>1<TAB>1<TAB>1<TAB>1<TAB>
+PATIENT_ID<TAB>OS_STATUS<TAB>OS_MONTHS<TAB>DFS_STATUS<TAB>DFS_MONTHS<TAB>...
+....
+data - see examples below
+....
+```
 
 Following the metadata rows comes a tab delimited list of clinical attributes (column headers). The sixth row is the first row to contain actual data. 
 
