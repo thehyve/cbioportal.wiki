@@ -84,12 +84,12 @@ brca<TAB>Breast Invasive Carcinoma<TAB>breast,breast invasive<TAB>HotPink<TAB>Br
 
 ## Clinical Data
 
-As of December 2014, the software makes a distinction between patients and their samples.  That is, the software can support multiple samples per patient.  In general, data files should contain sample ids and patient lists should contain sample ids.  The clinical data file is used to capture both clinical attributes and the mapping between patient and sample ids.
+The clinical data is used to capture both clinical attributes and the mapping between patient and sample ids. The software supports multiple samples per patient.  
 
-As of March 2016, the clinical file is split into a patient file and a clinical file. The sample file is required, whereas the patient file is optional.
+As of March 2016, the clinical file is split into a patient file and a clinical file. The *sample* file is required, whereas the *patient* file is optional.
 
-#### Meta file
-A clinical metadata file has to contain the following fields:
+#### Meta files
+The two clinical metadata files (or just one metadata file if you choose to leave the *patient* file out) have to contain the following fields:
 
 1. **cancer_study_identifier**: same value specified in meta_study.txt
 2. **genetic_alteration_type**: CLINICAL
@@ -97,11 +97,11 @@ A clinical metadata file has to contain the following fields:
 4. **data_filename**: &lt;your datafile&gt;
 
 ##### Example
-An example metadata file, e.g. meta_clinical_sample.txt, would be:
+An example metadata file, e.g. named meta_clinical_sample.txt, would be:
 ```
 cancer_study_identifier: brca_tcga_pub
 genetic_alteration_type: CLINICAL
-datatype: PATIENT_ATTRIBUTES
+datatype: SAMPLE_ATTRIBUTES
 data_filename: data_clinical_sample.txt
 ```
 
@@ -113,14 +113,14 @@ The first four rows of a clinical data file contain tab-delimited metadata about
 1. **Display Name**: The display name for each clinical attribute
 2. **Description**: Long(er) description of each clinical attribute
 3. **Datatype**: The datatype of each clinical attribute (must be one of:  STRING, NUMBER, BOOLEAN)
-4. **Priority**: A number which indicates the importance of each attribute.  In the future, higher priority attributes will appear in more prominent places than lower priority ones on relevant pages.  A lower number indicates a higher priority
+4. **Priority**: A number which indicates the importance of each attribute.  In the future, higher priority attributes will appear in more prominent places than lower priority ones on relevant pages (such as the [Study View](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga)). A lower number indicates a higher priority.
 
 Following the metadata rows comes a tab delimited list of clinical attributes (column headers). The sixth row is the first row to contain actual data. 
 
 #####The patient file#####
 
-The file containing the patient attributes has one required column:
-- **PATIENT_ID (required)**: A patient ID.
+The file containing the patient attributes has one **required** column:
+- **PATIENT_ID (required)**: a unique patient ID.
 
 In order to show the survival plots in the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga) the following columns are also necessary:
 - **OS_MONTHS**:  Overall survival in months since initial diagnosis
@@ -130,15 +130,14 @@ In order to show the survival plots in the [study view](http://www.cbioportal.or
 - **DFS_STATUS**: Disease free status since initial treatment
     - Possible values: DiseaseFree, Recurred/Progressed
 
-Optional attributes
-- **Other Clinical Attribute Headers**: Clinical attribute headers are freeform. You can add any parameter you have tracked and cBioPortal will interpret them. Be sure to provide the correct 'Datatype', as described above, for optimal search results and filtering.
+Optional attributes:
+- **Other Clinical Attribute Headers**: Clinical attribute headers are free-form. You can add any parameter you have tracked and cBioPortal will accept them. Be sure to provide the correct `'Datatype'`, as described above, for optimal search, sorting, filtering (in [clinical data tab](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga#clinical)) and display.
 
-###### Example patient data file
+###### Example *patient* data file
 ```
 #Patient Identifier<TAB>Overall Survival Status<TAB>Overall Survival (Months)<TAB>Disease Free Status<TAB>Disease Free (Months)<TAB>...
 #Patient identifier<TAB>Overall survival status<TAB>Overall survival in months since diagnosis<TAB>Disease free status<TAB>Disease free in months since treatment<TAB>...
 #STRING<TAB>STRING<TAB>NUMBER<TAB>STRING<TAB>NUMBER<TAB>...
-#PATIENT<TAB>PATIENT<TAB>PATIENT<TAB>PATIENT<TAB><PATIENT>...
 #1<TAB>1<TAB>1<TAB>1<TAB>1<TAB>
 PATIENT_ID<TAB>OS_STATUS<TAB>OS_MONTHS<TAB>DFS_STATUS<TAB>DFS_MONTHS<TAB>...
 PATIENT_ID_1<TAB>DECEASED<TAB>17.97<TAB>Recurred/Progressed<TAB>30.98<TAB>...
@@ -147,11 +146,13 @@ PATIENT_ID_2<TAB>LIVING<TAB>63.01<TAB>DiseaseFree<TAB>63.01<TAB>...
 ```
 
 #####The samples file#####
-The file containing the sample attributes has two required columns:
+The file containing the sample attributes has two **required** columns:
 - **PATIENT_ID (required)**: A patient ID.
 - **SAMPLE_ID (required)**: A sample ID.
 
-This mapping is the only mechanism we have for associating a sample with a patient. It also enables one to associate multiple samples to one patient. For example, a single patient may have had multiple biopsies, each of which has been genomically profiled. 
+By adding `PATIENT_ID` here, cBioPortal will map the sample to this patient. This enables one to associate multiple samples to one patient. For example, a single patient may have had multiple biopsies, each of which has been genomically profiled. See [this example for a patient with multiple samples](http://www.cbioportal.org/case.do?cancer_study_id=lgg_ucsf_2014&case_id=P04).
+
+//PA
 
 The following columns are required if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
 - **CANCER_TYPE**: Disease type
