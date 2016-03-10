@@ -106,7 +106,7 @@ data_filename: data_clinical_sample.txt
 ```
 
 #### Data file
-A clinical data file is a two dimensional matrix with multiple clinical attributes. When the attributes are defined in the patient file they are considered to be patient attributes and when they are defined in the sample file they are considered to be sample attributes. 
+A clinical data file is a two dimensional matrix with multiple clinical attributes. When the attributes are defined in the patient file they are considered to be patient attributes; when they are defined in the sample file they are considered to be sample attributes. 
 
 The first four rows of a clinical data file contain tab-delimited metadata about the clinical attributes. These rows have to start with a '#' symbol:
 
@@ -115,14 +115,14 @@ The first four rows of a clinical data file contain tab-delimited metadata about
 3. **Datatype**: The datatype of each clinical attribute (must be one of:  STRING, NUMBER, BOOLEAN)
 4. **Priority**: A number which indicates the importance of each attribute.  In the future, higher priority attributes will appear in more prominent places than lower priority ones on relevant pages.  A lower number indicates a higher priority
 
-Following the metadata rows comes a tab delimited list of clinical attributes (column headers). The sixth row is the first row that contains actual data. 
+Following the metadata rows comes a tab delimited list of clinical attributes (column headers). The sixth row is the first row to contain actual data. 
 
 #####The patient file#####
 
 The file containing the patient attributes has one required column:
 - **PATIENT_ID (required)**: A patient ID.
 
-In order to show the survival plots in the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga) the following columns are necessary:
+In order to show the survival plots in the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga) the following columns are also necessary:
 - **OS_MONTHS**:  Overall survival in months since initial diagnosis
 - **OS_STATUS**:  Overall patient survival status
     - Possible values: DECEASED, LIVING
@@ -151,12 +151,11 @@ The file containing the sample attributes has two required columns:
 - **PATIENT_ID (required)**: A patient ID.
 - **SAMPLE_ID (required)**: A sample ID.
 
-This mapping is the only mechanism we have for associating a sample with a patient. It also enables one to associate multiple samples to one patient -- for example, a single patient may have had multiple biopsies, each of which has been genomically profiled. 
+This mapping is the only mechanism we have for associating a sample with a patient. It also enables one to associate multiple samples to one patient. For example, a single patient may have had multiple biopsies, each of which has been genomically profiled. 
 
-The following columns are needed if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
-
+The following columns are required if you want the [pan-cancer summary statistics tab in a pan-cancer study](http://www.cbioportal.org/index.do?cancer_study_list=cellline_ccle_broad&cancer_study_id=cellline_ccle_broad&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=cellline_ccle_broad_mutations&genetic_profile_ids_PROFILE_COPY_NUMBER_ALTERATION=cellline_ccle_broad_CNA&Z_SCORE_THRESHOLD=2.0&data_priority=0&case_set_id=cellline_ccle_broad_cnaseq&case_ids=&patient_case_select=sample&gene_set_choice=prostate-cancer%3A-ar-signaling-%2810-genes%29&gene_list=SOX9+RAN+TNK2+EP300+PXN+NCOA2+AR+NRIP1+NCOR1+NCOR2&clinical_param_selection=null&tab_index=tab_visualize&Action=Submit#pancancer_study_summary):
 - **CANCER_TYPE**: Disease type
-- **CANCER_TYPE_DETAILED**: Cancer Type Detailed
+- **CANCER_TYPE_DETAILED**: Cancer Type Detailed, a sub-type of the specified CANCER_TYPE
 
 The following columns affect the Timeline data visualization
 - **SAMPLE_ID**: Can be used by the timeline data as a reference if the SPECIMEN_REFERENCE_NUMBER is used
