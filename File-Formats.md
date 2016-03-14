@@ -183,9 +183,27 @@ The following columns are required if you want the [pan-cancer summary statistic
 - **CANCER_TYPE**: Cancer Type
 - **CANCER_TYPE_DETAILED**: Cancer Type Detailed, a sub-type of the specified CANCER_TYPE
 
+The following columns affect the header of the patient view by adding text to the samples:
+- KNOWN_MOLECULAR_CLASSIFIER
+- GLEASON_SCORE
+- GLEASON_SCORE_1 and GLEASON_SCORE_2: if both are defined, overwrites GLEASON_SCORE
+- HISTOLOGY
+- TUMOR_STAGE_2009
+- TUMOR_GRADE
+- ETS/RAF/SPINK1_STATUS
+- TMPRSS2-ERG_FUSION_STATUS
+- ERG-FUSION_ACGH
+- SERUM_PSA
+- DRIVER_MUTATIONS
+
+_**TODO: test? find an example? what are the allowed values?**_
+
 The following columns affect the [Timeline data](#timeline-data) visualization:
 - **OTHER_SAMPLE_ID**: sometimes the timeline data (see the [timeline data section](#timeline-data)) will not have the SAMPLE_ID but instead an alias to the sample (in the field `SPECIMEN_REFERENCE_NUMBER`). To ensure that the timeline data field `SPECIMEN_REFERENCE_NUMBER` is correctly linked to this sample, be sure to add this column `OTHER_SAMPLE_ID` as an attribute to your sample attributes file.  
-- **SAMPLE_TYPE**: If set to `Recurrence`, the sample icon in the timeline will be colored in orange. **TODO** apparently there are other cases for other colors.
+- **SAMPLE_TYPE**: gives sample icon in the timeline a color. 
+    - If set to `recurrence`, `progressed`, `progression` or `recurred`: orange
+    - If set to `metastatic` or `metastatis`: red
+    - Otherwise: black
 
 Optional attributes
 - **Other Clinical Attribute Headers**: Clinical attribute headers are free-form. You can add any additional clinical attribute you have tracked and cBioPortal will add them to the database. Be sure to provide the correct `'Datatype'`, as described above (for the header lines), for optimal search, sorting, filtering (in [clinical data tab](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga#clinical)) and display.
