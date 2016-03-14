@@ -18,7 +18,7 @@
 
 # Introduction
 
-This page describes the file formats that cancer study data should assume in order to be successfully imported into the database.  Unless otherwise noted, all data files are in tabular-TSV (tab separated value) format and have an associated metadata file which is in a multiline record format.  The metadata and data files should follow a [few rules documented in the Data Loading page](Data-Loading#rules).
+This page describes the file formats that cancer study data should assume in order to be successfully imported into the database.  Unless otherwise noted, all data files are in tabular-TSV (tab separated value) format and have an associated metadata file which is in a multiline record format.  The metadata and data files should follow a [few rules documented in the Data Loading page](Data-Loading#preparing-study-data).
 
 # Formats
 
