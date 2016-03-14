@@ -143,13 +143,15 @@ Following the metadata rows comes a tab delimited list of clinical attributes (c
 The file containing the patient attributes has one **required** column:
 - **PATIENT_ID (required)**: a unique patient ID.
 
-In order to show the survival plots in the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga) the following columns are also necessary:
+The following columns are used by the study view as well as the patient view. In the the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga) they are used to create the survival plots. In the patient view they are used to add information to the [header] (http://www.cbioportal.org/case.do?cancer_study_id=lgg_ucsf_2014&case_id=P05). 
 - **OS_MONTHS**:  Overall survival in months since initial diagnosis
 - **OS_STATUS**:  Overall patient survival status
     - Possible values: DECEASED, LIVING
+    - In the patient view, LIVING creates a green label, DECEASED a red label.
 - **DFS_MONTHS**: Disease free (months) since initial treatment
 - **DFS_STATUS**: Disease free status since initial treatment
     - Possible values: DiseaseFree, Recurred/Progressed
+    - In the patient view, DiseaseFree creates a green label, Recurred/Progressed a red label.
 
 The following columns affect the [Timeline data](#timeline-data) visualization, and can be set when a patient is deceased:
 - **CAISIS_OS_STATUS**: set to `DECEASED`. A new event of type `STATUS` will be added to the timeline visualization.
