@@ -1,4 +1,9 @@
 # Data Loading
+## Introduction
+This page is the starting point for data loading. Check out the [General Overview](#general-overview) below, which will guide you through the required steps.
+
+To get a quick overview of the changes you will need to make to your existing data files, please check the [Data Loading What You Need To Change](data-loading-what-you-need-to-change) page.
+
 ## General Overview
 Getting your study data into cBioPortal requires four steps:
 
@@ -6,8 +11,6 @@ Getting your study data into cBioPortal requires four steps:
 2. [Preparing your study data](#preparing-study-data)
 3. [Validating your study data](#validating-the-study)
 4. [Loading your study data](#loading-data)
-
-To get a quick overview of the changes you will need to make to your existing data files, please check the [Data Loading What You Need To Change](data-loading-what-you-need-to-change) page.
 
 ## Setting up the validator
 ### Installation
