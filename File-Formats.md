@@ -196,7 +196,7 @@ The following columns affect the header of the patient view by adding text to th
 - SERUM_PSA
 - DRIVER_MUTATIONS
 
-_**TODO: test? find an example? what are the allowed values?**_
+_**TODO: what are the allowed values?**_
 
 The following columns affect the [Timeline data](#timeline-data) visualization:
 - **OTHER_SAMPLE_ID**: sometimes the timeline data (see the [timeline data section](#timeline-data)) will not have the SAMPLE_ID but instead an alias to the sample (in the field `SPECIMEN_REFERENCE_NUMBER`). To ensure that the timeline data field `SPECIMEN_REFERENCE_NUMBER` is correctly linked to this sample, be sure to add this column `OTHER_SAMPLE_ID` as an attribute to your sample attributes file.  
@@ -658,7 +658,7 @@ EGFR|EGFR-R-C<TAB>1.70444582025<TAB>1.0982864685...
 
 
 ## Fusion Data  
-(TODO - find example/add validation)
+_**TODO - find example/add validation**_
 
 #### Meta file
 The fusion metadata file should contain the following fields:
@@ -879,9 +879,9 @@ This will lead to a timeline track for Lab_test with an additional subtrack spec
 
 
 ## Gistic Data
-Running GISTIC 2.0 on e.g. GenePattern not only provides the [Discrete Copy Number Data](#discrete-copy-number-data), but also provides an amp_genes and a del_genes file. These cannot be directly imported into cBioPortal, but first have to be converted using the following process:
+Running GISTIC 2.0 on e.g. GenePattern not only provides the [Discrete Copy Number Data](#discrete-copy-number-data), but also provides an amp_genes and a del_genes file. These cannot be directly imported into cBioPortal, but first have to be converted using the [cbioportal_pipelines](https://github.com/cBioPortal/cbioportal-pipelines).
 
-_** TODO: describe what to do. Perhaps in a different page? Is this a workable solution? Or should there be an easier way (created) to do this? **_
+_**TODO: describe what to do. Perhaps in a different page? Is this a workable solution? Or should there be an easier way (created) to do this?**_
 
 After uploading a gistic_amp and/or gistic_del file, a new button becomes available in the Enter Gene Set section, called "Select Genes from Recurrent CNAs (Gistic)". 
 
@@ -893,8 +893,6 @@ The Gistic metadata file should contain the following fields:
 3. **datatype**: Q-VALUE
 4. **reference_genome_id**: reference genome version. Supported values: "hg19"
 5. **data_filename**: &lt;your datafile&gt;
-
-_TODO: discuss what should be provided. Probably remove the profile_name and description_
 
 An example metadata file would be:
 ```
@@ -945,7 +943,7 @@ The MutSig metadata file should contain the following fields:
 3. **datatype**: Q-VALUE
 4. **data_filename**: &lt;your datafile&gt;
 
-_TODO: discuss what should be provided. Removed the profile name and profile description_
+_**TODO: may have to be updated when this can be uploaded**_
 
 An example metadata file would be:
 ```
