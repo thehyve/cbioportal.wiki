@@ -4,7 +4,7 @@
     * [Cancer Type](#cancer-type)
     * [Clinical Data](#clinical-data)
     * [Discrete Copy Number Data](#discrete-copy-number-data)
-    * [Log2 Copy Number Data](#log2-copy-number-data)
+    * [Continuous Copy Number Data](#continuous-copy-number-data)
     * [Segmented Data](#segmented-data)
     * [Expression Data](#expression-data)
     * [Mutation Data](#mutation-data)
