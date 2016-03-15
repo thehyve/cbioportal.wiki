@@ -1,0 +1,23 @@
+This page contains an overview to help you transition to the new file formats. As this should be a one-time operation for all users, this page is only temporary. 
+
+1. Update your genes table, see issues [#799](https://github.com/cBioPortal/cbioportal/issues/799) and [#805](https://github.com/cBioPortal/cbioportal/issues/805) on how to do this
+    - Reason: cBioPortal in the past accidentally imported the wrong column as HUGO symbol. This will cause many errors during the validation process. 
+2. Check the following table for your data types:
+
+DataType | What you have to do
+--- | ---
+Cancer Study | (optionally) Add `add_global_case_list`
+Cancer Type | [Create](file-formats#cancer-type) the meta file
+Discrete Copy Number Data | Update meta file: <ul><li>change `stable_id` to `gistic`, `cna`, `cna_rae` or `cna_consensus`</li><li>add `data_filename`</li></ul>
+Copy Number Data | Update meta file: <ul><li>if `datatype` is `LOG-VALUE` change it to `LOG2-VALUE`</li><li>if `datatype` is `CONTINUOUS`, change `stable_id` to `linear_CNA`</li> <li>add `data_filename`</li></ul>
+Segmented Data | Update meta file:  <ul><li>change `genetic_alteration_type` to `COPY_NUMBER_ALTERATION`</li><li>change `datatype` to `SEG`</li><li>remove: `stable_id`, `show_profile_in_analysis_tab`, `profile_name`, `profile_description`</li><li>add: `description`, `data_filename`</li></ul>
+Expression Data | Update meta file:<ul><li>check your `stable_id` against the [table](file-formats#supported-stable_id-values-for-mrna_expression)</li><li>add `data_filename`</li></ul>
+Mutation Data | Update meta file: <ul><li>change your `stable id` to `mutations`</li><li>add `data_filename`</li></ul>
+Fusion Data (TODO) | Update meta file:<ul><li>add `data_filename`</li></ul>
+Methylation Data | Update meta file:<ul><li>change `stable_id` to `methylation_hm27` or `methylation_hm450`</li><li>add `data_filename`</li></ul>
+RPPA Data | Update meta file:<ul><li>change `genetic_alteration_type` to `PROTEIN_LEVEL`</li> <li>change `datatype` to `LOG2_VALUE` or `Z-SCORE`</li> <li>change `stable_id` to `rppa` or `rppa_Zscores`</li> <li>add `data_filename`</li></ul>
+Clinical Data | <ul><li>Create two separate meta files, one for samples and one for patients</li><li>Create two separate data files, one for samples and one for patients</li><ul><li>remove the row describing whether an attribute is a SAMPLE or a PATIENT attribute</li></ul></ul>For full instructions, check the [file formats](file-formats#clinical-data)
+Case Lists | -
+Timeline Data | Update meta file(s):<ul><li>remove: `stable_id`, `show_profile_in_analysis_tab`, `profile_name`, `profile_description`</li><li>add: `data_filename`</li></ul>
+Gistic Data | [Create](file-formats#gistic-data) the meta file
+MutSig Data | [Create](file-formats#mutsig-data) the meta file
