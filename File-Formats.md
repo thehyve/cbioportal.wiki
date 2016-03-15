@@ -222,7 +222,6 @@ PATIENT_ID_2<TAB>SAMPLE_ID_2<TAB>Her2 enriched<TAB>...
 ```
 
 ## Discrete Copy Number Data
-
 The discrete copy number data file contain values that would be derived from copy-number analysis algorithms like [GISTIC](http://www.ncbi.nlm.nih.gov/sites/entrez?term=18077431) or [RAE](http://www.ncbi.nlm.nih.gov/sites/entrez?term=18784837). GISTIC can be [installed](http://www.broadinstitute.org/cgi-bin/cancer/publications/pub_paper.cgi?mode=view&paper_id=216&p=t) or run online using the GISTIC 2.0 module on [GenePattern](http://genepattern.broadinstitute.org/gp/pages/login.jsf). For some help on using GISTIC, check the [Data Loading Tips and Best Practices](Data-Loading-Tips-and-Best-Practices) page.
 
 ##### Meta file 
@@ -231,7 +230,7 @@ The meta file is comprised of the following fields:
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: COPY_NUMBER_ALTERATION
 3. **datatype**: DISCRETE
-4. **stable_id**: gistic
+4. **stable_id**: gistic, cna, cna_rae or cna_consensus
 5. **show_profile_in_analysis_tab**: true
 6. **profile_name**: A name for the discrete copy number data, e.g., "Putative copy-number alterations from GISTIC"
 7. **profile_description**: A description of the copy number data, e.g., "Putative copy-number from GISTIC 2.0. Values: -2 = homozygous deletion; -1 = hemizygous deletion; 0 = neutral / no change; 1 = gain; 2 = high level amplification."
@@ -278,20 +277,26 @@ AGRN<TAB>375790<TAB>2<TAB>0<TAB>...
 ...
 ```
 
-## Log2 Copy Number Data
+## Continuous Copy Number Data
 
 #### Meta file
-The log2 copy number metadata file should contain the following fields:
+The continuous copy number metadata file should contain the following fields:
 
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
 2. **genetic_alteration_type**: COPY_NUMBER_ALTERATION.
-3. **datatype**: LOG2-VALUE.
-4. **stable_id**: log2CNA 
+3. **datatype**: CONTINUOUS
+4. **stable_id**: linear_CNA 
 5. **show_profile_in_analysis_tab**: false.
-6. **profile_name**: A name for the log2 copy number data, e.g., "Log2 copy-number values".
-7. **profile_description**: A description of the copy number data, e.g., "Log2 copy-number values for each gene (from Affymetrix SNP6).".
+6. **profile_name**: A name for the copy number data, e.g., "copy-number values".
+7. **profile_description**: A description of the copy number data, e.g., "copy-number values for each gene (from Affymetrix SNP6).".
 8. **data_filename**: &lt;your datafile&gt;
 
+cBioPortal also supports log2 copy number data. If your data is in log2, change the following fields:
+
+3. **datatype**: LOG2-VALUE
+4. **stable_id**: log2CNA 
+
+_**TODO: ask Ben whether CONTINUOUS is preferred**_
 
 ##### Example
 An example metadata file, e.g. meta_CNA_log2.txt, would be:
@@ -864,13 +869,13 @@ CACO2<TAB>100<TAB>LAB_TEST<TAB>PSA<TAB>10
 CACO2<TAB>250<TAB>LAB_TEST<TAB>PSA<TAB>100
 ...
 ```
-This will lead to a timeline track for Lab_test with an additional subtrack specifically for PSA. PSA's events will be sized based on the result.
+This will lead to a timeline track for Lab_test with an additional subtrack specifically for PSA. PSA's events will be sized based on the result.
 
 
 ## Gistic Data
 Running GISTIC 2.0 on e.g. GenePattern not only provides the [Discrete Copy Number Data](#discrete-copy-number-data), but also provides an amp_genes and a del_genes file. These cannot be directly imported into cBioPortal, but first have to be converted using the following process:
 
-_Describe what to do. Perhaps in a different page? Is this a workable solution? Or should there be an easier way (created) to do this?_
+_** TODO: describe what to do. Perhaps in a different page? Is this a workable solution? Or should there be an easier way (created) to do this? **_
 
 After uploading a gistic_amp and/or gistic_del file, a new button becomes available in the Enter Gene Set section, called "Select Genes from Recurrent CNAs (Gistic)". 
 
@@ -922,7 +927,7 @@ MutSig stands for "Mutation Significance".  MutSig analyzes lists of mutations d
 
 **Note:** The tcga files that are uploaded to cBioPortal are generated using MutSig2.0. This version is not available outside broadinstitute. 
 
-_I generated a mutsig file using genepattern, but the header is quite different. TODO: test the 1.4 version_
+_**I generated a mutsig file using genepattern, but the header is quite different. TODO: test the 1.4 version. Requires > 10GB of memory**_
 
 After uploading a MutSig file, a new button becomes available in the Enter Gene Set section, called "Select From Recurrently Mutated Genes (MutSig)". 
 
