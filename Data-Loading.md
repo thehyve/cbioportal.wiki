@@ -1,8 +1,8 @@
 # Data Loading
 ## Introduction
-This page is the starting point for data loading. Check out the [General Overview](#general-overview) below, which will guide you through the required steps.
+This page is the starting point for data loading. The [General Overview](#general-overview) section below contains all the required steps to get you started. 
 
-To get a quick overview of the changes you will need to make to your existing data files, please check the [Data Loading What You Need To Change](data-loading-what-you-need-to-change) page.
+If you're interested in getting a quick overview of the changes you will need to make to your existing data files, please check the [Data Loading What You Need To Change](data-loading-what-you-need-to-change) page.
 
 ## General Overview
 Getting your study data into cBioPortal requires four steps:
