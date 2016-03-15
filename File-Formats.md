@@ -657,8 +657,35 @@ EGFR|EGFR-R-C<TAB>1.70444582025<TAB>1.0982864685...
 ```
 
 
-## Fusion Data  (TODO - find example/add validation)
+## Fusion Data  
+(TODO - find example/add validation)
 
+#### Meta file
+The fusion metadata file should contain the following fields:
+
+1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
+2. **genetic_alteration_type**: FUSION
+3. **datatype**: FUSION
+4. **stable_id**: fusion
+5. **show_profile_in_analysis_tab**: true.
+6. **profile_name**: A name for the fusion data, e.g., "Fusions.".
+7. **profile_description**: A description of the fusion data.
+8. **data_filename**: &lt;your datafile&gt;
+
+#### Example
+An example metadata file would be:
+```
+cancer_study_identifier: brca_tcga_pub
+genetic_alteration_type: FUSION
+datatype: FUSION
+stable_id: fusion
+profile_description: Fusions.
+show_profile_in_analysis_tab: true
+profile_name: Fusions
+data_filename: data_fusions.txt
+```
+
+#### Data file
 A fusion data file is a two dimensional matrix with one gene per row.  For each gene (row) in the data file, the following tab-delimited values are required in the order specified:
 
 1. **Hugo_Symbol**: A [HUGO](http://www.genenames.org/) gene symbol.
@@ -679,27 +706,6 @@ ALK<TAB>238<TAB>center.edu<TAB>SAMPLE_ID_2<TAB>Fusion<TAB>unknown<TAB>yes<TAB>un
 RET<TAB>5979<TAB>center.edu<TAB>SAMPLE_ID_3<TAB>Fusion<TAB>unknown<TAB>yes<TAB>unknown<TAB>in-frame
 ...
 ...
-```
-
-The fusion metadata file should contain the following fields:
-
-1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
-2. **genetic_alteration_type**: FUSION
-3. **datatype**: FUSION
-4. **stable_id**: fusion
-5. **show_profile_in_analysis_tab**: true.
-6. **profile_name**: A name for the fusion data, e.g., "Fusions.".
-7. **profile_description**: A description of the fusion data.
-
-An example metadata file would be:
-```
-cancer_study_identifier: brca_tcga_pub
-genetic_alteration_type: FUSION
-datatype: FUSION
-stable_id: fusion
-profile_description: Fusions.
-show_profile_in_analysis_tab: true
-profile_name: Fusions
 ```
 
 ## Case Lists
