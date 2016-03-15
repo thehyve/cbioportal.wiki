@@ -7,6 +7,8 @@ Getting your study data into cBioPortal requires four steps:
 3. [Validating your study data](#validating-the-study)
 4. [Loading your study data](#loading-data)
 
+To get a quick overview of the changes you will need to make to your existing data files, please check the [Data Loading What You Need To Change](data-loading-what-you-need-to-change) page.
+
 ## Setting up the validator
 ### Installation
 
