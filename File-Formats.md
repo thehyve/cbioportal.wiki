@@ -74,7 +74,7 @@ The file is comprised of the following columns in the order specified:
 2. **name**: The name of the cancer type, e.g., "Breast Invasive Carcinoma".
 3. **clinical_trial_keywords**: A comma separated list of keywords used to help associated clinical trial data with this cancer study, e.g., "breast,breast invasive".
 4. **dedicated_color**: The color associated with this cancer study, e.g., "HotPink". We follow the [awareness ribbons](http://en.wikipedia.org/wiki/List_of_awareness_ribbons) color schema.  This color is associated with the cancer study on various web pages within the cBioPortal.
-5. **parent_type_of_cancer**:  The `type_of_cancer` field of the cancer type of which this is a subtype, e.g., "Breast".
+5. **parent_type_of_cancer**:  The `type_of_cancer` field of the cancer type of which this is a subtype, e.g., "Breast".
 
 ##### Example
 An example record would be:
@@ -184,25 +184,23 @@ The following columns are required if you want the [pan-cancer summary statistic
 - **CANCER_TYPE_DETAILED**: Cancer Type Detailed, a sub-type of the specified CANCER_TYPE
 
 The following columns affect the header of the patient view by adding text to the samples:
-- KNOWN_MOLECULAR_CLASSIFIER
-- GLEASON_SCORE
-- GLEASON_SCORE_1 and GLEASON_SCORE_2: if both are defined, overwrites GLEASON_SCORE
-- HISTOLOGY
-- TUMOR_STAGE_2009
-- TUMOR_GRADE
-- ETS/RAF/SPINK1_STATUS
-- TMPRSS2-ERG_FUSION_STATUS
-- ERG-FUSION_ACGH
-- SERUM_PSA
-- DRIVER_MUTATIONS
-
-_**TODO: what are the allowed values?**_
+- **KNOWN_MOLECULAR_CLASSIFIER**
+- **GLEASON_SCORE**
+- **GLEASON_SCORE_1** and **GLEASON_SCORE_2**: if both are defined, overwrites GLEASON_SCORE
+- **HISTOLOGY**
+- **TUMOR_STAGE_2009**
+- **TUMOR_GRADE**
+- **ETS/RAF/SPINK1_STATUS**
+- **TMPRSS2-ERG_FUSION_STATUS**
+- **ERG-FUSION_ACGH*
+- **SERUM_PSA**
+- **DRIVER_MUTATIONS**
 
 The following columns affect the [Timeline data](#timeline-data) visualization:
 - **OTHER_SAMPLE_ID**: sometimes the timeline data (see the [timeline data section](#timeline-data)) will not have the SAMPLE_ID but instead an alias to the sample (in the field `SPECIMEN_REFERENCE_NUMBER`). To ensure that the timeline data field `SPECIMEN_REFERENCE_NUMBER` is correctly linked to this sample, be sure to add this column `OTHER_SAMPLE_ID` as an attribute to your sample attributes file.  
 - **SAMPLE_TYPE**: gives sample icon in the timeline a color. 
     - If set to `recurrence`, `progressed`, `progression` or `recurred`: orange
-    - If set to `metastatic` or `metastatis`: red
+    - If set to `metastatic` or `metastasis`: red
     - Otherwise: black
 
 Optional attributes
