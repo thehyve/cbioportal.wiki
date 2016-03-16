@@ -8,13 +8,13 @@
     * [Segmented Data](#segmented-data)
     * [Expression Data](#expression-data)
     * [Mutation Data](#mutation-data)
-    * [Fusion Data (TODO)](#fusion-data)
+    * [Fusion Data](#fusion-data)
     * [Methylation Data](#methylation-data)
     * [RPPA Data](#rppa-data)
     * [Case Lists](#case-lists)
-    * [Timeline Data (TODO)](#timeline-data)
-    * [Gistic Data (TODO)](#gistic-data)
-    * [Mutsig Data (TODO)](#mutsig-data)
+    * [Timeline Data](#timeline-data)
+    * [Gistic Data](#gistic-data)
+    * [Mutsig Data](#mutsig-data)
 
 # Introduction
 
@@ -656,7 +656,7 @@ EGFR|EGFR-R-C<TAB>1.70444582025<TAB>1.0982864685...
 
 
 ## Fusion Data  
-_**TODO - find example/add validation**_
+This type data is not yet being validated. It can, however, be uploaded.
 
 #### Meta file
 The fusion metadata file should contain the following fields:
@@ -754,8 +754,9 @@ The timeline data is a representation of the various events that occur during th
 
 :warning: some clinical attributes affect the timeline visualization. Please check the [Clinical Data](#clinical-data) section for more information.  
 
-#### Meta file
+This type data is not yet being validated. It can, however, be uploaded.
 
+#### Meta file
 Each event type requires its own meta file. A timeline meta file should contain the following fields:
 
 1. **cancer_study_identifier**: same value as specified in [study meta file](#cancer-study)
@@ -932,6 +933,8 @@ MutSig stands for "Mutation Significance".  MutSig analyzes lists of mutations d
 _**I generated a mutsig file using genepattern, but the header is quite different. TODO: test the 1.4 version. Requires > 10GB of memory**_
 
 After uploading a MutSig file, a new button becomes available in the Enter Gene Set section, called "Select From Recurrently Mutated Genes (MutSig)". 
+
+This type data is not yet being validated. It can, however, be uploaded.
 
 #### Meta file
 The MutSig metadata file should contain the following fields:
