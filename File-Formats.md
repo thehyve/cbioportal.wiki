@@ -736,7 +736,7 @@ case_list_ids: SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>SAMPLE_ID_3<TAB>...
 ```
 
 :warning:
-In order for sample counts to propagate to the data sets widget on the home page and the table on the [Data Sets](http://www.cbioportal.org/public-portal/data_sets.jsp) page, the following case list suffixes need to be used in the stable_id property.**(TODO - needs review to check if suffixes are still valid)**  This is also needed for correct statistics in the Study view page when calculating the frequency of CNA and of mutations per gene in the respective summary tables.
+In order for sample counts to propagate to the data sets widget on the home page and the table on the [Data Sets](http://www.cbioportal.org/public-portal/data_sets.jsp) page, the following case list suffixes need to be used in the stable_id property. This is also needed for correct statistics in the Study view page when calculating the frequency of CNA and of mutations per gene in the respective summary tables.
 
 * **Sequenced Samples**: "_sequenced" e.g. "brca_tcga_pub_sequenced".
 * **CNA Patients**: "_cna" e.g. "brca_tcga_pub_cna" (:warning: size of this list is used for determining the frequency(%) of CNA in genes in study view. If this case list is not given, the system will assume that *all* samples have been sequenced and will calculate the frequency according to that). 
@@ -746,9 +746,9 @@ In order for sample counts to propagate to the data sets widget on the home page
 * **RPPA**: "_rppa" e.g. "brca_tcga_pub_rppa".
 * **Complete**: "_3way_complete" e.g. "brca_tcga_pub_3way_complete", (mRNA, CNA, & sequencing). 
 
-Finally, if you are not using *add_global_case_list* attribute in [Study metadata](#cancer-study), you need to generate the "All samles" case list as well and give it the following stable_id:
+Finally, if you are not using *add_global_case_list* attribute in [Study metadata](#cancer-study), you need to generate the "All samples" case list as well and give it the following stable_id:
 
-* ***All Samples***: "_all" e.g. "brca_tcga_pub_all".
+* **All Samples**: "_all" e.g. "brca_tcga_pub_all".
 
 
 ## Timeline Data
