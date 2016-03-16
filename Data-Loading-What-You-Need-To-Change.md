@@ -8,7 +8,7 @@ DataType | What you have to do
 --- | ---
 Cancer Study | (optionally) Add `add_global_case_list`
 Cancer Type | [Create](file-formats#cancer-type) the meta file
-Discrete Copy Number Data | Update meta file: <ul><li>change `stable_id` to `gistic`, `cna`, `cna_rae` or `cna_consensus`</li><li>add `data_filename`</li></ul>Remark: Copynumber profiles used by the cross-cancer histogram no longer use the name to check for gistic or rae, but are now based on the stable_id.
+Discrete Copy Number Data | Update meta file: <ul><li>change `stable_id` to `gistic`, `cna`, `cna_rae` or `cna_consensus`</li><li>add `data_filename`</li></ul>Remark: copynumber profiles used by the cross-cancer histogram no longer use the name to check whether the data is GISTIC or RAE; this is now based on the stable_id.
 Copy Number Data | Update meta file: <ul><li>if `datatype` is `LOG-VALUE` change it to `LOG2-VALUE`</li><li>if `datatype` is `CONTINUOUS`, change `stable_id` to `linear_CNA`</li> <li>add `data_filename`</li></ul>
 Segmented Data | Update meta file:  <ul><li>change `genetic_alteration_type` to `COPY_NUMBER_ALTERATION`</li><li>change `datatype` to `SEG`</li><li>remove: `stable_id`, `show_profile_in_analysis_tab`, `profile_name`, `profile_description`</li><li>add: `description`, `data_filename`</li></ul>
 Expression Data | Update meta file:<ul><li>check your `stable_id` against the [table](file-formats#supported-stable_id-values-for-mrna_expression)</li><li>add `data_filename`</li></ul>
