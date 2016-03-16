@@ -192,7 +192,7 @@ The following columns affect the header of the patient view by adding text to th
 - **TUMOR_GRADE**
 - **ETS/RAF/SPINK1_STATUS**
 - **TMPRSS2-ERG_FUSION_STATUS**
-- **ERG-FUSION_ACGH*
+- **ERG-FUSION_ACGH**
 - **SERUM_PSA**
 - **DRIVER_MUTATIONS**
 
