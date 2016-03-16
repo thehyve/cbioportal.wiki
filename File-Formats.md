@@ -944,8 +944,6 @@ The MutSig metadata file should contain the following fields:
 3. **datatype**: Q-VALUE
 4. **data_filename**: &lt;your datafile&gt;
 
-_**TODO: may have to be updated when this can be uploaded**_
-
 An example metadata file would be:
 ```
 cancer_study_identifier: brca_tcga
