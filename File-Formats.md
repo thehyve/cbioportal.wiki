@@ -144,18 +144,15 @@ The file containing the patient attributes has one **required** column:
 - **PATIENT_ID (required)**: a unique patient ID.
 
 The following columns are used by the study view as well as the patient view. In the the [study view](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga) they are used to create the survival plots. In the patient view they are used to add information to the [header] (http://www.cbioportal.org/case.do?cancer_study_id=lgg_ucsf_2014&case_id=P05). 
-- **OS_MONTHS**:  Overall survival in months since initial diagnosis
 - **OS_STATUS**:  Overall patient survival status
     - Possible values: DECEASED, LIVING
     - In the patient view, LIVING creates a green label, DECEASED a red label.
-- **DFS_MONTHS**: Disease free (months) since initial treatment
+    - In visualisation of [Timeline data](#timeline-data), DECEASED will result in a new event of type STATUS
+- **OS_MONTHS (required if OS_STATUS is DECEASED)**:  Overall survival in months since initial diagnosis
 - **DFS_STATUS**: Disease free status since initial treatment
     - Possible values: DiseaseFree, Recurred/Progressed
     - In the patient view, DiseaseFree creates a green label, Recurred/Progressed a red label.
-
-The following columns affect the [Timeline data](#timeline-data) visualization, and can be set when a patient is deceased:
-- **CAISIS_OS_STATUS**: set to `DECEASED`. A new event of type `STATUS` will be added to the timeline visualization.
-- **CAISIS_OS_MONTHS (required when CAISIS_OS_STATUS is not empty)**: The number of months after which the patient passed away.
+- **DFS_MONTHS**: Disease free (months) since initial treatment
 
 Optional attributes:
 - **Other Clinical Attribute Headers**: Clinical attribute headers are free-form. You can add any additional clinical attribute and cBioPortal will add them to the database. Be sure to provide the correct `'Datatype'`, as described above, for optimal search, sorting, filtering (in [clinical data tab](http://www.cbioportal.org/study.do?cancer_study_id=brca_tcga#clinical)) and display.
