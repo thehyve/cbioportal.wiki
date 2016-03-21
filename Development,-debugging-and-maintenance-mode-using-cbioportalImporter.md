@@ -23,8 +23,7 @@ This will tell you the parameters you can use:
 ./cbioportalImporter.py -h
 usage: cbioportalImporter.py [-h] [-c COMMAND] [-s STUDY_DIRECTORY]
                              [-jar JAR_PATH] [-meta META_FILENAME]
-                             [-data DATA_FILENAME] --properties-filename
-                             PROPERTIES_FILENAME
+                             [-data DATA_FILENAME]
 
 cBioPortal meta Importer
 
