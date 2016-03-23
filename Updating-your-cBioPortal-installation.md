@@ -29,7 +29,7 @@ sudo apt-get install python-dev libmysqlclient-dev
 sudo pip2 install MySQL-python
 ```
 
-To run the validator first go to the importer folder
+To run the migration script first go to the scripts folder
 `<your_cbioportal_dir>/core/src/main/scripts` 
 and then run the following command:
 ```console
