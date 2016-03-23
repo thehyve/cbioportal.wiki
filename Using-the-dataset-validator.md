@@ -97,7 +97,7 @@ INFO: -: Validation complete
 Validation of study failed.
 ```
 And respective HTML report:
-![](https://raw.githubusercontent.com/thehyve/cbioportal/validator_and_loading_improvements/core/src/main/resources/validator_and_loading_improvements/docs/report1.png)
+![](https://raw.githubusercontent.com/thehyve/cbioportal/validator_and_loading_improvements/core/src/main/resources/validator/docs/report1.png)
 
 ## Offline validation ##
 The validation script can be used offline, without connecting to a cBioPortal server. The tests that depend on information specific to the portal (which clinical attributes and cancer types have been previously defined, and which Entrez gene identifiers and corresponding symbols are supported), will instead be read from a folder with .json files generated from the portal.
