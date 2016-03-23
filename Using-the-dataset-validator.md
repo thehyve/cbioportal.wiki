@@ -72,7 +72,7 @@ Validation of study succeeded.
 ```
 
 When using the `-html` option, a report will be generated, which looks like this for the previous example:
-![](https://raw.githubusercontent.com/thehyve/cbioportal/validation_improvements/core/src/main/resources/validator/docs/report.png)
+![](https://raw.githubusercontent.com/thehyve/cbioportal/validator_and_loading_improvements/core/src/main/resources/validator/docs/report.png)
 
 ### Example 2
 More test studies for trying the validator (`study_es_1` and `study_es_3`) are available in  `<your_cbioportal_dir>/core/src/test/scripts/test_data`. Example, assuming port 8080 and using -v option:
