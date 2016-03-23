@@ -5,7 +5,7 @@ As of release **1.0.5** cBioPortal has a Database schema update mechanism which 
 ## First time
 
 The first time you update from release 1.04 to a higher release, you will get the following screen on the homepage after restarting your webserver:
-![](https://raw.githubusercontent.com/thehyve/cbioportal/validator_and_loading_improvements/core/src/main/resources/validator_and_loading_improvements/docs/db_version_warning1.png)
+![](https://raw.githubusercontent.com/thehyve/cbioportal/validator_and_loading_improvements/core/src/main/resources/validator/docs/db_version_warning1.png)
 
 If you get `DB version expected by Portal: 0` (i.e. you are building the new release from source), you need to  add a new property to your `portal.properties` file which is needed for this check. 
 
@@ -52,4 +52,3 @@ Running statments for version: 1.1.0
 ```
 
 Restart your webserver. 
-
