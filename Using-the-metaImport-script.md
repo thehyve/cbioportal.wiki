@@ -41,15 +41,11 @@ optional arguments:
 ./metaImport.py -s ../../../test/scripts/test_data/study_es_0/
 ```
 
-_**TODO: Example doesn't work because it currently expects -jar. Created a bug report.**_
-
 #### Advanced Example
 This example imports the study to the localhost, creates an html report and shows status messages.
 ```
 ./metaImport.py -s ../../../test/scripts/test_data/study_es_0/ -u http://localhost:8080/cbioportal -html myReport.html -v
 ```
-
-_**TODO: Example doesn't work because it currently expects -jar.**_
 
 ## Development / debugging mode
 For developers and specific testing purposes, an extra script, cbioportalImporter.py, is available which imports data regardless of validation results. Check [this](Development,-debugging-and-maintenance-mode-using-cbioportalImporter) page for more information on how to use it.
