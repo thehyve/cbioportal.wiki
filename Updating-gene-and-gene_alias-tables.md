@@ -5,6 +5,7 @@ The cBioPortal scripts package provides a simple script to update your local `ge
 Execute these steps in case you want to reset your DB to the most recent genes list from NCBI.
 
 Steps:
+
 1- Remove all studies from your installation. You can use the [study removal tool](Development%2C-debugging-and-maintenance-mode-using-cbioportalImporter#deleting-a-study)
 
 2- (**if DB engine support FK constraint, e.g. InnoDB**) Drop constraints:
