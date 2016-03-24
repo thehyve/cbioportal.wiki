@@ -26,16 +26,20 @@ TRUNCATE TABLE gene_alias;
 TRUNCATE TABLE gene;
 ```
 
-4- Import gene data again (see [section below](#Running-the-script))
+4- Restart cBioPortal (restart webserver) to clean-up any cached gene lists.
 
-5- Clean-up old data:
+5- Import gene data again (see [section below](#Running-the-script))
+
+6- Check the `gene` and `gene_alias` tables to verify that they are filled correctly. 
+
+7- Clean-up old data:
 ```sql
 DELETE FROM cosmic_mutation where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
 DELETE FROM sanger_cancer_census where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
 DELETE FROM uniprot_id_mapping where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
 ```
 
-6- (**if DB engine support FK constraint, e.g. InnoDB**) Restore constraints:
+8- (**if DB engine support FK constraint, e.g. InnoDB**) Restore constraints:
 ```sql
 ALTER TABLE cosmic_mutation
   ADD FOREIGN KEY (`ENTREZ_GENE_ID`) REFERENCES `gene` (`ENTREZ_GENE_ID`);
