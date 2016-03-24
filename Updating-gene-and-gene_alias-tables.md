@@ -6,9 +6,48 @@ Execute these steps in case you want to reset your DB to the most recent genes l
 
 Steps:
 1- Remove all studies from your installation. You can use the [study removal tool](Development%2C-debugging-and-maintenance-mode-using-cbioportalImporter#deleting-a-study)
-## Updating gene table
+2- (**if DB engine support FK constraint, e.g. InnoDB**) Drop constraints:
+```sql
+ALTER TABLE cosmic_mutation
+  DROP FOREIGN KEY cosmic_mutation_ibfk_1;
+  
+ALTER TABLE sanger_cancer_census
+  DROP FOREIGN KEY sanger_cancer_census_ibfk_1;
+    
+ALTER TABLE uniprot_id_mapping
+  DROP FOREIGN KEY uniprot_id_mapping_ibfk_1;
+```
 
-TODO
+3- Empty tables `gene` and `gene_alias`
+```sql
+TRUNCATE TABLE gene_alias;
+TRUNCATE TABLE gene;
+```
+
+4- Import gene data again (see [section below](#Running-the-script)
+
+5- Clean-up old data:
+```sql
+DELETE FROM cosmic_mutation where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
+DELETE FROM sanger_cancer_census where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
+DELETE FROM uniprot_id_mapping where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
+```
+
+6- (**if DB engine support FK constraint, e.g. InnoDB**) Restore constraints:
+```sql
+ALTER TABLE cosmic_mutation
+  ADD FOREIGN KEY (`ENTREZ_GENE_ID`) REFERENCES `gene` (`ENTREZ_GENE_ID`);
+  
+ALTER TABLE sanger_cancer_census
+  ADD FOREIGN KEY (`ENTREZ_GENE_ID`) REFERENCES `gene` (`ENTREZ_GENE_ID`);
+
+ALTER TABLE uniprot_id_mapping
+  ADD FOREIGN KEY (`ENTREZ_GENE_ID`) REFERENCES `gene` (`ENTREZ_GENE_ID`);
+```
+
+## Updating gene table without removing the existing studies
+
+TODO - harder process
 
 ## Running the script
 
