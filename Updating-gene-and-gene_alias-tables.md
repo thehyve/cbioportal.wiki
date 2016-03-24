@@ -26,7 +26,7 @@ TRUNCATE TABLE gene_alias;
 TRUNCATE TABLE gene;
 ```
 
-4- Import gene data again (see [section below](#Running-the-script)
+4- Import gene data again (see [section below](#Running-the-script))
 
 5- Clean-up old data:
 ```sql
