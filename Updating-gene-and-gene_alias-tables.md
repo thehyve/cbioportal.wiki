@@ -30,7 +30,7 @@ TRUNCATE TABLE gene;
 
 5- Import gene data again (see [section below](#Running-the-script))
 
-6- Check the `gene` and `gene_alias` tables to verify that they are filled correctly. 
+6- :warning: Check the `gene` and `gene_alias` tables to verify that they are filled correctly. 
 
 7- Clean-up old data:
 ```sql
