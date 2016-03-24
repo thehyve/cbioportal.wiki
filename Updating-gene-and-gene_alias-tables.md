@@ -53,7 +53,7 @@ ALTER TABLE uniprot_id_mapping
 
 ## Updating gene table without removing the existing studies
 
-TODO - harder process
+TODO - harder process (will probably not be needed once re-importing existing studies is made easy - which should be the case soon)
 
 ## Running the script
 
