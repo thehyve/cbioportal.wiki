@@ -6,6 +6,7 @@ Execute these steps in case you want to reset your DB to the most recent genes l
 
 Steps:
 1- Remove all studies from your installation. You can use the [study removal tool](Development%2C-debugging-and-maintenance-mode-using-cbioportalImporter#deleting-a-study)
+
 2- (**if DB engine support FK constraint, e.g. InnoDB**) Drop constraints:
 ```sql
 ALTER TABLE cosmic_mutation
