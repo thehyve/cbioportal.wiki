@@ -636,7 +636,7 @@ profile_name: Protein expression Z-scores (RPPA)
 
 #### Data file
 
-An RPPA data file is a two dimensional matrix with an antibody per row and a sample per column.  For each antibody-sample pair, a real number represents the RPPA level for that sample.  The antibody information should contain a HUGO gene symbol and an antibody ID pair separated by the "|" symbol.
+An RPPA data file is a two dimensional matrix with an antibody per row and a sample per column.  For each antibody-sample pair, a real number represents the RPPA level for that sample.  The antibody information can contain one or more HUGO gene symbols and/or entrez gene identifiers, separated by a space, and an antibody ID pair separated by the "|" symbol. 
 
 #### Example 
 
@@ -645,7 +645,8 @@ An example data file which includes the required column header would look like:
 ```
 Composite.Element.REF<TAB>SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>...
 BRAF|B-Raf-M-NA<TAB>1.09506676325<TAB>0.5843256495...
-EGFR|EGFR-R-C<TAB>1.70444582025<TAB>1.0982864685...
+MAPK1 MAPK3|MAPK_PT202_Y204<TAB>1.70444582025<TAB>1.0982864685...
+AKT1 AKT2 10000|AKT<TAB>0.17071492725<TAB>0.264067254391
 ...
 ```
 
