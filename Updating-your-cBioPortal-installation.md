@@ -19,7 +19,7 @@ db.version=${db.version}
 
 #### Step2
 
-Compile your code again. After restarting the webserver the page should now state something like: `DB version expected by Portal: 1.1.0`, while the DB version remains as `Current DB version: -1`. 
+Compile your code again. After restarting the webserver the page should now state something like: `DB version expected by Portal: 1.1.0` (or higher), while the DB version remains as `Current DB version: -1`. 
 
 ## Running the migration script
 
@@ -49,6 +49,8 @@ Running statments for version: 1.1.0
 	Executing statement: INSERT sample_list_list SELECT * FROM patient_list_list;
 	Executing statement: ALTER TABLE sample_list_list CHANGE PATIENT_ID SAMPLE_ID INT(11);
 	Executing statement: UPDATE info SET DB_SCHEMA_VERSION="1.1.0";
+...
+etc
 ```
 
 **Final step:** Restart your webserver. 
