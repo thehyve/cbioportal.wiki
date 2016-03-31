@@ -51,7 +51,7 @@ There are just a few rules to follow:
 - data files can be named anything and are referenced by a property `data_filename` set in the meta file. 
 
 ## Validating the study
-Once all files are in place and follow the proper format, you can validate your files using the [dataset validator script](Using-the-dataset-validator). 
+Once all files are in place and follow the proper format, you can [validate your files using the dataset validator script](Using-the-dataset-validator). 
 
 The validation can be run standalone, but it is also integrated into the [metaImport script](Using-the-metaImport-script), which validates the data and then loads it if validation succeeds. 
 
