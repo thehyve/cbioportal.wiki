@@ -51,4 +51,4 @@ Running statments for version: 1.1.0
 	Executing statement: UPDATE info SET DB_SCHEMA_VERSION="1.1.0";
 ```
 
-Restart your webserver. 
+**Final step:** Restart your webserver. 
