@@ -28,7 +28,7 @@ optional arguments:
                         Path to a directory of cBioPortal info files to be
                         used instead of contacting the web API
   -jar JAR_PATH, --jar_path JAR_PATH
-                        path to core jar file.
+                        path to core jar file. You can set PORTAL_HOME variable instead.
   -html HTML_TABLE, --html_table HTML_TABLE
                         path to html report
   -v, --verbose         report status info messages while validating
@@ -37,6 +37,14 @@ optional arguments:
 ```
 
 #### Example of Importing a study
+Export PORTAL_HOME, e.g.
+
+```
+export PORTAL_HOME=<your_cbioportal_home_dir>
+```
+
+and then run:
+
 ```
 ./metaImport.py -s ../../../test/scripts/test_data/study_es_0/
 ```
