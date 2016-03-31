@@ -43,7 +43,7 @@ Export PORTAL_HOME, e.g.
 export PORTAL_HOME=<your_cbioportal_home_dir>
 ```
 
-and then run:
+and then run (this simple command only works if your cBioPortal is running at http://localhost/cbioportal - if this is not the case, follow the next example):
 
 ```
 ./metaImport.py -s ../../../test/scripts/test_data/study_es_0/
