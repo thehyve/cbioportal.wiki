@@ -375,23 +375,23 @@ The expression metadata file should contain the following fields:
 #### Supported stable_id values for MRNA_EXPRESSION
 For historical reasons, the following static set of stable_id values is expected.
 
-genetic_alteration_type | datatype | stable_id | description
---- | --- | --- | ---
-MRNA_EXPRESSION|CONTINUOUS|mrna_U133|Affymetrix U133 Array
-MRNA_EXPRESSION|Z-SCORE|mrna_U133_Zscores|Affymetrix U133 Array
-MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_median_Zscores|RNA-seq data
-MRNA_EXPRESSION|Z-SCORE|mrna_median_Zscores|mRNA data
-MRNA_EXPRESSION|CONTINUOUS|rna_seq_mrna|RNA-seq data
-MRNA_EXPRESSION|CONTINUOUS|rna_seq_v2_mrna|RNA-seq data
-MRNA_EXPRESSION|Z-SCORE|rna_seq_v2_mrna_median_Zscores|RNA-seq data
-MRNA_EXPRESSION|CONTINUOUS|mirna|MicroRNA data
-MRNA_EXPRESSION|Z-SCORE|mirna_median_Zscores|MicroRNA data
-MRNA_EXPRESSION|Z-SCORE|mrna_merged_median_Zscores|?
-MRNA_EXPRESSION|CONTINUOUS|mrna|mRNA data
-MRNA_EXPRESSION|DISCRETE|mrna_outliers|mRNA data of outliers
-MRNA_EXPRESSION|Z-SCORE|mrna_zbynorm|?
-MRNA_EXPRESSION|CONTINUOUS|rna_seq_mrna_capture|data from Roche mRNA Capture Kit
-MRNA_EXPRESSION|Z-SCORE|rna_seq_mrna_capture_Zscores|data from Roche mRNA Capture Kit
+datatype | stable_id | description
+--- | --- | ---
+CONTINUOUS|mrna_U133|Affymetrix U133 Array
+Z-SCORE|mrna_U133_Zscores|Affymetrix U133 Array
+Z-SCORE|rna_seq_mrna_median_Zscores|RNA-seq data
+Z-SCORE|mrna_median_Zscores|mRNA data
+CONTINUOUS|rna_seq_mrna|RNA-seq data
+CONTINUOUS|rna_seq_v2_mrna|RNA-seq data
+Z-SCORE|rna_seq_v2_mrna_median_Zscores|RNA-seq data
+CONTINUOUS|mirna|MicroRNA data
+Z-SCORE|mirna_median_Zscores|MicroRNA data
+Z-SCORE|mrna_merged_median_Zscores|?
+CONTINUOUS|mrna|mRNA data
+DISCRETE|mrna_outliers|mRNA data of outliers
+Z-SCORE|mrna_zbynorm|?
+CONTINUOUS|rna_seq_mrna_capture|data from Roche mRNA Capture Kit
+Z-SCORE|rna_seq_mrna_capture_Zscores|data from Roche mRNA Capture Kit
 
 
 #### Example
