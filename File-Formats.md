@@ -373,7 +373,7 @@ The expression metadata file should contain the following fields:
 8. **data_filename**: &lt;your datafile&gt;
 
 #### Supported stable_id values for MRNA_EXPRESSION
-For historical reasons, the following static set of stable_id values is expected.
+For historical reasons, cBioPortal expects the `stable_id` to be one of those listed in the following static set.
 
 datatype | stable_id | description
 --- | --- | ---
