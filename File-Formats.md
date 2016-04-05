@@ -729,11 +729,12 @@ case_list_description: Custom subset of samples (825 samples)
 case_list_ids: SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>SAMPLE_ID_3<TAB>...
 ```
 
-:warning:
-In order for sample counts to propagate to the data sets widget on the home page and the table on the [Data Sets](http://www.cbioportal.org/public-portal/data_sets.jsp) page, the following case list suffixes need to be used in the stable_id property. This is also needed for correct statistics in the Study view page when calculating the frequency of CNA and of mutations per gene in the respective summary tables.
+:warning: In order for sample counts to propagate to the data sets widget on the home page and the table on the [Data Sets](http://www.cbioportal.org/public-portal/data_sets.jsp) page, the following case list suffixes need to be used in the stable_id property. This is also needed for correct statistics in the Study view page when calculating the frequency of CNA and of mutations per gene in the respective summary tables.
+
+_TODO: add missing data types to this list and clear up how exactly these relate to genetic profiles, especially if there are multiple for the same data type – do the stable_id fields of case lists correspond to those of profiles?_
 
 * **Sequenced Samples**: "_sequenced" e.g. "brca_tcga_pub_sequenced".
-* **CNA Patients**: "_cna" e.g. "brca_tcga_pub_cna" (:warning: size of this list is used for determining the frequency(%) of CNA in genes in study view. If this case list is not given, the system will assume that *all* samples have been sequenced and will calculate the frequency according to that). 
+* **CNA Patients**: "_cna" e.g. "brca_tcga_pub_cna". :warning: the size of this list is used to determine the percentage of genes with CNA in the study view. If this case list is not given, the system will assume that *all* samples have been sequenced and will calculate the frequency accordingly.
 * **mRNA (RNA-SeqV2)**: "_rna_seq_v2_mrna" e.g. "brca_tcga_pub_rna_seq_v2_mrna".
 * **mRNA (microarray)**: "_mrna" e.g. "brca_tcga_pub_mrna".
 * **Methylation (HM27)**: "_methylation_hm27" e.g. "brca_tcga_pub_methylation_hm27".
