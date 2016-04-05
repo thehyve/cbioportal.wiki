@@ -733,17 +733,17 @@ case_list_ids: SAMPLE_ID_1<TAB>SAMPLE_ID_2<TAB>SAMPLE_ID_3<TAB>...
 
 _TODO: add missing data types to this list and clear up how exactly these relate to genetic profiles, especially if there are multiple for the same data type – do the stable_id fields of case lists correspond to those of profiles?_
 
-* **Sequenced Samples**: "_sequenced" e.g. "brca_tcga_pub_sequenced".
-* **CNA Patients**: "_cna" e.g. "brca_tcga_pub_cna". :warning: the size of this list is used to determine the percentage of genes with CNA in the study view. If this case list is not given, the system will assume that *all* samples have been sequenced and will calculate the frequency accordingly.
-* **mRNA (RNA-SeqV2)**: "_rna_seq_v2_mrna" e.g. "brca_tcga_pub_rna_seq_v2_mrna".
-* **mRNA (microarray)**: "_mrna" e.g. "brca_tcga_pub_mrna".
-* **Methylation (HM27)**: "_methylation_hm27" e.g. "brca_tcga_pub_methylation_hm27".
-* **RPPA**: "_rppa" e.g. "brca_tcga_pub_rppa".
-* **Complete**: "_3way_complete" e.g. "brca_tcga_pub_3way_complete", (mRNA, CNA, & sequencing). 
+* **Sequenced Samples**: "_sequenced" (e.g. "brca_tcga_pub_sequenced").
+* **CNA Patients**: "_cna". :warning: the size of this list is used to determine the percentage of genes with CNA in the study view. If this case list is not given, the system will assume that *all* samples have been sequenced and will calculate the frequency accordingly.
+* **mRNA (RNA-SeqV2)**: "_rna_seq_v2_mrna".
+* **mRNA (microarray)**: "_mrna".
+* **Methylation (HM27)**: "_methylation_hm27".
+* **RPPA**: "_rppa".
+* **Complete**: "_3way_complete" (mRNA, CNA, & sequencing). 
 
 Finally, if you are not using *add_global_case_list* attribute in [Study metadata](#cancer-study), you need to generate the "All samples" case list as well and give it the following stable_id:
 
-* **All Samples**: "_all" e.g. "brca_tcga_pub_all".
+* **All Samples**: "_all" (e.g. "brca_tcga_pub_all").
 
 
 ## Timeline Data
