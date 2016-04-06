@@ -1,3 +1,7 @@
+(TODO) - add more info on 
+- strict validation of the file column header names for all data files that have Entrez Id and Hugo gene symbol columns
+- strict validation on datatypes in the **meta** files, now also documented in the updated [File formats](https://github.com/thehyve/cbioportal/wiki/File-Formats) page (thehyve fork - see documentation note below)
+
 This page contains an overview to help you transition to the new file formats. As this should be a one-time operation for all users, this page is only temporary. 
 
 1. (recommended) Update your genes table, see issues [#799](https://github.com/cBioPortal/cbioportal/issues/799) and [#805](https://github.com/cBioPortal/cbioportal/issues/805) on how to do this
