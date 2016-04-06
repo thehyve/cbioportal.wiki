@@ -18,7 +18,7 @@ Getting your study data into cBioPortal requires four steps:
 If you have a git clone of cBioPortal, the relevant scripts can be found in the folder: `<your_cbioportal_dir>/core/src/main/scripts/importer`
 
 ### Dependencies
-The scripts run in `python 2`. If you want the scripts to be able to generate html reports (recommended way for reading the validation errors, if any), then you will also need to install `jinja2`. You can use these commands: 
+The scripts run in `python 2`. If you want the scripts to be able to generate html reports (recommended way for reading the validation errors, if any), then you will also need to install `jinja2`. You can use this command: 
 ```console
 $ sudo pip2 install jinja2
 ```
