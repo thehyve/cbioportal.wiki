@@ -1,7 +1,7 @@
 This page contains an overview to help you transition to the new file formats. As this should be a one-time operation for all users, this page is only temporary. 
 
 1. Update your genes table, see issues [#799](https://github.com/cBioPortal/cbioportal/issues/799) and [#805](https://github.com/cBioPortal/cbioportal/issues/805) on how to do this
-    - Reason: cBioPortal in the past accidentally imported the wrong column as HUGO symbol. This will cause many errors during the validation process. 
+    - Reason: cBioPortal in the past accidentally imported the wrong column as HUGO symbol. This will cause many warnings about invalid genes during the validation process. 
 2. Check the following table for your data types:
 
 DataType | What you have to do
