@@ -44,7 +44,7 @@ optional arguments:
 ```
 Note that the -data option is deprecated and should not be used, as the filename has to be specified in the meta file.
 
-### Importing a complete study automatically (recommended)
+### Importing a complete study automatically 
 To import a complete study run: 
 ```
 ./cbioportalImporter.py -s <path to study directory>
@@ -55,7 +55,7 @@ To import a complete study run:
 ./cbioportalImporter.py -s ../../../test/scripts/test_data/study_es_0/
 ```
  
-### Importing a complete study manually (:warning: not recommended)
+### Importing a complete study manually 
 To import a complete study manually, you will need the following commands:
 
 First, if your cancer type does not yet exist, you need to create it:
