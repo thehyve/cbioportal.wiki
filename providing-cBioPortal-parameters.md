@@ -84,7 +84,7 @@ Oncoprint for the acc_tcga study, the mutations profile, 2 genes and a custom ca
 http://jsfiddle.net/nfTWL/60/
 
 Mutations view for the acc_tcga study, the mutations profile, 2 genes and a custom case set with one sample.
-http://jsfiddle.net/nfTWL/61/
+http://jsfiddle.net/nfTWL/63/
 
 Oncoprint for the acc_tcga study, the mutations profile, 2 genes and all samples.
 http://jsfiddle.net/nfTWL/62/
