@@ -1,17 +1,13 @@
+##Introduction
 On this page we aim to describe the necessary parameters in cBioPortal's URL to:
 
 1. See the homepage
 2. Query a study, resulting in the oncoprint page
 3. Query a study, resulting in the mutations page
 
-In order to support a large number of sample identifiers and genes, the POST method should be used.
+By using the parameters described below, the homepage's form is filled with the parameter's value. The final parameter, `Action`, can be used to submit the form, leading to the oncoprint or mutation view. In order to support a large number of sample identifiers and genes, the POST method should be used.
 
 The following parameters should be provided:
-
-**cancer_study_id**
-* Description: Used to identify the study in cBioPortal
-* Values: \<study_id\>
-* Example: cancer_study_id=brca
 
 **cancer_study_id**
 * Description: Used to identify the study in cBioPortal
@@ -58,39 +54,30 @@ The following parameters should be provided:
 * Example: tab_index=tab_visualize
 
 **Action**
-* Description: Decides whether to show the oncoprint or the mutation details view. 
+* Description: Decides whether to submit the form, which will lead to the oncoprint or the mutation details view.
 * Values:
    * Set to `Submit` to show oncoprint as result page
    * Set to `Submit#mutation_details` to show the mutations tab 
+   * If not used, result page will be the homepage with all parameter details filled in.
 * Example: Action=Submit
 
 ###Example URLs:
+Homepage with the acc_tcga study, the mutations profile, 2 genes and a custom case set with one sample.
 ```
-http://www.cbioportal.org/index.do?cancer_study_id=acc_tcga&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=acc_tcga_mutations&data_priority=0&case_set_id=acc_tcga_all&case_ids=&patient_case_select=sample&gene_list=ZFPM1+MUC5B&tab_index=tab_visualize&Action=Submit
-```
-
-```
-http://www.cbioportal.org/index.do?cancer_study_id=acc_tcga&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=acc_tcga_mutations&data_priority=0&case_set_id=-1&case_ids=TCGA-OR-A5LT-01&patient_case_select=sample&gene_list=ZFPM1+MUC5B&tab_index=tab_visualize&Action=Submit
+http://www.cbioportal.org/index.do?cancer_study_id=acc_tcga&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=acc_tcga_mutations&case_set_id=-1&case_ids=TCGA-OR-A5LT-01&patient_case_select=sample&gene_list=ZFPM1+MUC5B
 ```
 
+Oncoprint for the acc_tcga study, the mutations profile, 2 genes and a custom case set with one sample.
 ```
-http://www.cbioportal.org/index.do?cancer_study_id=acc_tcga&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=acc_tcga_mutations&data_priority=0&case_set_id=-1&case_ids=TCGA-OR-A5LT-01&patient_case_select=sample&gene_list=ZFPM1&tab_index=tab_visualize&Action=Submit#mutation_details
-```
-
-
-## Home Page
-No parameters can be provided. 
-
-### Example
-```
-http://www.cbioportal.org/
+http://www.cbioportal.org/index.do?cancer_study_id=acc_tcga&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=acc_tcga_mutations&case_set_id=-1&case_ids=TCGA-OR-A5LT-01&patient_case_select=sample&gene_list=ZFPM1+MUC5B&tab_index=tab_visualize&Action=Submit
 ```
 
+Mutations view for the acc_tcga study, the mutations profile, 2 genes and a custom case set with one sample.
+```
+http://www.cbioportal.org/index.do?cancer_study_id=acc_tcga&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=acc_tcga_mutations&case_set_id=-1&case_ids=TCGA-OR-A5LT-01&patient_case_select=sample&gene_list=ZFPM1+MUC5B&tab_index=tab_visualize&Action=Submit#mutation_details
+```
 
-http://www.cbioportal.org/index.do?cancer_study_id=acc_tcga&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=acc_tcga_mutations&data_priority=0&case_set_id=acc_tcga_all&case_ids=&patient_case_select=sample&gene_set_choice=user-defined-list&gene_list=ZFPM1+MUC5B&tab_index=tab_visualize&Action=Submit
-
-
-
-
-cancer_study_list=acc_tcga&
-&RPPA_SCORE_THRESHOLD=2.0
+Oncoprint for the acc_tcga study, the mutations profile, 2 genes and all samples.
+```
+http://www.cbioportal.org/index.do?cancer_study_id=acc_tcga&genetic_profile_ids_PROFILE_MUTATION_EXTENDED=acc_tcga_mutations&case_set_id=acc_tcga_all&case_ids=&patient_case_select=sample&gene_list=ZFPM1+MUC5B&tab_index=tab_visualize&Action=Submit
+```
