@@ -16,7 +16,7 @@ The following parameters should be provided:
 
 **genetic_profile_ids_PROFILE_MUTATION_EXTENDED**
 * Description: Used to identify the mutations profile in cBioPortal
-* Values: \<profile_id\>
+* Values: \<study_id\>_mutations
 * Example: genetic_profile_ids_PROFILE_MUTATION_EXTENDED=acc_tcga_mutations
 
 **case_set_id**
