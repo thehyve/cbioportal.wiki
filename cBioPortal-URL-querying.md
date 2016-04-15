@@ -23,15 +23,15 @@ The following parameters should be provided:
 * Description: Used to determine which case list to use or whether to use a custom set of case identifiers
 * Values:   
    * When interested in all samples in the study, use `<study_id>_all`
-   * When interested in a set of samples or patients, set to `-1`
+   * When interested in a custom set of samples or patients, set to `-1`
 * Example: case_set_id=acc_tcga_all
 
 **case_ids**
 * Description: Used to describe the case identifiers
 * Values: 
    * When interested in all samples, this parameter is not necessary, or the value should be left empty
-   * When interested in a set of samples, separate them by a '+', e.g. SAMPLE1+SAMPLE2
-   * When interested in a set of patients, separate them by a '+', e.g. PATIENT1+PATIENT2
+   * When interested in a custom set of samples, separate them by a '+', e.g. SAMPLE1+SAMPLE2
+   * When interested in a custom set of patients, separate them by a '+', e.g. PATIENT1+PATIENT2
       * This does not seem to work. Created an issue asking whether query by patient is possible  (https://github.com/cBioPortal/cbioportal/issues/1073)
 * Example case_ids=SAMPLE1+SAMPLE2
 
