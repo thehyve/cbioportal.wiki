@@ -73,8 +73,8 @@ The file is comprised of the following columns in the order specified:
 1. **type_of_cancer**: The cancer type abbreviation, e.g., "brca".
 2. **name**: The name of the cancer type, e.g., "Breast Invasive Carcinoma".
 3. **clinical_trial_keywords**: A comma separated list of keywords used to help associated clinical trial data with this cancer study, e.g., "breast,breast invasive".
-4. **dedicated_color**: The color associated with this cancer study, e.g., "HotPink". We follow the [awareness ribbons](http://en.wikipedia.org/wiki/List_of_awareness_ribbons) color schema.  This color is associated with the cancer study on various web pages within the cBioPortal.
-5. **parent_type_of_cancer**:  The `type_of_cancer` field of the cancer type of which this is a subtype, e.g., "Breast".
+4. **dedicated_color**: CSS color name of the color associated with this cancer study, e.g., "HotPink". See [this list](https://www.w3.org/TR/css3-color/#svg-color) for supported names, and follow the [awareness ribbons](http://en.wikipedia.org/wiki/List_of_awareness_ribbons) color schema. This color is associated with the cancer study on various web pages within the cBioPortal.
+5. **parent_type_of_cancer**:  The `type_of_cancer` field of the cancer type of which this is a subtype, e.g., "Breast".
 
 ##### Example
 An example record would be:
