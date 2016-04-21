@@ -60,7 +60,7 @@ To import a complete study manually, you will need the following commands:
 
 First, if your cancer type does not yet exist, you need to create it:
 ```
-./cbioportalImporter.py -c import-cancer-type -meta <path to study directory>/<name of meta file>
+./cbioportalImporter.py -c import-cancer-type -data <path to study directory>/<name of data file>
 ```
 
 Next, create the study using
@@ -83,7 +83,7 @@ Finally, after you've imported all data, import your case lists:
 
 #### Example:
 ```
-./cbioportalImporter.py -c import-cancer-type -meta /data/brca_small/meta_cancer_type.txt
+./cbioportalImporter.py -c import-cancer-type -data /data/brca_small/data_cancer_type.txt
 ./cbioportalImporter.py -c import-study -meta /data/brca_small/meta_study.txt
 ./cbioportalImporter.py -c import-study-data -meta /data/brca_small/meta_clinical.txt -data /data/brca_small/data_clinical.txt
 ./cbioportalImporter.py -c import-study-data -meta /data/brca_small/meta_expression.txt -data /data/brca_small/data_expression.txt
