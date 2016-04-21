@@ -37,6 +37,8 @@ TRUNCATE TABLE gene;
 DELETE FROM cosmic_mutation where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
 DELETE FROM sanger_cancer_census where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
 DELETE FROM uniprot_id_mapping where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
+DELETE FROM interaction where GENE_A not in (SELECT ENTREZ_GENE_ID from gene) or GENE_B not in (SELECT ENTREZ_GENE_ID from gene);
+DELETE FROM drug_interaction where target not in (SELECT ENTREZ_GENE_ID from gene);
 ```
 
 8- (**if DB engine support FK constraint, e.g. InnoDB**) Restore constraints:
