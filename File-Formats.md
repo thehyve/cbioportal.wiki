@@ -508,6 +508,8 @@ A minimal mutation annotations file can contain just three of the MAF columns pl
 Note: next to Hugo_Symbol, it is recommended to have the Entrez gene ID:
 
 * **Entrez_Gene_Id (Optional, but recommended)**: An [Entrez Gene](http://www.ncbi.nlm.nih.gov/gene) identifier.
+
+:information_source: special case for **Entrez_Gene_Id=0** and **Hugo_Symbol=Unknown**: when this combination is given, the record is parsed in the same way as **Variant_Classification=IGR** and therefore filtered out.  
  
 The following extra annotation columns are also important for making sure mutation specific UI functionality works well in the portal:
 
