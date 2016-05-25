@@ -73,7 +73,9 @@ and then
 ./importGenes.pl <ncbi_genes.txt>
 ```
 
-If you also wish to add the gene lengths to your gene table, also download [this](ftp://ftp.sanger.ac.uk/pub/gencode/Gencode_human/release_24/gencode.v24.annotation.gtf.gz) file for ChGr38. After downloading, go to your downloads directory and run the following command:
+### Updating gene length info 
+
+If you also wish to add the gene lengths to your gene table, also download [this file](ftp://ftp.sanger.ac.uk/pub/gencode/Gencode_human/release_24/gencode.v24.annotation.gtf.gz) for ChGr38. After downloading, go to your downloads directory and run the following command:
 
 ```
 grep -v ^# gencode.v24.annotation.gtf | perl -ne 'chomp; @c=split(/\t/); $c[0]=~s/^chr//; $c[3]--; $c[8]=~s/.*gene_name\s\"([^"]+)\".*/$1/; print join("\t",@c[0,3,4,8,5,6])."\n" if($c[2] eq "CDS" or $c[2] eq "exon")' > all_exon_loci.bed
