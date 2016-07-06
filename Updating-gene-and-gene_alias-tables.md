@@ -8,6 +8,12 @@ Steps:
 
 1- Remove all studies from your installation. You can use the [study removal tool](Development%2C-debugging-and-maintenance-mode-using-cbioportalImporter#deleting-a-study)
 
+1b- Empty tables `mutation_event` and `cna_event`
+```sql
+TRUNCATE TABLE mutation_event;
+TRUNCATE TABLE cna_event;
+```
+
 2- (**if DB engine support FK constraint, e.g. InnoDB**) Drop constraints:
 ```sql
 ALTER TABLE cosmic_mutation
@@ -39,8 +45,6 @@ DELETE FROM sanger_cancer_census where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE
 DELETE FROM uniprot_id_mapping where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
 DELETE FROM interaction where GENE_A not in (SELECT ENTREZ_GENE_ID from gene) or GENE_B not in (SELECT ENTREZ_GENE_ID from gene);
 DELETE FROM drug_interaction where target not in (SELECT ENTREZ_GENE_ID from gene);
-DELETE FROM mutation_event where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
-DELETE FROM cna_event where ENTREZ_GENE_ID not in (SELECT ENTREZ_GENE_ID from gene);
 ```
 
 8- (**if DB engine support FK constraint, e.g. InnoDB**) Restore constraints:
