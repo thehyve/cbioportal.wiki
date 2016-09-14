@@ -54,6 +54,7 @@ grep -v ^# <gencode.v25.annotation.gtf> | perl -ne 'chomp; @c=split(/\t/); $c[0]
 7- :warning: Check the `gene` and `gene_alias` tables to verify that they are filled correctly.
 
 8- Additionally, there are several other tables you may want to update now.
+
 1. Updating the pfam graphics if you want to see 3D structures, explained in [this document](https://github.com/oplantalech/cbioportal/blob/d74d7159ff6abba67739efa7f905e407b3961ed3/docs/Updating-pfam_graphics-table.md)
 
 2. Updating the COSMIC coding mutations, can be downloaded from [here](http://cancer.sanger.ac.uk/cosmic/download) and require the script `importCosmicData.pl`
