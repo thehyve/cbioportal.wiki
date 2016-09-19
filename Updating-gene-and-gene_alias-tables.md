@@ -38,17 +38,13 @@ TRUNCATE TABLE gene;
 
 5- You probably also want to update the gene lengths. This is dependent on the reference genome you want to use. Download .annotation.gtf.gz from the latest GENCODE release from http://www.gencodegenes.org/releases/current.html for hg38 / GRCh38. For the hg19 / GRCh37, click on 'Go to GRCh37 version of this release'.
 
-After downloading, go to your downloads directory, decompress the file and run the following command (replace <gencode.v25.annotation.gtf> with the decompressed file):
-
-```
-grep -v ^# <gencode.v25.annotation.gtf> | perl -ne 'chomp; @c=split(/\t/); $c[0]=~s/^chr//; $c[3]--; $c[8]=~s/.*gene_name\s\"([^"]+)\".*/$1/; print join("\t",@c[0,3,4,8,5,6])."\n" if($c[2] eq "CDS" or $c[2] eq "exon")' > all_exon_loci.bed
-```
+After downloading, go to your downloads directory, decompress the file and add it as an argument in the next step.
 
 6- To import gene data type the following commands when in the folder `<your_cbioportal_dir>/core/src/main/scripts`:
 
 ```
  export PORTAL_HOME=<your_cbioportal_dir>
-./importGenes.pl --genes <Homo_sapiens_gene_info.txt> --exon-loci <all_exon_loci.bed>
+./importGenes.pl --genes <Homo_sapiens_gene_info.txt> --gtf <gencode.v25.annotation.gtf>
 ```
 
 7- :warning: Check the `gene` and `gene_alias` tables to verify that they are filled correctly.
