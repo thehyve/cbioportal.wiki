@@ -38,7 +38,7 @@ TRUNCATE TABLE gene;
 
 5- You probably also want to update the gene lengths. This is dependent on the reference genome you want to use. Download .annotation.gtf.gz from the latest GENCODE release from http://www.gencodegenes.org/releases/current.html for hg38 / GRCh38. For the hg19 / GRCh37, click on 'Go to GRCh37 version of this release'.
 
-After downloading, go to your downloads directory, decompress the file and add it as an argument in the next step.
+After downloading, go to your downloads directory, decompress the file and add it as an argument (--gtf) in the next step.
 
 6- To import gene data type the following commands when in the folder `<your_cbioportal_dir>/core/src/main/scripts`:
 
